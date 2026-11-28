@@ -1025,7 +1025,9 @@ body.bk-rebirth :is(dialog, .bk-modal, .bkc-sheet, .bkai-modal) {
 /* -------------------------------------------------------------------------
    5. TRANG CHỦ
    ---------------------------------------------------------------------- */
-body.bk-rebirth main {
+/* .bkadm-card cũng là <main> nhưng là thẻ đăng nhập tự canh giữa — không áp
+   khung nội dung của trang thường lên nó. */
+body.bk-rebirth main:not(.bkadm-card) {
     width: 100%;
     max-width: var(--rb-content-max);
     margin-inline: auto;
@@ -1544,8 +1546,10 @@ body.bk-rebirth[data-bk-page="admin"] {
         radial-gradient(900px 420px at 85% -10%, rgb(255 182 193 / .08), transparent 65%),
         var(--rb-bg);
 }
-body.bk-rebirth[data-bk-page="founder"] main,
-body.bk-rebirth[data-bk-page="admin"] main {
+/* Dashboard đã có khung riêng; thẻ đăng nhập (.bkadm-card cũng là <main>)
+   phải giữ nguyên kích thước/padding của nó, nếu không nó tràn hết màn hình. */
+body.bk-rebirth[data-bk-page="founder"] main:not(.bkadm-card),
+body.bk-rebirth[data-bk-page="admin"] main:not(.bkadm-card) {
     max-width: none;
     margin: 0;
     padding: 0;

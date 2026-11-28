@@ -2,6 +2,44 @@
 
 Mọi thay đổi đáng chú ý của Bá Khí. Định dạng dựa trên Keep a Changelog.
 
+## [9.1.0] — 2026-11-28
+
+**v9.1.0 — Phân tầng hiệu năng thích ứng, trang Người sáng lập, khoá lớp đăng nhập
+và thống nhất các lớp UI còn thiếu của dashboard.** Không đổi API, schema, nội dung
+giáo dục hay quyền truy cập.
+
+### Tính năng
+
+- **Phân tầng hiệu năng (`window.BKPerf`)** trong `bk-core.js`: gom nhiều tín hiệu
+  (reduced-motion, `hardwareConcurrency`, `deviceMemory`, `connection`, độ ổn định
+  khung hình) thành ba tầng `high` / `balanced` / `low`, đặt `html[data-bk-perf]`
+  và giữ nguyên `.lite` cho mã cũ. API không có thì bỏ qua — không đoán máy yếu.
+- **Chọn mức hiệu năng trong Cài đặt → Hiển thị:** Tự động (khuyến nghị) / Chất
+  lượng cao / Tiết kiệm, lưu ở `localStorage` và áp dụng cho mọi trang.
+- **`html[data-bk-perf="low"]`** hạ đổ bóng, bỏ hiệu ứng trang trí và dừng
+  animation nền; nội dung và bố cục giữ nguyên.
+- **Trang `/aboutme/`** — giới thiệu người sáng lập, 8 phần, mọi thông tin cá nhân
+  là chỗ trống `[ĐIỀN: …]` có comment hướng dẫn; CSS riêng `bk-about.css` theo
+  token `--bk-*`; lối vào ở cột “Sản phẩm” của footer dùng chung.
+
+### Sửa lỗi
+
+- **Lớp đăng nhập học sinh không che hết nền:** `.bkc-gate` lên lớp phủ cao nhất,
+  `html.bkc-gate-open` ẩn mọi con của `body` trừ lớp đăng nhập, khoá cuộn nền và
+  gắn `inert` cho phần tử phía sau nên không thể bấm/đọc nội dung bên dưới. Logic
+  xác thực và phân quyền phía server không đổi.
+- **Tiêu đề breadcrumb `/aboutme/`:** hiện “Người sáng lập” thay vì lặp “Bá Khí”.
+- **`tools/inject-rebirth.js`:** đọc phiên bản từ `bk-version.js` thay vì ghi cứng
+  `9.0.0` (mỗi lần chạy lại hạ `?v=` của toàn bộ 130 trang).
+
+### Giao diện dashboard
+
+- Bổ sung CSS cho 17 lớp `bkc-*` mà `bk-devboard.js` vẫn dùng nhưng chưa được tô
+  kiểu: nút nhỏ, nút biểu tượng, nhãn trường, danh sách khoá/giá trị, thẻ con,
+  trình soạn changelog, chỗ đặt phân trang, viền khung huy hiệu.
+- Thêm `:focus-visible` rõ ràng cho mọi điều khiển trong dashboard và chuyển bảng
+  nhiều cột sang cuộn ngang trong khung ở màn hẹp.
+
 ## [9.0.5] — 2026-11-28
 
 **v9.0.5 — Ổn định lại hai cổng kiểm tra tự động.** Sửa false positive của

@@ -206,6 +206,10 @@
         legal: { label: 'Pháp lý', icon: 'fa-scale-balanced', href: 'legal/', group: 'Tài khoản' }
     };
 
+    /* Nhãn cho trang có tiêu đề riêng nhưng KHÔNG thuộc thanh điều hướng
+       (không thêm vào PAGES để không sinh mục mới ở sidebar). */
+    var EXTRA_LABELS = { aboutme: 'Người sáng lập' };
+
     function pageLabel() {
         if (S.page === 'learn') {
             var h = D.querySelector('main h1');
@@ -216,7 +220,7 @@
             return (lh && lh.textContent.trim()) || 'Pháp lý';
         }
         if (S.page === '404.html' || S.page === '404') return 'Không tìm thấy trang';
-        return (PAGES[S.page] && PAGES[S.page].label) || 'Bá Khí';
+        return (PAGES[S.page] && PAGES[S.page].label) || EXTRA_LABELS[S.page] || 'Bá Khí';
     }
     function adminAllowed() {
         if (S.page === 'founder' || S.page === 'admin') return true;
@@ -622,7 +626,9 @@
             ['Tiến trình', S.base + 'gamification/'],
             ['Trợ lý AI', S.base + 'ai-tutor/'],
             ['Chat', S.base + 'chat/'],
-            ['Studio', S.base + 'studio/']
+            ['Studio', S.base + 'studio/'],
+            /* 9.1.0 — lối vào trang giới thiệu người sáng lập (aboutme/). */
+            ['Người sáng lập', S.base + 'aboutme/']
         ]));
         inner.appendChild(footerCol('Pháp lý & tài khoản', [
             ['Điều khoản dịch vụ', S.base + 'legal/terms.html'],

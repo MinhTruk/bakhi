@@ -149,6 +149,9 @@
        không đốt pin. Chỉ dựa vào thông tin trình duyệt cung cấp, không xin gì
        thêm từ người học. */
     function lowPower() {
+        /* 9.1.0 — BKPerf là nguồn quyết định duy nhất (xem bk-core.js). Chỉ khi
+           trang không nạp bk-core mới tự đo, để không có hai kết luận khác nhau. */
+        if (global.BKPerf && global.BKPerf.tier) return global.BKPerf.tier !== 'high';
         var small = false;
         try {
             small = !!(global.matchMedia && global.matchMedia('(max-width: 720px)').matches);
@@ -173,6 +176,13 @@
     }
     if (D.addEventListener) {
         D.addEventListener('visibilitychange', function () { pauseFx(D.hidden); });
+    }
+    /* Đổi mức hiệu năng trong Cài đặt → vẽ lại lớp hiệu ứng với ngân sách mới,
+       không cần tải lại trang. */
+    if (global.addEventListener) {
+        global.addEventListener('bk:perf', function () {
+            try { autoRepaint(); } catch (e) { }
+        });
     }
 
     /* ------------------------------------------------------- Phạm vi hiển thị */

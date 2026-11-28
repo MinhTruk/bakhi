@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark">
+<head>
+<!--
+  ============================================================================
+  BÁ KHÍ — /aboutme/ : TRANG GIỚI THIỆU NGƯỜI SÁNG LẬP
+
+  SỬA NỘI DUNG Ở ĐÂU:
+  · Mọi chỗ cần điền đều đánh dấu  [ĐIỀN: …]  và có comment HTML "EDIT:"
+    ngay phía trên. Xoá dấu ngoặc khi đã điền (comment có thể giữ lại).
+  · Không có thông tin cá nhân nào được bịa sẵn — tên, tiểu sử, thành tích,
+    trường học, nơi làm việc, sở thích đều là chỗ trống để bạn tự điền.
+  · Ảnh chân dung: thay khối <div class="bka-portrait"> bằng
+    <img src="anh-cua-ban.jpg" alt="…" width="480" height="600" loading="lazy"
+         decoding="async">  (đặt ảnh cùng thư mục aboutme/).
+  · Màu, chữ, khoảng cách: assets/bakhi/bk-about.css (token --bk-*).
+  · Không cần sửa file nào khác trong website.
+  ============================================================================
+-->
+<script src="../assets/bakhi/bk-bkt.js?v=9.1.0" data-bkt-head="1"></script>
+<script src="../assets/bakhi/bk-theme-boot.js?v=9.1.0"></script>
+<link rel="manifest" href="../assets/bakhi/manifest.webmanifest" data-bk-pwa="1">
+<meta name="theme-color" content="#050507" data-bk-pwa="1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Người sáng lập Bá Khí — About Me</title>
+<meta name="description" content="Trang giới thiệu người sáng lập Bá Khí: con người, động lực xây dựng nền tảng, tầm nhìn và những nguyên tắc thiết kế phía sau.">
+<meta name="author" content="Bá Khí">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Bá Khí">
+<meta property="og:title" content="Người sáng lập Bá Khí — About Me">
+<meta property="og:description" content="Con người, động lực và tầm nhìn phía sau Bá Khí.">
+<meta property="og:locale" content="vi_VN">
+<link rel="icon" type="image/svg+xml" href="../assets/bakhi/favicon.svg" sizes="any" data-bk-favicon="1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/bakhi/bk-tokens.css?v=9.1.0">
+<link rel="stylesheet" href="../assets/bakhi/bk-core.css?v=9.1.0">
+<link rel="stylesheet" href="../assets/bakhi/bk-shell.css?v=9.1.0">
+<link rel="stylesheet" href="../assets/bakhi/bk-about.css?v=9.1.0">
+</head>
+<body class="bk-app">
+
+<main class="bka" id="bkaMain">
+
+    <!-- ================= 1. HERO ================= -->
+    <header class="bka-hero">
+        <div class="bka-hero-copy">
+            <p class="bka-eyebrow">Người sáng lập Bá Khí</p>
+            <h1 class="bka-name">
+                <!-- EDIT: tên của bạn -->
+                <span class="bka-placeholder">[ĐIỀN: Họ và tên của bạn]</span>
+            </h1>
+            <p class="bka-lead">
+                <!-- EDIT: một câu mô tả bạn là ai, ngắn và cụ thể -->
+                <span class="bka-placeholder">[ĐIỀN: một câu giới thiệu bản thân — ví dụ “Giáo viên Toán, đang xây một không gian học tập yên tĩnh cho học sinh.”]</span>
+            </p>
+            <ul class="bka-chips" aria-label="Thông tin nhanh">
+                <!-- EDIT: vai trò / nơi làm việc / lĩnh vực — xoá dòng không dùng -->
+                <li><span class="bka-placeholder">[Vai trò]</span></li>
+                <li><span class="bka-placeholder">[Nơi làm việc]</span></li>
+                <li><span class="bka-placeholder">[Lĩnh vực quan tâm]</span></li>
+            </ul>
+        </div>
+
+        <div class="bka-portrait-frame">
+            <div class="bka-portrait">
+                <!-- EDIT: thay bằng <img src="…" alt="Chân dung …" loading="lazy" decoding="async"> -->
+                <span class="bka-portrait-mark" aria-hidden="true">BK</span>
+                <span class="bka-portrait-note">Ảnh chân dung</span>
+            </div>
+            <p class="bka-portrait-caption">
+                <span class="bka-placeholder">[ĐIỀN: chú thích ảnh hoặc địa điểm, thời điểm chụp]</span>
+            </p>
+        </div>
+    </header>
+
+    <!-- ================= 2. HỒ SƠ ================= -->
+    <section class="bka-section" aria-labelledby="bkaProfile">
+        <div class="bka-section-head">
+            <p class="bka-eyebrow">Hồ sơ</p>
+            <h2 id="bkaProfile">Một vài dữ kiện, không phải bản tóm tắt</h2>
+            <p class="bka-sub">Bốn ô dưới đây là chỗ để bạn điền thông tin thật. Không có ô nào được điền sẵn.</p>
+        </div>
+        <dl class="bka-facts">
+            <!-- EDIT: mỗi <div> là một dữ kiện. Thay cả nhãn và giá trị. -->
+            <div class="bka-fact">
+                <dt>Đang làm</dt>
+                <dd class="bka-placeholder">[ĐIỀN: công việc hiện tại]</dd>
+            </div>
+            <div class="bka-fact">
+                <dt>Học vấn</dt>
+                <dd class="bka-placeholder">[ĐIỀN: trường / ngành / khoá]</dd>
+            </div>
+            <div class="bka-fact">
+                <dt>Đang học thêm</dt>
+                <dd class="bka-placeholder">[ĐIỀN: kỹ năng hoặc chủ đề đang theo đuổi]</dd>
+            </div>
+            <div class="bka-fact">
+                <dt>Liên hệ</dt>
+                <dd class="bka-placeholder">[ĐIỀN: email hoặc kênh liên hệ bạn muốn công khai]</dd>
+            </div>
+        </dl>
+    </section>
+
+    <!-- ================= 3. ABOUT ME ================= -->
+    <section class="bka-section" aria-labelledby="bkaAbout">
+        <div class="bka-section-head">
+            <p class="bka-eyebrow">About me</p>
+            <h2 id="bkaAbout">Tôi là ai, ngoài một dự án</h2>
+        </div>
+        <div class="bka-prose">
+            <!-- EDIT: 2–3 đoạn ngắn. Viết ở ngôi thứ nhất, câu cụ thể, tránh sáo ngữ. -->
+            <p><span class="bka-placeholder">[ĐIỀN: đoạn mở đầu — bạn làm gì, cho ai, và điều gì khiến bạn làm việc đó.]</span></p>
+            <p><span class="bka-placeholder">[ĐIỀN: đoạn hai — một trải nghiệm cụ thể đã thay đổi cách bạn nghĩ về việc học hoặc về sản phẩm.]</span></p>
+            <p><span class="bka-placeholder">[ĐIỀN: đoạn ba — hiện tại bạn đang tập trung vào điều gì.]</span></p>
+        </div>
+    </section>
+
+    <!-- ================= 4. CÂU CHUYỆN ================= -->
+    <section class="bka-section" aria-labelledby="bkaStory">
+        <div class="bka-section-head">
+            <p class="bka-eyebrow">Câu chuyện</p>
+            <h2 id="bkaStory">Vì sao Bá Khí tồn tại</h2>
+            <p class="bka-sub">Ba chương ngắn: vấn đề, lựa chọn, và điều đang xây tiếp.</p>
+        </div>
+        <ol class="bka-story">
+            <!-- EDIT: thay tiêu đề và nội dung từng chương. Đây là chỗ đặt động lực thật của bạn. -->
+            <li>
+                <h3>Vấn đề nhìn thấy</h3>
+                <p><span class="bka-placeholder">[ĐIỀN: điều gì trong việc học hiện tại khiến bạn bắt đầu.]</span></p>
+            </li>
+            <li>
+                <h3>Lựa chọn đã làm</h3>
+                <p><span class="bka-placeholder">[ĐIỀN: vì sao bạn chọn tự xây một nền tảng thay vì cách khác.]</span></p>
+            </li>
+            <li>
+                <h3>Điều đang xây tiếp</h3>
+                <p><span class="bka-placeholder">[ĐIỀN: phần đang làm dở và tiêu chí để coi là xong.]</span></p>
+            </li>
+        </ol>
+    </section>
+
+    <!-- ================= 5. TẦM NHÌN ================= -->
+    <section class="bka-section bka-vision" aria-labelledby="bkaVision">
+        <div class="bka-section-head">
+            <p class="bka-eyebrow">Tầm nhìn</p>
+            <h2 id="bkaVision">Nguyên tắc giữ cho sản phẩm không lệch</h2>
+        </div>
+        <blockquote class="bka-quote">
+            <p><span class="bka-placeholder">[ĐIỀN: một câu bạn muốn dùng làm thước đo cho mọi quyết định của Bá Khí.]</span></p>
+        </blockquote>
+        <div class="bka-principles">
+            <!-- EDIT: đổi thành nguyên tắc của bạn; giữ mỗi mục một câu. -->
+            <article>
+                <h3>Yên tĩnh trước tiên</h3>
+                <p>Không quảng cáo, không thông báo đẩy không cần thiết. Màn hình chỉ nói điều đang cần nói.</p>
+            </article>
+            <article>
+                <h3>Tiến trình thuộc về người học</h3>
+                <p>Dữ liệu học tập là của học sinh: xem được, sửa được, và không bị dùng để xếp hạng công khai.</p>
+            </article>
+            <article>
+                <h3>Chậm mà chắc</h3>
+                <p>Tính năng mới chỉ vào khi không làm chậm trang trên máy yếu và không phá vỡ luồng học đang có.</p>
+            </article>
+        </div>
+    </section>
+
+    <!-- ================= 6. SỞ THÍCH ================= -->
+    <section class="bka-section" aria-labelledby="bkaInterests">
+        <div class="bka-section-head">
+            <p class="bka-eyebrow">Sở thích</p>
+            <h2 id="bkaInterests">Ngoài công việc</h2>
+        </div>
+        <ul class="bka-tags" aria-label="Sở thích và mối quan tâm">
+            <!-- EDIT: thay bằng sở thích thật; thêm/bớt <li> tuỳ ý. -->
+            <li class="bka-placeholder">[Sở thích 1]</li>
+            <li class="bka-placeholder">[Sở thích 2]</li>
+            <li class="bka-placeholder">[Sở thích 3]</li>
+            <li class="bka-placeholder">[Sở thích 4]</li>
+            <li class="bka-placeholder">[Đang đọc / đang nghe]</li>
+        </ul>
+    </section>
+
+    <!-- ================= 7. DẤU MỐC ================= -->
+    <section class="bka-section" aria-labelledby="bkaHighlights">
+        <div class="bka-section-head">
+            <p class="bka-eyebrow">Dấu mốc</p>
+            <h2 id="bkaHighlights">Những việc đã làm</h2>
+            <p class="bka-sub">Chỉ điền việc có thật và kiểm chứng được. Để trống cũng không sao — trang vẫn đọc tốt.</p>
+        </div>
+        <div class="bka-highlights">
+            <!-- EDIT: mỗi thẻ = một dấu mốc. Nhân bản hoặc xoá cả <article>. -->
+            <article class="bka-card">
+                <p class="bka-card-kicker">[Năm hoặc giai đoạn]</p>
+                <h3 class="bka-placeholder">[ĐIỀN: tên dấu mốc]</h3>
+                <p class="bka-placeholder">[ĐIỀN: một hai câu về việc đã làm và kết quả cụ thể.]</p>
+            </article>
+            <article class="bka-card">
+                <p class="bka-card-kicker">[Năm hoặc giai đoạn]</p>
+                <h3 class="bka-placeholder">[ĐIỀN: tên dấu mốc]</h3>
+                <p class="bka-placeholder">[ĐIỀN: một hai câu về việc đã làm và kết quả cụ thể.]</p>
+            </article>
+            <article class="bka-card">
+                <p class="bka-card-kicker">[Năm hoặc giai đoạn]</p>
+                <h3 class="bka-placeholder">[ĐIỀN: tên dấu mốc]</h3>
+                <p class="bka-placeholder">[ĐIỀN: một hai câu về việc đã làm và kết quả cụ thể.]</p>
+            </article>
+        </div>
+    </section>
+
+    <!-- ================= 8. KẾT ================= -->
+    <section class="bka-section bka-closing" aria-labelledby="bkaClosing">
+        <h2 id="bkaClosing">Muốn trao đổi?</h2>
+        <p>
+            <!-- EDIT: đổi lời mời và kênh liên hệ. -->
+            <span class="bka-placeholder">[ĐIỀN: lời mời ngắn — ví dụ “Góp ý về Bá Khí hoặc muốn cùng làm một việc gì đó, gửi thư cho tôi.”]</span>
+        </p>
+        <p class="bka-actions">
+            <a class="bka-btn bka-btn-primary" href="../">Vào không gian học tập</a>
+            <!-- EDIT: thay href bằng mailto: hoặc trang liên hệ thật -->
+            <a class="bka-btn" href="https://github.com/MinhTruk/bakhi/issues" target="_blank" rel="noopener noreferrer">Báo lỗi &amp; góp ý</a>
+        </p>
+    </section>
+
+</main>
+
+<script src="../assets/bakhi/bk-core.js?v=9.1.0" defer></script>
+<script src="../assets/bakhi/bk-version.js?v=9.1.0" defer></script>
+<script src="../assets/bakhi/bk-shell.js?v=9.1.0" defer></script>
+<script src="../assets/bakhi/bk-motion.js?v=9.1.0" defer></script>
+<link rel="stylesheet" href="../assets/bakhi/bk-cursor.css?v=9.1.0">
+<script src="../assets/bakhi/bk-cursor.js?v=9.1.0" defer></script>
+    <link rel="stylesheet" href="../assets/bakhi/bk-readme.css?v=9.1.0">
+    <script src="../assets/bakhi/bk-readme.js?v=9.1.0" defer></script>
+</body>
+</html>
+    <link rel="stylesheet" href="../assets/bakhi/bk-themes.css?v=9.1.0">
+<script src="../assets/bakhi/bk-themes.js?v=9.1.0" defer></script><!-- assets/bakhi/bk-rebirth — Quiet Graphite --><link rel="stylesheet" href="../assets/bakhi/bk-rebirth.css?v=9.1.0" data-bk-rebirth="css"><script src="../assets/bakhi/bk-rebirth.js?v=9.1.0" defer data-bk-rebirth="js"></script>

@@ -21,7 +21,17 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
-const VERSION = '9.0.0';
+/* Đọc từ bk-version.js (nguồn duy nhất). Bản cũ ghi cứng '9.0.0' nên mỗi lần
+   chạy lại đã hạ ?v= của mọi trang xuống 9.0.0 — lệch với các asset khác. */
+const VERSION = (function () {
+    try {
+        const src = fs.readFileSync(path.join(ROOT, 'assets/bakhi/bk-version.js'), 'utf8');
+        const m = src.match(/app:\s*'([0-9.]+)'/);
+        return m ? m[1] : '9.0.5';
+    } catch (e) {
+        return '9.0.5';
+    }
+})();
 const MARK = '<!-- assets/bakhi/bk-rebirth — Quiet Graphite -->';
 const SKIP_DIRS = new Set(['.git', 'node_modules', '.next', 'dist', 'build']);
 const CHECK = process.argv.includes('--check');
