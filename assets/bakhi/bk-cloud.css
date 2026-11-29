@@ -15,7 +15,10 @@
        (chặn tab/click bằng inert trong bk-cloud.js).
    Đây chỉ là lớp che thị giác; quyền truy cập vẫn do Edge Function + RLS
    quyết định, không dựa vào việc ẩn DOM. */
-html.bkc-gate-open body > *:not(#bkIdentityGate) { visibility: hidden !important; }
+html.bkc-gate-open body > *:not(#bkIdentityGate):not(.bk-cur) { visibility: hidden !important; }
+/* Con trỏ tuỳ biến là lớp phủ aria-hidden, pointer-events:none — giữ hiện để
+   người dùng vẫn thấy chuột khi màn nhận diện đang mở. */
+html.bkc-gate-open body > .bk-cur { visibility: visible !important; }
 html.bkc-gate-open body > .bkc-modal,
 html.bkc-gate-open body > .bk-overlay,
 html.bkc-gate-open body > .bk-toast-host { visibility: visible !important; }

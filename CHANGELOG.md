@@ -2,6 +2,24 @@
 
 Mọi thay đổi đáng chú ý của Bá Khí. Định dạng dựa trên Keep a Changelog.
 
+## [9.2.1] — 2026-11-29
+
+**v9.2.1 — Sửa khung đăng nhập hai dashboard và con trỏ ở màn nhận diện.**
+Không đổi API, schema, quyền truy cập hay nội dung giáo dục.
+
+### Sửa lỗi
+
+- **Khung đăng nhập `/admin/` và `/founder/` bị app-shell trang chủ làm lệch:**
+  hai trang không còn nạp `bk-rebirth.css`/`bk-rebirth.js`, không nhận class
+  `bk-rebirth`, skip link hay typography của rail; `bk-tokens.css` được đưa vào
+  `<head>` thay vì chèn sau `</html>`. Trang đăng nhập chỉ còn đúng thẻ nhập mã.
+  `tools/inject-rebirth.js` bỏ qua hai tệp này để lần chèn sau không tái phát.
+- **Trình phát nhạc tự nạp ở màn đăng nhập:** `bk-core.js` không tải
+  `bk-music.js` trên `/admin/` và `/founder/`, nên không còn nút nhạc nổi.
+- **Con trỏ tuỳ biến biến mất khi màn nhận diện học sinh mở:** lớp `.bk-cur`
+  được nâng lên `2147483550` (trên gate, dưới màn bảo trì) và được miễn khỏi
+  quy tắc `visibility:hidden`/`inert` của `html.bkc-gate-open`.
+
 ## [9.2.0] — 2026-11-29
 
 **v9.2.0 — VOID Control System: dựng lại giao diện Administrator Dashboard và

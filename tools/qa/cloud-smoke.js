@@ -551,10 +551,14 @@ const html = `<!DOCTYPE html><html lang="vi" class="dark"><head><title>Bá Khí<
     ok('dashboard mở sau khi xác thực', !!dash);
     /* 8.5.0: thêm tab AI Tutor → 15 tab (Bảo trì/Dữ liệu vẫn dành cho Founder). */
     ok('dashboard Administrator có 15 tab (Bảo trì/Dữ liệu dành cho Founder)', !!dash && dash.querySelectorAll('.bkc-tab').length === 15, dash && String(dash.querySelectorAll('.bkc-tab').length));
-    const stats = await until(() => w.document.querySelectorAll('.bkc-stat').length);
-    ok('tab Overview hiển thị số liệu', !!stats && stats === 8, String(stats));
-    ok('Overview có Recent Activity', /admin\.login/.test((w.document.querySelector('.bkc-activity') || {}).textContent || ''));
-    ok('cảnh báo hồ sơ trùng tên', /trùng họ tên/.test(w.document.querySelector('.bkc-pane').textContent));
+    /* 9.2.0 — Tổng quan dựng lại: 6 ô KPI (.vc-stat) + dải sức khoẻ 4 ô
+       (.vc-health-cell), hoạt động dùng .vc-activity. */
+    const stats = await until(() => w.document.querySelectorAll('.vc-stat').length);
+    const quick = await until(() => w.document.querySelectorAll('.vc-quick-item').length);
+    ok('tab Overview hiển thị số liệu', !!stats && stats === 6, String(stats));
+    ok('tab Overview có lối tắt tác nghiệp', !!quick && quick === 5, String(quick));
+    ok('Overview có Recent Activity', /admin\.login/.test((w.document.querySelector('.vc-activity') || {}).textContent || ''));
+    ok('cảnh báo hồ sơ trùng tên', /Trần Văn Bách/.test((w.document.querySelector('.vc-attention-item') || {}).textContent || ''));
 
     w.BKDashboard.tab('notifications');
     const pushBtn = await until(() => Array.from(w.document.querySelectorAll('.bkc-btn')).find((b) => b.textContent === 'PUSH NOTIFICATION NOW'));

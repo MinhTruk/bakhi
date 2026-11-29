@@ -2290,6 +2290,9 @@
     try {
         if (window.BKMusicLoaded) return;
         window.BKMusicLoaded = true;
+        // Administrator / Founder: màn đăng nhập chỉ có khung nhập mã.
+        var path = (location.pathname || '').replace(/index\.html$/, '');
+        if (/(^|\/)(admin|founder)\/?$/.test(path)) return;
         if (document.querySelector('script[src*="bk-music.js"]')) return;
         var cur = document.currentScript;
         var src = 'assets/bakhi/bk-music.js';

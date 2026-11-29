@@ -409,6 +409,8 @@
             if (keep && (node === keep || node.contains(keep))) continue;
             var tag = node.tagName;
             if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'LINK') continue;
+            // Lớp con trỏ tuỳ biến không tương tác: đừng khoá nó bằng inert.
+            if (node.classList && node.classList.contains('bk-cur')) continue;
             try {
                 if (on) {
                     if ('inert' in node && !node.hasAttribute('inert')) {

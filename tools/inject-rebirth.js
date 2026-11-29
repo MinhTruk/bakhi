@@ -86,6 +86,10 @@ function inject(file, html) {
     return out.replace(/\s+$/, '') + '\n';
 }
 
+/* Administrator / Founder tự dựng khung đăng nhập và console riêng: không
+   nhận app-shell (rail, skip link, typography) vì lớp đó đẩy lệch bố cục. */
+const NO_SHELL = new Set(['admin/index.html', 'founder/index.html']);
+
 function processFile(file) {
     let html = fs.readFileSync(file, 'utf8');
     if (!/<html[\s>]/i.test(html) || !/<\/body>/i.test(html)) {
@@ -93,7 +97,8 @@ function processFile(file) {
     }
     const original = html;
     html = stripRebirth(html);
-    html = inject(file, html);
+    const relPath = path.relative(ROOT, file).replace(/\\/g, '/');
+    if (!NO_SHELL.has(relPath)) html = inject(file, html);
     const changed = html !== original;
     if (changed && !CHECK) fs.writeFileSync(file, html, 'utf8');
     return { file, changed };

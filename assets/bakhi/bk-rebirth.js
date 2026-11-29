@@ -955,6 +955,22 @@
     function mount() {
         S.base = basePath();
         S.page = pathKey();
+
+        /* Administrator / Founder là bề mặt đăng nhập + console độc lập, dùng
+           trọn bộ token và khung của riêng chúng. Trước đây nơi này vẫn nhận
+           class bk-rebirth, skip link và typography của app-shell → body bị
+           đẩy theo padding của rail trang chủ và khung đăng nhập lệch bố cục.
+           Dừng hẳn trước khi chạm vào DOM. */
+        if (S.page === 'admin' || S.page === 'founder') {
+            global.BKRebirth = {
+                __ready: true,
+                version: (global.BAKHI_VERSION && global.BAKHI_VERSION.app) || '',
+                page: S.page,
+                base: S.base
+            };
+            return;
+        }
+
         D.body.classList.add('bk-rebirth');
         D.body.setAttribute('data-bk-page', S.page);
         html.classList.add('bk-rebirth-html');
@@ -965,9 +981,9 @@
         hideLegacyChrome();
         watchWallpaper();
 
-        // Studio / Founder / Admin là bề mặt workspace có chrome riêng:
-        // chỉ áp token + typography, không chèn rail/topbar/footer để không phá bố cục.
-        var workspace = S.page === 'founder' || S.page === 'admin' || S.page === 'studio';
+        // Studio là bề mặt workspace có chrome riêng: chỉ áp token + typography,
+        // không chèn rail/topbar/footer để không phá bố cục.
+        var workspace = S.page === 'studio';
 
         var skip = el('a', 'bk-skip', 'Bỏ qua điều hướng');
         skip.href = '#' + ((main && main.id) || 'bkMain');
