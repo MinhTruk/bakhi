@@ -96,9 +96,14 @@ function processFile(file) {
         return { file, skipped: true };
     }
     const original = html;
+    /* Git trên Windows có thể trả về CRLF: xử lý trên LF rồi trả lại đúng kiểu
+       xuống dòng của tệp, tránh --check báo lệch ở mọi trang. */
+    const crlf = /\r\n/.test(html);
+    if (crlf) html = html.replace(/\r\n/g, '\n');
     html = stripRebirth(html);
     const relPath = path.relative(ROOT, file).replace(/\\/g, '/');
     if (!NO_SHELL.has(relPath)) html = inject(file, html);
+    if (crlf) html = html.replace(/\r?\n/g, '\r\n');
     const changed = html !== original;
     if (changed && !CHECK) fs.writeFileSync(file, html, 'utf8');
     return { file, changed };
