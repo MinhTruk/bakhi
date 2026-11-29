@@ -2,6 +2,24 @@
 
 Mọi thay đổi đáng chú ý của Bá Khí. Định dạng dựa trên Keep a Changelog.
 
+## [9.1.1] — 2026-11-29
+
+**v9.1.1 — Sửa ba lỗi giao diện phát hiện khi đăng nhập thật vào hai dashboard.**
+Không đổi API, schema hay nội dung giáo dục.
+
+### Sửa lỗi
+
+- **Thẻ đăng nhập `/admin/` và `/founder/` tràn hết màn hình:** `main.bkadm-card`
+  cũng là `<main>`, nên bị `body.bk-rebirth main` cùng khung dashboard
+  (`body.bk-rebirth[data-bk-page="admin"] main`) đè `width`/`padding`. Hai quy tắc
+  đó nay bỏ qua `.bkadm-card`; bảng điều khiển sau khi đăng nhập vẫn toàn chiều rộng.
+- **CSS lớp cloud không bao giờ cập nhật ở trình duyệt cũ:** `injectCss()` trong
+  `bk-cloud.js` ghim `bk-cloud.css?v=3.9.0`. Giờ đọc `?v=` thật của một tài nguyên
+  đã có trong trang.
+- **Danh sách thông báo bị bẻ chữ thành cột dọc:** form và danh sách nay xếp dọc
+  trong dashboard Founder/Administrator (`.bkc-stack`), để bảng 7 cột có đủ chỗ
+  thay vì nhồi vào cột 1fr cạnh form.
+
 ## [9.1.0] — 2026-11-28
 
 **v9.1.0 — Phân tầng hiệu năng thích ứng, trang Người sáng lập, khoá lớp đăng nhập

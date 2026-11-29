@@ -15,7 +15,7 @@
     if (!D || global.BKDashboardLoaded) return;
     global.BKDashboardLoaded = true;
 
-    var APP_VERSION = '9.1.0';
+    var APP_VERSION = '9.1.1';
 
     var TYPES = [['general', 'Chung'], ['announcement', 'Thông báo'], ['update', 'Cập nhật'],
         ['important', 'Quan trọng'], ['maintenance', 'Bảo trì']];
@@ -1598,7 +1598,9 @@
         pane.appendChild(statsHost);
         loadStats();
 
-        var layout = h('div', 'bkc-split');
+        /* Form và danh sách xếp dọc: danh sách có 7 cột, để cạnh form trong
+           cột 1fr thì tiêu đề bị bẻ thành hàng chục dòng. */
+        var layout = h('div', 'bkc-stack');
         pane.appendChild(layout);
 
         var formCard = card(editing ? 'Chỉnh sửa thông báo' : 'Tạo thông báo',
