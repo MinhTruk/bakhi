@@ -1702,7 +1702,7 @@
        Công khai
        ------------------------------------------------------------------ */
     var API = {
-        version: '9.2.1',
+        version: '9.3.0',
         MODES: MODE_FALLBACK,
 
         /* Gắn giao diện đầy đủ vào một phần tử (trang /ai-tutor/). */

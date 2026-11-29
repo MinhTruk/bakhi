@@ -88,7 +88,7 @@ function inject(file, html) {
 
 /* Administrator / Founder tự dựng khung đăng nhập và console riêng: không
    nhận app-shell (rail, skip link, typography) vì lớp đó đẩy lệch bố cục. */
-const NO_SHELL = new Set(['admin/index.html', 'founder/index.html']);
+const NO_SHELL = new Set(['admin/index.html', 'founder/index.html', 'aboutme/index.html']);
 
 function processFile(file) {
     let html = fs.readFileSync(file, 'utf8');

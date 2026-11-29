@@ -113,6 +113,21 @@ Chi tiết: [REPORT_ISSUE.md](REPORT_ISSUE.md).
 - **Đồng bộ**: realtime `app_settings` cập nhật tức thời; sau khi kết nối realtime được khôi
   phục, `bk-cloud.js` đọc lại feature flag nên không cần xoá cache hay cài lại.
 
+## A3. Cosmic Chain — `/aboutme/` (9.3.0)
+
+- **Hành trình liên tục:** một đường SVG nối các ngôi sao theo đúng thứ tự
+  ngang → chéo xuống phải → vòng sang trái → thẳng đứng → hố đen. Đường vẽ dần theo cuộn;
+  số sao và độ dài trang tính từ số mục Founder đã xuất bản, không hardcode.
+- **Khung thông tin:** gõ chữ monospace có con trỏ, hỗ trợ tiếng Việt/Unicode, nút “Hiện hết”,
+  không gõ lại nội dung đã xem; media nhiều tệp giữ tỉ lệ gốc, tải lười, hiệu ứng con trỏ ảo kéo ảnh.
+- **Hố đen:** đĩa bồi tụ, vòng thấu kính, điểm sáng quỹ đạo; kéo được bằng chuột/cảm ứng;
+  bấm tâm để “nuốt” cảnh và quay về đầu trang mà không tải lại.
+- **Quản trị:** tab **All About Me** trong Founder Dashboard — thống kê, tìm/lọc, tạo/sửa/xoá,
+  nhân bản, xuất bản, kéo-thả thứ tự, nhiều media, xem trước `?preview=1`. Chỉ Founder.
+- **Hiệu năng:** SVG/CSS, không WebGL; `requestAnimationFrame`, đo lại có debounce, ba mức
+  chất lượng, tôn trọng `prefers-reduced-motion`.
+- **Điều hướng:** nút `← Back to home` về trang chủ; nút quay lại chuỗi sau khi vào hố đen.
+
 ## B. Developer Playground 2.1 — 14 tab (`Ctrl+Shift+G`, sau khi xác thực Dev Code)
 
 Dev Code nằm trong **Cài đặt → Nhà phát triển → Dev Code**, xác minh ở Edge Function

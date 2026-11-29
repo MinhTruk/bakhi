@@ -541,6 +541,35 @@ client chỉ đọc dữ liệu của mình qua RLS; mọi thao tác ghi đi qua
 Chi tiết đầy đủ: `docs/AI_TUTOR_ARCHITECTURE.md`. Không sửa `chat-api`/`bk-chat.js` khi
 làm việc với Trợ lý AI (xem `docs/AI_TUTOR_AUDIT_V850.md` mục 3.1).
 
+### 2.11. Cosmic Chain — `/aboutme/` (9.3.0)
+
+```
+/aboutme/  (bk-cosmic.css + aboutme/js/cosmic.js)
+   → REST /rest/v1/about_entries?status=eq.published   (anon, chỉ bản đã xuất bản)
+   → media: bucket công khai about-media (URL do Founder tải lên)
+
+Founder Dashboard → tab All About Me (bk-founder-about.js)
+   → BKCloud.adminAction('about.*') → admin-actions (service_role, chỉ founder)
+   → about.media.sign sinh signed upload URL, trình duyệt PUT trực tiếp
+```
+
+| Tệp | Vai trò |
+|---|---|
+| `aboutme/index.html` | Vỏ trang: SVG path, panel, dock, hố đen, nút Back to home. |
+| `aboutme/js/cosmic.js` | Engine: tải dữ liệu, dựng path/star theo số mục, scroll, gõ chữ, media, hố đen. |
+| `assets/bakhi/bk-cosmic.css` | Giao diện cosmic, responsive, reduced-motion, chế độ máy yếu. |
+| `assets/bakhi/bk-founder-about.js` | Tab quản trị All About Me (CRUD, reorder, media, preview). |
+| `supabase/migrations/20261226000000_bakhi_v860_about_me.sql` | `about_entries` + bucket `about-media`. |
+| `supabase/functions/admin-actions/index.ts` | Action `about.list/save/delete/reorder/media.sign`. |
+
+- Bảng `about_entries` chỉ có policy SELECT cho `status = 'published'`; không policy ghi.
+  Mọi thao tác ghi đi qua `admin-actions` sau khi kiểm tra `admin_sessions.scope = 'founder'`.
+- Số ngôi sao, độ dài hành trình, vị trí và các điểm quanh hố đen đều sinh từ số mục thật;
+  không có hằng số số sao trong mã.
+- `?preview=1` đọc `sessionStorage['bakhiAboutPreview.v1']` do tab quản trị đặt, không gọi máy chủ.
+- Media lưu metadata `{kind,path,url,alt,caption,width,height}`; bucket công khai, 15 MB/tệp.
+- Trang không nhận app-shell rebirth và không nạp Music Player (`tools/inject-rebirth.js`, `bk-core.js`).
+
 ## 3. Mô hình dữ liệu
 
 Từ 8.0.0, bốn bảng của hệ thống báo cáo nằm trong

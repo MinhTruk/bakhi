@@ -77,7 +77,7 @@ trên production · **Blocked** = thiếu quyền/điều kiện.
 
 | Function | Source | `config.toml` | Production |
 |---|---|---|---|
-| `admin-actions` | ✅ `admin-actions/index.ts` | ✅ `verify_jwt = false` | ✅ Deployed 8.2.0 (`SERVER_VERSION 8.2.0`) — `401 NO_DEV_SESSION` khi không có phiên |
+| `admin-actions` | ✅ `admin-actions/index.ts` | ✅ `verify_jwt = false` | ✅ Deployed 9.3.0 — có nhóm action `about.*` (Cosmic Chain), chỉ Founder |
 | `admin-auth` | ✅ | ✅ `verify_jwt = false` | ✅ Deployed — `401 BAD_DEV_CODE` khi mã sai |
 | `bind-student-session` | ✅ | ✅ `verify_jwt = false` | ✅ Deployed — `401 NO_SESSION` khi thiếu phiên |
 | `changelog-sync` | ✅ | ✅ `verify_jwt = false` | ✅ Deployed — `401 BAD_SYNC_TOKEN` khi sai token |
@@ -428,6 +428,12 @@ Report Issue dùng **một** bucket **private** tên `report-attachments`, đư�
 `image/png`, `image/jpeg`, `image/webp`, `image/gif`, `application/pdf`. Học sinh chỉ
 ghi/đọc trong thư mục uuid của mình; Administrator/Founder xem tệp qua signed URL hạn 1 giờ
 do Edge Function sinh ra. Không bao giờ để bucket này `public = true`.
+
+Cosmic Chain dùng **một** bucket công khai tên `about-media`, được migration
+`20261226000000_bakhi_v860_about_me.sql` tạo sẵn: 15 MB/tệp, nhận PNG, JPG, WebP, GIF, SVG,
+MP4, WebM. Không có policy ghi cho `anon`/`authenticated`; Founder tải lên bằng signed upload
+URL do `admin-actions → about.media.sign` sinh ra. Bảng `about_entries` chỉ cho đọc bản
+`status = 'published'`; mọi thao tác ghi đi qua `admin-actions`.
 
 Nếu bạn muốn lưu bản gốc TXT để đối chiếu, tạo bucket **private** tên `rosters`:
 

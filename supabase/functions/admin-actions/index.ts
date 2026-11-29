@@ -7,6 +7,36 @@
 // index.ts. Các hàm dưới đây giữ nguyên hành vi của supabase/functions/_shared.
 import { createClient, type SupabaseClient } from 'https://esm.sh/@supabase/supabase-js@2.45.4';
 
+const ABOUT_STATUSES = new Set(['draft', 'published']);
+const ABOUT_MEDIA_TYPES = new Set([
+    'image/png', 'image/jpeg', 'image/webp', 'image/gif', 'image/svg+xml',
+    'video/mp4', 'video/webm'
+]);
+
+/* Media chỉ nhận cấu trúc đã biết; URL do Edge Function sinh, client không
+   tự đặt đường dẫn ra ngoài bucket. Trả null khi mảng sai kiểu. */
+function aboutMedia(value: unknown): Array<Record<string, unknown>> | null {
+    if (value == null) return [];
+    if (!Array.isArray(value) || value.length > 12) return null;
+    const out: Array<Record<string, unknown>> = [];
+    for (const item of value) {
+        if (!item || typeof item !== 'object') return null;
+        const m = item as Record<string, unknown>;
+        const kind = m.kind === 'video' ? 'video' : 'image';
+        const path = String(m.path ?? '').trim();
+        const url = String(m.url ?? '').trim();
+        if (!path || path.length > 300 || !url.startsWith('https://')) return null;
+        const width = Math.max(0, Math.round(Number(m.width) || 0));
+        const height = Math.max(0, Math.round(Number(m.height) || 0));
+        out.push({
+            kind, path, url, width, height,
+            alt: String(m.alt ?? '').slice(0, 200),
+            caption: String(m.caption ?? '').slice(0, 300)
+        });
+    }
+    return out;
+}
+
 const corsHeaders: Record<string, string> = {
     'Access-Control-Allow-Origin': '*',
     'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type, x-admin-token',
@@ -1172,7 +1202,7 @@ const DEFAULT_TITLES: TitleDef[] = [
 ];
 
 const TITLE_BY_ID = new Map<string, TitleDef>(DEFAULT_TITLES.map((t) => [t.id, t]));
-const SERVER_VERSION = '9.2.1';
+const SERVER_VERSION = '9.3.0';
 
 /* Cơ cấu danh mục: 99 = 74 tự động + 21 Founder + 2 Developer + 2 Administrator.
    Trả kèm mọi phản hồi trao tặng để giao diện không phải tự đếm hay viết cứng. */
@@ -1767,7 +1797,9 @@ Deno.serve(async (req) => {
         'students.inventory', 'admin.items.list', 'students.export', 'logs.export',
         'data.integrity', 'maintenance.history', 'admin.grantHistory',
         'titles.list', 'titles.holders', 'titles.save', 'titles.grant',
-        'titles.revoke', 'titles.delete'
+        'titles.revoke', 'titles.delete',
+        'about.list', 'about.save', 'about.delete', 'about.reorder',
+        'about.media.sign'
     ]);
     if (founderOnly.has(action) && scope !== 'founder') {
         return fail(403, 'FOUNDER_ONLY', 'Chức năng này chỉ dành cho Founder Dashboard.');
@@ -2624,6 +2656,123 @@ Deno.serve(async (req) => {
                     room_id: roomId
                 });
                 return json({ ok: true, muted });
+            }
+
+            /* ------------------------------ ALL ABOUT ME --------------------------- */
+            /* Nội dung Cosmic Chain ở /aboutme/. Chỉ Founder; mọi ghi đi qua đây
+               để client không bao giờ chạm service role hay policy ghi. */
+            case 'about.list': {
+                const { data, error } = await client.from('about_entries')
+                    .select('*').order('sort_order', { ascending: true })
+                    .order('created_at', { ascending: true });
+                if (error) throw error;
+                return json({ ok: true, entries: data ?? [] });
+            }
+
+            case 'about.save': {
+                const raw = (body.entry && typeof body.entry === 'object' ? body.entry : body) as Record<string, unknown>;
+                const id = str(raw.id, 40);
+                const title = str(raw.title, 120);
+                if (!title) return fail(400, 'MISSING_TITLE', 'Cần nhập tiêu đề cho ngôi sao.');
+                const status = ABOUT_STATUSES.has(str(raw.status, 20)) ? str(raw.status, 20) : 'draft';
+                const accent = str(raw.accent, 7);
+                if (accent && !/^#[0-9a-fA-F]{6}$/.test(accent)) {
+                    return fail(400, 'BAD_ACCENT', 'Màu nhấn phải ở dạng #rrggbb.');
+                }
+                const media = aboutMedia(raw.media);
+                if (media === null) return fail(400, 'BAD_MEDIA', 'Danh sách media không hợp lệ.');
+                const tags = (Array.isArray(raw.tags) ? raw.tags : [])
+                    .map((t) => str(t, 24)).filter(Boolean).slice(0, 12);
+                const row = {
+                    title,
+                    category: str(raw.category, 60) || 'Giới thiệu',
+                    subtitle: str(raw.subtitle, 160),
+                    summary: str(raw.summary, 400),
+                    body: str(raw.body, 20000),
+                    tags,
+                    status,
+                    star_size: Math.min(2, Math.max(.5, Number(raw.star_size) || 1)),
+                    glow: Math.min(2, Math.max(0, Number(raw.glow) || 1)),
+                    accent,
+                    media
+                };
+                if (id) {
+                    const { data, error } = await client.from('about_entries')
+                        .update(row).eq('id', id).select().maybeSingle();
+                    if (error) throw error;
+                    if (!data) return fail(404, 'NOT_FOUND', 'Không tìm thấy ngôi sao này.');
+                    await logAction(client, 'about.save', 'about_entry', id, { title, status });
+                    return json({ ok: true, entry: data });
+                }
+                const { data: last } = await client.from('about_entries')
+                    .select('sort_order').order('sort_order', { ascending: false }).limit(1).maybeSingle();
+                const { data, error } = await client.from('about_entries')
+                    .insert({ ...row, sort_order: (Number(last?.sort_order) || 0) + 10 })
+                    .select().maybeSingle();
+                if (error) throw error;
+                if (data) await logAction(client, 'about.create', 'about_entry', data.id, { title, status });
+                return json({ ok: true, entry: data });
+            }
+
+            case 'about.delete': {
+                const id = str(body.id, 40);
+                if (!id) return fail(400, 'MISSING_ID', 'Thiếu id ngôi sao.');
+                const { data: row } = await client.from('about_entries')
+                    .select('id, title, media').eq('id', id).maybeSingle();
+                if (!row) return fail(404, 'NOT_FOUND', 'Không tìm thấy ngôi sao này.');
+                const { error } = await client.from('about_entries').delete().eq('id', id);
+                if (error) throw error;
+                const paths = (Array.isArray(row.media) ? row.media : [])
+                    .map((m: Record<string, unknown>) => str(m.path, 300)).filter(Boolean);
+                if (paths.length) {
+                    try { await client.storage.from('about-media').remove(paths); } catch { /* tệp mồ côi không chặn xoá */ }
+                }
+                await logAction(client, 'about.delete', 'about_entry', id, { title: row.title });
+                return json({ ok: true });
+            }
+
+            case 'about.reorder': {
+                const ids = (Array.isArray(body.ids) ? body.ids : []).map((v) => str(v, 40)).filter(Boolean);
+                if (!ids.length || ids.length > 200) return fail(400, 'BAD_ORDER', 'Danh sách thứ tự không hợp lệ.');
+                const { data: found, error } = await client.from('about_entries')
+                    .select('id').in('id', ids);
+                if (error) throw error;
+                if ((found ?? []).length !== ids.length) {
+                    return fail(409, 'STALE_ORDER', 'Danh sách đã thay đổi. Hãy tải lại rồi sắp xếp lại.');
+                }
+                for (let i = 0; i < ids.length; i++) {
+                    const { error: upErr } = await client.from('about_entries')
+                        .update({ sort_order: (i + 1) * 10 }).eq('id', ids[i]);
+                    if (upErr) throw upErr;
+                }
+                await logAction(client, 'about.reorder', 'about_entry', '', { count: ids.length });
+                return json({ ok: true });
+            }
+
+            case 'about.media.sign': {
+                const name = str(body.filename, 200);
+                const type = str(body.content_type, 80).toLowerCase();
+                const size = Number(body.size) || 0;
+                if (!ABOUT_MEDIA_TYPES.has(type)) {
+                    return fail(400, 'BAD_TYPE', 'Chỉ nhận PNG, JPG, WebP, GIF, SVG, MP4 hoặc WebM.');
+                }
+                if (!size || size > 15728640) {
+                    return fail(400, 'BAD_SIZE', 'Tệp phải nhỏ hơn 15 MB.');
+                }
+                const ext = (name.match(/\.[a-z0-9]{2,5}$/i) || [''])[0].toLowerCase()
+                    || (type === 'image/svg+xml' ? '.svg' : type.startsWith('video/') ? '.mp4' : '.png');
+                const path = `stars/${crypto.randomUUID()}${ext}`;
+                const { data, error } = await client.storage.from('about-media')
+                    .createSignedUploadUrl(path);
+                if (error) throw error;
+                const base = (Deno.env.get('SUPABASE_URL') ?? '').replace(/\/$/, '');
+                return json({
+                    ok: true,
+                    path,
+                    token: data?.token ?? '',
+                    signedUrl: data?.signedUrl ?? '',
+                    publicUrl: `${base}/storage/v1/object/public/about-media/${path}`
+                });
             }
 
             /* ------------------------------ Thông báo ------------------------------ */

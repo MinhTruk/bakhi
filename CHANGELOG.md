@@ -2,6 +2,34 @@
 
 Mọi thay đổi đáng chú ý của Bá Khí. Định dạng dựa trên Keep a Changelog.
 
+## [9.3.0] — 2026-11-29
+
+**v9.3.0 — ALL ABOUT ME: Cosmic Chain.** Trang /aboutme/ trở thành một hành
+trình tương tác liên tục, nội dung do Founder quản lý trong dashboard.
+Không đổi API học tập, schema học sinh hay nội dung giáo dục.
+
+### Tính năng
+
+- **Chuỗi sao liên tục:** đường dẫn SVG vẽ dần theo cuộn theo đúng trình tự
+  ngang → chéo xuống phải → vòng sang trái → thẳng đứng; số ngôi sao, độ dài
+  hành trình và vị trí đều sinh từ số mục thực tế.
+- **Khung thông tin:** gõ chữ monospace có con trỏ nhấp nháy, hỗ trợ tiếng Việt,
+  bỏ qua bằng nút “Hiện hết”, không gõ lại nội dung đã xem; media nhiều tệp
+  giữ đúng tỉ lệ gốc, tải lười, có hiệu ứng con trỏ ảo kéo ảnh vào khung.
+- **Hố đen cuối hành trình:** đĩa bồi tụ nhiều lớp, vòng thấu kính, điểm sáng
+  quay quanh; kéo được bằng chuột/cảm ứng; chạm tâm để nội dung sụp vào và
+  quay lại đầu chuỗi mà không tải lại trang.
+- **Founder Dashboard → All About Me:** thống kê, tìm/lọc, thêm/sửa/xoá/nhân
+  bản, xuất bản, sắp xếp kéo-thả, tải nhiều media qua signed upload URL, xem
+  trước bản nháp.
+- **Dữ liệu:** bảng `about_entries` + bucket `about-media`; RLS chỉ cho đọc
+  dòng `published`, không có policy ghi — mọi thay đổi qua `admin-actions`
+  với kiểm tra phiên Founder ở máy chủ.
+
+### Sửa lỗi
+
+- Không còn trang giới thiệu tĩnh với các chỗ trống `[ĐIỀN: …]`.
+
 ## [9.2.1] — 2026-11-29
 
 **v9.2.1 — Sửa khung đăng nhập hai dashboard và con trỏ ở màn nhận diện.**

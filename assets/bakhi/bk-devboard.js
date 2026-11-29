@@ -15,7 +15,7 @@
     if (!D || global.BKDashboardLoaded) return;
     global.BKDashboardLoaded = true;
 
-    var APP_VERSION = '9.2.1';
+    var APP_VERSION = '9.3.0';
 
     var TYPES = [['general', 'Chung'], ['announcement', 'Thông báo'], ['update', 'Cập nhật'],
         ['important', 'Quan trọng'], ['maintenance', 'Bảo trì']];
@@ -37,6 +37,7 @@
         ['chat', 'Chat', 'fa-comments'],
         ['whatsnew', "What's New", 'fa-star'],
         ['changelog', 'Changelog', 'fa-code-branch'],
+        ['aboutme', 'All About Me', 'fa-star'],
         ['logs', 'Nhật ký', 'fa-clock-rotate-left'],
         ['monitoring', 'Giám sát', 'fa-heart-pulse'],
         ['observability', 'Vận hành', 'fa-chart-line'],
@@ -51,7 +52,7 @@
         { label: 'Người sáng lập', tabs: ['founder'] },
         { label: 'Điều hành', tabs: ['overview', 'reports', 'notifications'] },
         { label: 'Học sinh', tabs: ['students', 'profiles', 'badges', 'gamification'] },
-        { label: 'Nội dung & AI', tabs: ['ai', 'chat', 'whatsnew', 'changelog'] },
+        { label: 'Nội dung & AI', tabs: ['ai', 'chat', 'whatsnew', 'changelog', 'aboutme'] },
         { label: 'Hệ thống', tabs: ['logs', 'monitoring', 'observability', 'permissions', 'settings'] },
         { label: 'Nền tảng', tabs: ['maintenance', 'data'] }
     ];
@@ -67,6 +68,7 @@
         notifications: 'Soạn, xem trước và xuất bản thông báo tức thời',
         whatsnew: 'Bật/tắt khối "Cập nhật gần đây" và xem trước nội dung',
         changelog: 'Quản lý lịch sử phiên bản hiển thị trên website',
+        aboutme: 'Các ngôi sao trong Cosmic Chain ở /aboutme/: nội dung, media và thứ tự',
         logs: 'Nhật ký thao tác quản trị trên máy chủ',
         monitoring: 'Sức khoẻ máy chủ, đồng bộ và lỗi gần đây',
         observability: 'Metrics runtime: latency, lỗi, AI Primary/Fallback, token và chi phí ước tính',
@@ -109,7 +111,7 @@
     }
     var TABS = ALL_TABS.filter(function (t) {
         if (isFounder()) return true;
-        return t[0] !== 'maintenance' && t[0] !== 'data' && t[0] !== 'observability';
+        return t[0] !== 'maintenance' && t[0] !== 'data' && t[0] !== 'observability' && t[0] !== 'aboutme';
     });
     if (isFounder()) TABS.push(['founder', 'Founder', 'fa-crown']);
     var tabState = isFounder() ? 'founder' : 'admin';
@@ -919,6 +921,7 @@
             notifications: renderNotifications,
             whatsnew: renderWhatsNewAdmin,
             changelog: renderChangelog,
+            aboutme: renderAbout,
             logs: renderLogs,
             monitoring: renderMonitoring,
             observability: renderObservability,
@@ -1224,6 +1227,16 @@
             recent.body.appendChild(alertBox(err.message || 'Không tải được tổng quan.', 'error'));
             attention.body.appendChild(alertBox('Không tải được dữ liệu cần chú ý.', 'warn'));
         });
+    }
+
+    /* ------------------------------ All About Me --------------------------
+       Nội dung Cosmic Chain do mô-đun riêng dựng; tab chỉ có ở Founder
+       Dashboard và máy chủ chặn mọi action about.* với Administrator. */
+    function renderAbout(pane) {
+        if (global.BKAboutAdmin && typeof global.BKAboutAdmin.render === 'function') {
+            return global.BKAboutAdmin.render(pane);
+        }
+        pane.appendChild(alertBox('Chưa tải được mô-đun All About Me. Hãy tải lại trang.', 'error'));
     }
 
     /* ------------------------------ Notifications ------------------------- */

@@ -2291,8 +2291,9 @@
         if (window.BKMusicLoaded) return;
         window.BKMusicLoaded = true;
         // Administrator / Founder: màn đăng nhập chỉ có khung nhập mã.
+        // /aboutme/ là trải nghiệm toàn màn hình, không có chỗ cho trình phát nổi.
         var path = (location.pathname || '').replace(/index\.html$/, '');
-        if (/(^|\/)(admin|founder)\/?$/.test(path)) return;
+        if (/(^|\/)(admin|founder|aboutme)\/?$/.test(path)) return;
         if (document.querySelector('script[src*="bk-music.js"]')) return;
         var cur = document.currentScript;
         var src = 'assets/bakhi/bk-music.js';
