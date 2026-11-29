@@ -52,6 +52,20 @@
     }
     function str(v, max) { return String(v == null ? '' : v).trim().slice(0, max); }
 
+    /* Mở bản xem trước trong chính cảnh 3D của /aboutme/.
+       sessionStorage được trình duyệt sao chép sang tab mới cùng origin. */
+    function openPreview(mode, list) {
+        if (!list || !list.length) { toast('Chưa có ngôi sao nào để xem trước.', 'error'); return; }
+        var s = global.sessionStorage;
+        if (s) {
+            try { s.setItem('bakhiAboutPreview.v1', JSON.stringify(list)); }
+            catch (e) { toast('Không lưu được bản xem trước.', 'error'); return; }
+        }
+        var url = '../aboutme/?preview=1&mode=' + mode;
+        if (mode === 'hole') url += '&star=1';
+        global.open(url, '_blank', 'noopener');
+    }
+
     /* ------------------------------------------------------------- Render */
     function render(pane) {
         pane.textContent = '';
@@ -65,6 +79,12 @@
         var add = btn('+ Add new star', 'bkc-btn-primary', function () { startEdit(null); }, 'fa-plus');
         add.classList.add('bkaa-add');
         actions.appendChild(add);
+        actions.appendChild(btn('Hành trình 3D', 'bkc-btn-ghost', function () {
+            openPreview('journey', S.items);
+        }, 'fa-route'));
+        actions.appendChild(btn('Hố đen 3D', 'bkc-btn-ghost', function () {
+            openPreview('hole', S.items);
+        }, 'fa-circle-half-stroke'));
         var stats = h('div', 'bkaa-stats');
         actions.appendChild(stats);
         root.appendChild(actions);
@@ -459,11 +479,9 @@
 
         var footer = h('div', 'bkaa-editor-foot');
         footer.appendChild(btn('Huỷ', 'bkc-btn-ghost', closeEditor));
-        var preview = btn('Xem trước', 'bkc-btn-ghost', function () {
+        var preview = btn('Xem trước 3D', 'bkc-btn-ghost', function () {
             collect();
-            var s = global.sessionStorage;
-            if (s) s.setItem('bakhiAboutPreview.v1', JSON.stringify([draft]));
-            global.open('../aboutme/?preview=1', '_blank', 'noopener');
+            openPreview('hole', [draft]);
         }, 'fa-eye');
         footer.appendChild(preview);
         var save = btn(S.editing ? 'Lưu thay đổi' : 'Tạo ngôi sao', 'bkc-btn-primary', function (e) {

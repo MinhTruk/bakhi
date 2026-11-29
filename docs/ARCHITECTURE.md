@@ -541,7 +541,7 @@ client chỉ đọc dữ liệu của mình qua RLS; mọi thao tác ghi đi qua
 Chi tiết đầy đủ: `docs/AI_TUTOR_ARCHITECTURE.md`. Không sửa `chat-api`/`bk-chat.js` khi
 làm việc với Trợ lý AI (xem `docs/AI_TUTOR_AUDIT_V850.md` mục 3.1).
 
-### 2.11. Cosmic Chain — `/aboutme/` (9.3.0)
+### 2.11. Cosmic Chain 3D — `/aboutme/` (9.4.0)
 
 ```
 /aboutme/  (bk-cosmic.css + aboutme/js/cosmic.js)
@@ -555,7 +555,7 @@ Founder Dashboard → tab All About Me (bk-founder-about.js)
 
 | Tệp | Vai trò |
 |---|---|
-| `aboutme/index.html` | Vỏ trang: SVG path, panel, dock, hố đen, nút Back to home. |
+| `aboutme/index.html` | Vỏ trang 3D: canvas WebGL, import map, panel, dock, hố đen, nút Back to home. |
 | `aboutme/js/cosmic.js` | Engine: tải dữ liệu, dựng path/star theo số mục, scroll, gõ chữ, media, hố đen. |
 | `assets/bakhi/bk-cosmic.css` | Giao diện cosmic, responsive, reduced-motion, chế độ máy yếu. |
 | `assets/bakhi/bk-founder-about.js` | Tab quản trị All About Me (CRUD, reorder, media, preview). |

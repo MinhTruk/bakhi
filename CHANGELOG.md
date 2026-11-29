@@ -2,6 +2,42 @@
 
 Mọi thay đổi đáng chú ý của Bá Khí. Định dạng dựa trên Keep a Changelog.
 
+## [9.4.0] — 2026-11-29
+
+**v9.4.0 — ALL ABOUT ME: Cosmic Chain 3D.** Trang /aboutme/ được dựng lại
+thành một hành trình vũ trụ 3D thực sự (Three.js/WebGL): chuỗi sao ngang →
+hố đen theo phong cách SLX → các sao thông tin quanh hố đen có thể khám phá.
+Không đổi API học tập, schema học sinh hay nội dung giáo dục.
+
+### Tính năng
+
+- **Đồ hoạ 3D thực:** Three.js r170 vendor nội bộ (không CDN), một vòng lặp
+  rAF duy nhất, hậu kỳ tự viết (bloom → blur tách → composite, lensing giả,
+  quầng photon, tone map ACES-ish, vignette, grain).
+- **Hành trình ngang:** cuộn dọc điều khiển camera trượt theo trục X; sao vào
+  từ phải, qua tiêu điểm, thoát trái; cuộn ngược khôi phục. Số sao sinh từ số
+  mục đã xuất bản, tính lại khi thêm/xoá/sắp xếp.
+- **Media 3D:** ảnh/GIF/video thành mặt phẳng có texture, đúng tỉ lệ gốc, tải
+  lười và huỷ khi đóng.
+- **Gõ chữ:** monospace, con trỏ nhấp nháy `|`, hỗ trợ tiếng Việt, bỏ qua,
+  huỷ khi đổi sao, tôn trọng giảm chuyển động.
+- **Hố đen:** chân trời sự kiện, đĩa bồi tụ trắng/bạc nhiều lớp, lensing +
+  quầng photon bằng shader, bụi xoáy, hoạt ảnh.
+- **Biến đổi liên tục:** cuối chuỗi sụp vào hố đen; chế độ hố đen có sao
+  thông tin quay quanh có thể bấm, kéo (chuột/cảm ứng) khác bấm, bấm tâm để
+  quay lại đầu hành trình không tải lại trang, nút BACK TO HOME.
+- **Ba mức chất lượng** (cao/cân bằng/thấp), tự thích ứng, tạm dừng khi tab ẩn,
+  huỷ tài nguyên, fallback WebGL, giảm chuyển động, truy cập bàn phím.
+- **Founder Dashboard:** giữ nguyên CRUD/nhân bản/xuất bản/sắp xếp/tải media +
+  xem trước 3D; uỷ quyền chỉ ở máy chủ; không lộ service-role.
+
+### Cải tiến
+
+- Camera đổi từ điều khiển trục sang shot đi theo cạnh (camera trượt theo X,
+  nhìn vuông góc z=-3) để chuỗi cuộn ngang thay vì dồn vào điểm tụ.
+- Tự hạ chất lượng chỉ sau 3 giây khởi động và 2 cửa sổ liên tiếp dưới 30 fps;
+  lựa chọn ghim trong localStorage thắng.
+
 ## [9.3.0] — 2026-11-29
 
 **v9.3.0 — ALL ABOUT ME: Cosmic Chain.** Trang /aboutme/ trở thành một hành

@@ -1823,8 +1823,8 @@
       }
     },
     "aboutme/index.html": {
-      "hash": "4b8e13b8828808e65d080ee8178f62161d1cdb9bf823617214b803f06fdad838",
-      "bytes": 8024,
+      "hash": "1914c0471d626ea0bb5bd602cbbbb74d560a27b1ff6457d3d1c5350d815a90c6",
+      "bytes": 7752,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -1961,6 +1961,13 @@
     },
     {
       "at": "2026-11-29T02:41:50.411Z",
+      "reason": "Trang giao diện không chứa nội dung giáo dục: viết lại có chủ đích hoặc bổ sung vào baseline. Không có tệp môn/bài học nào thay đổi.",
+      "files": [
+        "aboutme/index.html"
+      ]
+    },
+    {
+      "at": "2026-11-29T05:31:57.480Z",
       "reason": "Trang giao diện không chứa nội dung giáo dục: viết lại có chủ đích hoặc bổ sung vào baseline. Không có tệp môn/bài học nào thay đổi.",
       "files": [
         "aboutme/index.html"

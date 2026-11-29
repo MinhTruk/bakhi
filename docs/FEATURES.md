@@ -113,7 +113,7 @@ Chi tiết: [REPORT_ISSUE.md](REPORT_ISSUE.md).
 - **Đồng bộ**: realtime `app_settings` cập nhật tức thời; sau khi kết nối realtime được khôi
   phục, `bk-cloud.js` đọc lại feature flag nên không cần xoá cache hay cài lại.
 
-## A3. Cosmic Chain — `/aboutme/` (9.3.0)
+## A3. Cosmic Chain 3D — `/aboutme/` (9.4.0)
 
 - **Hành trình liên tục:** một đường SVG nối các ngôi sao theo đúng thứ tự
   ngang → chéo xuống phải → vòng sang trái → thẳng đứng → hố đen. Đường vẽ dần theo cuộn;

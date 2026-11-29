@@ -3,20 +3,23 @@
 <head>
 <!--
   ============================================================================
-  BÁ KHÍ — /aboutme/ · COSMIC CHAIN
+  BÁ KHÍ — /aboutme/ · COSMIC CHAIN 3D
 
-  Trang giới thiệu người sáng lập dưới dạng một hành trình liên tục:
-  chuỗi sao → hố đen → vũ trụ thông tin.
+  Một ứng dụng WebGL thật (Three.js) nằm trong website tĩnh:
+  du hành ngang qua chuỗi sao → hố đen → vũ trụ thông tin.
 
   Nội dung KHÔNG nằm trong tệp này. Mọi ngôi sao được tải từ Supabase
   (bảng about_entries, chỉ dòng published) và được quản lý ở Founder
   Dashboard → tab "All About Me".
+
+  Lớp HTML chỉ giữ chữ, nút và trạng thái; mọi hình ảnh không gian nằm
+  trong cảnh 3D (canvas). Khi WebGL không có, danh sách nội dung vẫn đọc được.
   ============================================================================
 -->
-<script src="../assets/bakhi/bk-bkt.js?v=9.3.0" data-bkt-head="1"></script>
-<script src="../assets/bakhi/bk-theme-boot.js?v=9.3.0"></script>
+<script src="../assets/bakhi/bk-bkt.js?v=9.4.0" data-bkt-head="1"></script>
+<script src="../assets/bakhi/bk-theme-boot.js?v=9.4.0"></script>
 <link rel="manifest" href="../assets/bakhi/manifest.webmanifest" data-bk-pwa="1">
-<meta name="theme-color" content="#04050a" data-bk-pwa="1">
+<meta name="theme-color" content="#03040a" data-bk-pwa="1">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Người sáng lập Bá Khí — Cosmic Chain</title>
@@ -32,14 +35,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600&family=Lexend:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/bakhi/bk-tokens.css?v=9.3.0">
-<link rel="stylesheet" href="../assets/bakhi/bk-core.css?v=9.3.0">
-<link rel="stylesheet" href="../assets/bakhi/bk-cursor.css?v=9.3.0">
-<link rel="stylesheet" href="../assets/bakhi/bk-cosmic.css?v=9.3.0">
+<link rel="stylesheet" href="../assets/bakhi/bk-tokens.css?v=9.4.0">
+<link rel="stylesheet" href="../assets/bakhi/bk-cosmic.css?v=9.4.0">
 </head>
 <body class="bkc">
 
 <a class="bkc-skip" href="#bkcPanel">Bỏ qua hành trình</a>
+
+<canvas class="bkc-canvas" id="bkcCanvas" aria-hidden="true"></canvas>
+<div class="bkc-vignette" aria-hidden="true"></div>
 
 <header class="bkc-top">
     <a class="bkc-brand" href="../" aria-label="Bá Khí — về trang chủ">
@@ -47,14 +51,19 @@
         <span class="bkc-brand-word">BÁ KHÍ</span>
         <span class="bkc-brand-sub">/ founder</span>
     </a>
-    <nav class="bkc-top-nav" aria-label="Điều hướng">
-        <a href="../">← Trang chủ</a>
-    </nav>
+    <div class="bkc-top-tools">
+        <span class="bkc-phase" id="bkcPhaseLabel">CHAIN</span>
+        <button class="bkc-ghost-btn" id="bkcQuality" type="button"
+                title="Chất lượng hình ảnh" aria-label="Chất lượng hình ảnh: tự động">HIGH</button>
+        <a class="bkc-ghost-btn" href="../">Trang chủ</a>
+    </div>
 </header>
+
+<div class="bkc-progress" aria-hidden="true"><i id="bkcProgressBar"></i></div>
 
 <div class="bkc-loading" id="bkcLoading" role="status">
     <span class="bkc-loading-star" aria-hidden="true"></span>
-    <p>Đang kết nối chuỗi sao…</p>
+    <p>Đang dựng vũ trụ…</p>
 </div>
 
 <div class="bkc-state" id="bkcState" hidden>
@@ -67,84 +76,71 @@
     </div>
 </div>
 
-<div class="bkc-chain" id="bkcChain" hidden>
-    <div class="bkc-scroll" id="bkcScroll" aria-hidden="true"></div>
+<div class="bkc-spacer" id="bkcSpacer" aria-hidden="true"></div>
 
-    <div class="bkc-stage" id="bkcStage">
-        <div class="bkc-travel" id="bkcTravel">
-            <svg class="bkc-svg" id="bkcSvg" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <defs>
-                    <linearGradient id="bkcLineGrad" x1="0" y1="0" x2="1" y2="1">
-                        <stop offset="0" stop-color="#f6d9df" stop-opacity=".9"/>
-                        <stop offset=".55" stop-color="#ffffff" stop-opacity=".72"/>
-                        <stop offset="1" stop-color="#f3b7c3" stop-opacity=".9"/>
-                    </linearGradient>
-                    <filter id="bkcLineGlow" x="-30%" y="-30%" width="160%" height="160%">
-                        <feGaussianBlur stdDeviation="6" result="b"/>
-                        <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-                    </filter>
-                </defs>
-                <path class="bkc-path-base" id="bkcPathBase" d="" fill="none"/>
-                <path class="bkc-path-glow" id="bkcPathGlow" d="" fill="none" filter="url(#bkcLineGlow)"/>
-                <path class="bkc-path" id="bkcPath" d="" fill="none"/>
-                <g id="bkcDust" aria-hidden="true"></g>
-            </svg>
-            <div class="bkc-star-layer" id="bkcStars"></div>
-        </div>
+<div class="bkc-hint" id="bkcHint" hidden>
+    <span class="bkc-hint-key" aria-hidden="true">↓</span>
+    <span>Cuộn để du hành ngang · bấm một ngôi sao để mở</span>
+</div>
 
-        <nav class="bkc-dock" id="bkcDock" aria-label="Các ngôi sao trong chuỗi"></nav>
-        <p class="bkc-hint" id="bkcHint">Cuộn để đi · bấm một ngôi sao để mở</p>
-    </div>
+<nav class="bkc-dock" id="bkcDock" hidden aria-label="Các ngôi sao trong chuỗi"></nav>
 
-    <aside class="bkc-panel" id="bkcPanel" hidden aria-label="Thông tin ngôi sao" tabindex="-1">
-        <button class="bkc-panel-close" id="bkcPanelClose" type="button" aria-label="Đóng thông tin">×</button>
+<aside class="bkc-panel" id="bkcPanel" hidden aria-label="Thông tin ngôi sao" tabindex="-1">
+    <div class="bkc-panel-glass">
+        <button class="bkc-panel-close" id="bkcPanelClose" type="button" aria-label="Đóng thông tin" hidden>×</button>
         <div class="bkc-panel-head">
-            <p class="bkc-panel-kicker" id="bkcPanelKicker">01 / STAR</p>
+            <p class="bkc-panel-kicker"><span id="bkcPanelIndex">01</span> / <span id="bkcPanelTotal">01</span></p>
+            <p class="bkc-panel-cat" id="bkcPanelCat"></p>
             <h2 class="bkc-panel-title" id="bkcPanelTitle"></h2>
             <p class="bkc-panel-sub" id="bkcPanelSub" hidden></p>
         </div>
         <div class="bkc-panel-body">
-            <div class="bkc-type" id="bkcType" aria-live="polite"></div>
+            <div class="bkc-type" id="bkcType">
+                <span class="bkc-type-text" id="bkcTypeText"></span><span class="bkc-caret" aria-hidden="true"></span>
+            </div>
+            <p class="bkc-sr" id="bkcStatus" aria-live="polite"></p>
             <ul class="bkc-tags" id="bkcTags" hidden></ul>
-            <div class="bkc-media" id="bkcMedia"></div>
+            <div class="bkc-media" id="bkcMedia" hidden></div>
         </div>
         <div class="bkc-panel-foot">
-            <button class="bkc-mini" id="bkcPrev" type="button">← Trước</button>
-            <button class="bkc-mini" id="bkcSkip" type="button">Hiện hết</button>
-            <button class="bkc-mini" id="bkcNext" type="button">Sau →</button>
+            <button class="bkc-mini" id="bkcPrev" type="button" aria-label="Ngôi sao trước">←</button>
+            <button class="bkc-mini bkc-mini-wide" id="bkcSkip" type="button">Hiện hết</button>
+            <button class="bkc-mini" id="bkcNext" type="button" aria-label="Ngôi sao sau">→</button>
         </div>
-    </aside>
-</div>
+    </div>
+</aside>
 
-<section class="bkc-hole" id="bkcHole" hidden aria-label="Hố đen — vũ trụ thông tin">
-    <div class="bkc-hole-rig" id="bkcHoleRig">
-        <div class="bkc-hole-lensing" aria-hidden="true"></div>
-        <div class="bkc-hole-disk" aria-hidden="true"></div>
-        <div class="bkc-hole-disk bkc-hole-disk-2" aria-hidden="true"></div>
-        <div class="bkc-hole-ring" aria-hidden="true"></div>
-        <button class="bkc-hole-core" id="bkcHoleCore" type="button" aria-label="Chạm vào tâm hố đen để quay lại đầu hành trình">
-            <span class="bkc-hole-core-dark" aria-hidden="true"></span>
-        </button>
-        <div class="bkc-orbit" id="bkcOrbit"></div>
+<section class="bkc-hole-ui" id="bkcHoleUI" hidden aria-label="Hố đen — vũ trụ thông tin">
+    <p class="bkc-hole-kicker">SINGULARITY</p>
+    <h2 class="bkc-hole-title">Tâm vũ trụ</h2>
+    <p class="bkc-hole-body">Mọi ngôi sao đã gom về một điểm. Kéo để xoay, bấm một điểm sáng để mở, hoặc đi vào tâm hố đen.</p>
+    <div class="bkc-hole-actions">
+        <a class="bkc-btn" href="../" id="bkcHome">← Back to home</a>
+        <button class="bkc-btn bkc-btn-ghost" id="bkcReplay" type="button">Về đầu hành trình</button>
+        <button class="bkc-btn bkc-btn-ghost bkc-btn-danger" id="bkcDevour" type="button">Đi vào tâm hố đen</button>
     </div>
-    <div class="bkc-hole-ui">
-        <p class="bkc-hole-kicker">SINGULARITY · 01</p>
-        <h2 class="bkc-hole-title">Tâm vũ trụ</h2>
-        <p class="bkc-hole-body">Mọi ngôi sao đã gom về một điểm. Chạm vào tâm hố đen để quay lại đầu hành trình, hoặc chọn một điểm sáng quanh nó.</p>
-        <div class="bkc-hole-actions">
-            <a class="bkc-btn" href="../">← Back to home</a>
-            <button class="bkc-btn bkc-btn-ghost" id="bkcHoleReplay" type="button">Đi lại chuỗi sao</button>
-        </div>
-    </div>
+    <p class="bkc-hole-tip" id="bkcHoleTip" role="status"></p>
 </section>
 
-<div class="bkc-vcursor" id="bkcVCursor" aria-hidden="true">
-    <span class="bkc-vcursor-dot"></span>
+<div class="bkc-labels" id="bkcLabels" hidden aria-hidden="true"></div>
+
+<div class="bkc-fallback" id="bkcFallback" hidden>
+    <div class="bkc-fallback-inner">
+        <p class="bkc-state-kicker">COSMIC CHAIN</p>
+        <h1 class="bkc-state-title">Thiết bị chưa hỗ trợ WebGL</h1>
+        <p class="bkc-state-body">Toàn bộ nội dung vẫn đọc được bên dưới. Bật tăng tốc phần cứng hoặc mở bằng trình duyệt khác để xem hành trình 3D.</p>
+        <div class="bkc-fallback-list" id="bkcFallbackList"></div>
+        <p><a class="bkc-btn" href="../">← Trang chủ</a></p>
+    </div>
 </div>
 
-<script src="../assets/bakhi/bk-supabase.config.js?v=9.3.0" defer></script>
-<script src="../assets/bakhi/bk-core.js?v=9.3.0" defer></script>
-<script src="../assets/bakhi/bk-cursor.js?v=9.3.0" defer></script>
-<script src="js/cosmic.js?v=9.3.0" defer></script>
+<div class="bkc-absorb" id="bkcAbsorb" aria-hidden="true"></div>
+<p class="bkc-sr" id="bkcLive" aria-live="polite"></p>
+
+<script type="importmap">
+{ "imports": { "three": "../assets/vendor/three.module.min.js" } }
+</script>
+<script src="../assets/bakhi/bk-supabase.config.js?v=9.4.0" defer></script>
+<script type="module" src="js/cosmic.js?v=9.4.0"></script>
 </body>
 </html>
