@@ -1570,8 +1570,11 @@ html:not(.light) .bkc-shortcut-row { background: rgba(148, 163, 184, .1); }
     font: 600 .72rem/1.3 Lexend, system-ui, sans-serif;
 }
 
-/* Ô chọn: đủ lớn để bấm trên điện thoại, màu nhấn theo thương hiệu. */
-.bkc-check {
+/* Ô chọn: đủ lớn để bấm trên điện thoại, màu nhấn theo thương hiệu.
+   9.2.0 — chỉ nhắm input: `.bkc-check` cũng là lớp của <label>, nên đặt
+   width/height trực tiếp lên nó từng bóp nhãn thành ô 16px. */
+input.bkc-check,
+.bkc-check input {
     width: 1.05rem;
     height: 1.05rem;
     margin: 0;
@@ -1580,9 +1583,10 @@ html:not(.light) .bkc-shortcut-row { background: rgba(148, 163, 184, .1); }
     vertical-align: middle;
 }
 .bkc-pick-cell { width: 2.1rem; padding-right: 0 !important; }
-.bkc-table thead th .bkc-check { display: block; }
+.bkc-table thead th input.bkc-check { display: block; }
 @media (pointer: coarse) {
-    .bkc-check { width: 1.35rem; height: 1.35rem; }
+    input.bkc-check,
+    .bkc-check input { width: 1.35rem; height: 1.35rem; }
     .bkc-pick-cell { width: 2.7rem; }
 }
 @media (max-width: 640px) {

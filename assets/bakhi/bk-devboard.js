@@ -15,7 +15,7 @@
     if (!D || global.BKDashboardLoaded) return;
     global.BKDashboardLoaded = true;
 
-    var APP_VERSION = '9.1.1';
+    var APP_VERSION = '9.2.0';
 
     var TYPES = [['general', 'Chung'], ['announcement', 'Thông báo'], ['update', 'Cập nhật'],
         ['important', 'Quan trọng'], ['maintenance', 'Bảo trì']];
@@ -23,16 +23,18 @@
     var CATEGORIES = [['features', 'Tính năng mới'], ['improvements', 'Cải tiến'], ['fixes', 'Sửa lỗi'],
         ['ui', 'Giao diện'], ['performance', 'Hiệu năng'], ['security', 'Bảo mật'],
         ['notice', 'Thông báo'], ['other', 'Khác']];
+    /* 9.2.0 — Thứ tự tab đi theo nhóm công việc, không theo lịch sử tính năng.
+       Sidebar hiển thị đúng thứ tự này; Alt+1…9 đánh số lại theo đây. */
     var ALL_TABS = [
         ['overview', 'Tổng quan', 'fa-gauge-high'],
+        ['reports', 'Report', 'fa-flag'],
+        ['notifications', 'Thông báo', 'fa-bullhorn'],
         ['students', 'Học sinh', 'fa-user-graduate'],
         ['profiles', 'Hồ sơ', 'fa-id-card'],
         ['badges', 'Thành tích', 'fa-medal'],
         ['gamification', 'Tiến trình', 'fa-gamepad'],
         ['ai', 'AI Tutor', 'fa-robot'],
         ['chat', 'Chat', 'fa-comments'],
-        ['reports', 'Report', 'fa-flag'],
-        ['notifications', 'Thông báo', 'fa-bullhorn'],
         ['whatsnew', "What's New", 'fa-star'],
         ['changelog', 'Changelog', 'fa-code-branch'],
         ['logs', 'Nhật ký', 'fa-clock-rotate-left'],
@@ -42,6 +44,16 @@
         ['settings', 'Cấu hình', 'fa-gear'],
         ['maintenance', 'Bảo trì', 'fa-screwdriver-wrench'],
         ['data', 'Dữ liệu & sao lưu', 'fa-database']
+    ];
+    /* Nhóm điều hướng — chỉ những tab có mặt trong TABS mới được vẽ. */
+    var NAV_GROUPS = [
+        /* Founder là khu vực đặc quyền — luôn ở đầu khi phạm vi là Founder. */
+        { label: 'Người sáng lập', tabs: ['founder'] },
+        { label: 'Điều hành', tabs: ['overview', 'reports', 'notifications'] },
+        { label: 'Học sinh', tabs: ['students', 'profiles', 'badges', 'gamification'] },
+        { label: 'Nội dung & AI', tabs: ['ai', 'chat', 'whatsnew', 'changelog'] },
+        { label: 'Hệ thống', tabs: ['logs', 'monitoring', 'observability', 'permissions', 'settings'] },
+        { label: 'Nền tảng', tabs: ['maintenance', 'data'] }
     ];
     var TAB_SUBS = {
         overview: 'Toàn cảnh dữ liệu và hoạt động quản trị',
@@ -617,6 +629,10 @@
         var root = h('div', 'bkc-dash');
         root.id = 'bkDevDashboard';
         root.hidden = true;
+        /* 9.2.0 — hai phạm vi, hai bản sắc. CSS đọc thuộc tính này để đổi
+           chất liệu, không đổi cấu trúc nghiệp vụ. */
+        root.setAttribute('data-bk-scope', dashboardScope());
+        if (isFounder()) root.classList.add('is-founder');
 
         var shell = h('div', 'bkc-shell');
 
@@ -631,7 +647,7 @@
         var brandText = h('div', 'bkc-brand-text');
         var brandNameEl = h('b', null, S.branding.adminDashboardName || defaultDashboardName());
         brandText.appendChild(brandNameEl);
-        brandText.appendChild(h('span', null, 'Console v' + APP_VERSION));
+        brandText.appendChild(h('span', null, (isFounder() ? 'Founder' : 'Administrator') + ' · v' + APP_VERSION));
         brand.appendChild(brandText);
         brand.appendChild(iconBtn('fa-xmark', 'Đóng điều hướng', function () { root.classList.remove('is-nav-open'); }, 'bkc-side-close'));
         side.appendChild(brand);
@@ -639,21 +655,32 @@
 
         var nav = h('nav', 'bkc-nav');
         nav.setAttribute('role', 'tablist');
-        TABS.forEach(function (t) {
-            var b = h('button', 'bkc-tab');
-            b.type = 'button';
-            b.setAttribute('role', 'tab');
-            b.setAttribute('data-tab', t[0]);
-            b.setAttribute('aria-selected', 'false');
-            b.appendChild(icon(t[2]));
-            b.appendChild(h('span', 'bkc-tab-label', t[1]));
-            if (t[0] === 'students' || t[0] === 'reports') {
-                var badge = h('span', 'bkc-tab-badge');
-                badge.hidden = true;
-                b.appendChild(badge);
-            }
-            b.addEventListener('click', function () { switchTab(t[0]); });
-            nav.appendChild(b);
+        nav.setAttribute('aria-label', 'Khu vực quản trị');
+        var byId = {};
+        TABS.forEach(function (t) { byId[t[0]] = t; });
+        NAV_GROUPS.forEach(function (group) {
+            var items = group.tabs.filter(function (id) { return byId[id]; });
+            if (!items.length) return;
+            var block = h('div', 'bkc-nav-group');
+            block.appendChild(h('span', 'bkc-nav-group-label', group.label));
+            items.forEach(function (id) {
+                var t = byId[id];
+                var b = h('button', 'bkc-tab');
+                b.type = 'button';
+                b.setAttribute('role', 'tab');
+                b.setAttribute('data-tab', t[0]);
+                b.setAttribute('aria-selected', 'false');
+                b.appendChild(icon(t[2]));
+                b.appendChild(h('span', 'bkc-tab-label', t[1]));
+                if (t[0] === 'students' || t[0] === 'reports') {
+                    var badge = h('span', 'bkc-tab-badge');
+                    badge.hidden = true;
+                    b.appendChild(badge);
+                }
+                b.addEventListener('click', function () { switchTab(t[0]); });
+                block.appendChild(b);
+            });
+            nav.appendChild(block);
         });
         side.appendChild(nav);
 
@@ -687,9 +714,17 @@
         var headLeft = h('div', 'bkc-dash-left');
         headLeft.appendChild(iconBtn('fa-bars', 'Mở điều hướng', function () { root.classList.add('is-nav-open'); }, 'bkc-nav-toggle'));
         var titles = h('div', 'bkc-dash-titles');
+        /* Đường dẫn ngữ cảnh: tên dashboard / khu vực đang mở. */
+        var crumb = h('div', 'bkc-crumb');
+        S.titleEl = h('span', 'bkc-crumb-brand', S.branding.adminDashboardName || defaultDashboardName());
+        crumb.appendChild(S.titleEl);
+        crumb.appendChild(h('span', 'bkc-crumb-sep', '/'));
+        S.crumbTabEl = h('span', 'bkc-crumb-tab', 'Tổng quan');
+        crumb.appendChild(S.crumbTabEl);
+        titles.appendChild(crumb);
         var titleRow = h('div', 'bkc-dash-title-row');
-        S.titleEl = h('span', 'bkc-dash-title', S.branding.adminDashboardName || defaultDashboardName());
-        titleRow.appendChild(S.titleEl);
+        S.pageTitleEl = h('h2', 'bkc-dash-title', 'Tổng quan');
+        titleRow.appendChild(S.pageTitleEl);
         var live = h('span', 'bkc-live-dot');
         live.title = 'Đang hoạt động';
         titleRow.appendChild(live);
@@ -700,6 +735,7 @@
         head.appendChild(headLeft);
 
         var tools = h('div', 'bkc-dash-tools');
+        tools.appendChild(h('span', 'bkc-scope-chip', isFounder() ? 'Founder' : 'Admin'));
         S.statusPill = pill('Đang kết nối…', 'warn');
         S.statusPill.classList.add('bkc-status-pill');
         tools.appendChild(S.statusPill);
@@ -718,6 +754,16 @@
         main.appendChild(head);
 
         S.body = h('div', 'bkc-dash-body');
+        /* Sắp xếp mọi bảng dữ liệu bằng cách bấm tiêu đề cột. Một listener
+           uỷ nhiệm dùng chung nên bảng nạp lại vẫn sắp xếp được. */
+        S.body.addEventListener('click', function (e) {
+            var th = e.target && e.target.closest ? e.target.closest('th') : null;
+            if (!th || !S.body.contains(th)) return;
+            var tbl = th.closest('table');
+            if (!tbl || !tbl.classList.contains('bkc-table') || !tbl.tBodies[0]) return;
+            if (!th.parentNode || th.parentNode.parentNode !== tbl.tHead) return;
+            sortTableByColumn(tbl, th);
+        });
         main.appendChild(S.body);
         shell.appendChild(main);
         root.appendChild(shell);
@@ -854,6 +900,9 @@
             b.setAttribute('aria-selected', on ? 'true' : 'false');
         });
         if (S.headSub) S.headSub.textContent = TAB_SUBS[tab] || '';
+        var pageLabel = labelOf(TABS.map(function (t) { return [t[0], t[1]]; }), tab);
+        if (S.pageTitleEl) S.pageTitleEl.textContent = pageLabel;
+        if (S.crumbTabEl) S.crumbTabEl.textContent = pageLabel;
         S.root.classList.remove('is-nav-open');
         S.body.textContent = '';
         var pane = h('div', 'bkc-pane');
@@ -899,83 +948,181 @@
     function paintNavBadge(n) { paintTabBadge('students', n); }
     function paintReportBadge(n) { paintTabBadge('reports', n); }
 
+    /* Sắp xếp bảng tại chỗ: giữ nguyên dữ liệu máy chủ, chỉ đổi thứ tự hiển thị.
+       Cột số so theo giá trị số, cột chữ so theo collator tiếng Việt. */
+    function sortTableByColumn(tbl, th) {
+        var headRow = th.parentNode;
+        var idx = Array.prototype.indexOf.call(headRow.children, th);
+        if (idx < 0) return;
+        var dir = th.getAttribute('data-sort') === 'asc' ? 'desc' : 'asc';
+        Array.prototype.forEach.call(headRow.children, function (cell) {
+            cell.removeAttribute('data-sort');
+            cell.removeAttribute('aria-sort');
+        });
+        th.setAttribute('data-sort', dir);
+        th.setAttribute('aria-sort', dir === 'asc' ? 'ascending' : 'descending');
+        var rows = Array.prototype.slice.call(tbl.tBodies[0].rows);
+        var collator = new global.Intl.Collator('vi', { numeric: true, sensitivity: 'base' });
+        function cellValue(row) {
+            var cell = row.cells[idx];
+            return cell ? (cell.textContent || '').replace(/\s+/g, ' ').trim() : '';
+        }
+        rows.sort(function (a, b) {
+            var av = cellValue(a), bv = cellValue(b);
+            if (!av && bv) return 1;
+            if (av && !bv) return -1;
+            var an = av.replace(/[^\d.,-]/g, '').replace(/\./g, '').replace(',', '.');
+            var bn = bv.replace(/[^\d.,-]/g, '').replace(/\./g, '').replace(',', '.');
+            var numeric = an !== '' && bn !== '' && !isNaN(Number(an)) && !isNaN(Number(bn));
+            var order = numeric ? (Number(an) - Number(bn)) : collator.compare(av, bv);
+            return dir === 'asc' ? order : -order;
+        });
+        var body = tbl.tBodies[0];
+        rows.forEach(function (row) { body.appendChild(row); });
+    }
+
     /* -------------------------------- Overview ---------------------------- */
+    /* 9.2.0 — Tổng quan dựng riêng cho từng phạm vi:
+       Administrator = bảng tác nghiệp (việc gì đang chờ, xử lý ở đâu).
+       Founder = bảng chỉ huy (hệ thống có khoẻ không, điều gì cần quyết).
+       Mọi số liệu lấy từ api('overview'); không có số liệu mô phỏng. */
+    function opsPanel(titleText, subtitle, actions) {
+        var panel = h('section', 'vc-panel');
+        var head = h('div', 'vc-panel-head');
+        var titles = h('div', 'vc-panel-titles');
+        titles.appendChild(h('h3', 'vc-panel-title', titleText));
+        if (subtitle) titles.appendChild(h('p', 'vc-panel-sub', subtitle));
+        head.appendChild(titles);
+        if (actions && actions.length) {
+            var acts = h('div', 'vc-panel-actions');
+            actions.forEach(function (a) { acts.appendChild(a); });
+            head.appendChild(acts);
+        }
+        panel.appendChild(head);
+        var body = h('div', 'vc-panel-body');
+        panel.appendChild(body);
+        return { root: panel, body: body };
+    }
+
+    function opsStat(host, o) {
+        var cell = h('div', 'vc-stat' + (o.tone ? ' is-' + o.tone : ''));
+        cell.appendChild(h('span', 'vc-stat-label', o.label));
+        cell.appendChild(h('strong', 'vc-stat-value',
+            String(o.value == null || o.value === '' ? '—' : o.value)));
+        if (o.note) cell.appendChild(h('span', 'vc-stat-note', o.note));
+        host.appendChild(cell);
+        return cell;
+    }
+
+    function opsQuickItem(iconName, title, hint, onClick) {
+        var item = h('button', 'vc-quick-item');
+        item.type = 'button';
+        var ic = h('span', 'vc-quick-ic');
+        ic.appendChild(icon(iconName));
+        item.appendChild(ic);
+        var txt = h('span', 'vc-quick-text');
+        txt.appendChild(h('b', null, title));
+        txt.appendChild(h('span', null, hint));
+        item.appendChild(txt);
+        item.appendChild(icon('fa-arrow-right'));
+        item.addEventListener('click', onClick);
+        return item;
+    }
+
     function renderOverview(pane) {
-        var hero = h('section', 'bkc-hero');
-        var heroMain = h('div', 'bkc-hero-main');
-        heroMain.appendChild(h('span', 'bkc-hero-eyebrow', greeting() + ' · ' + fmtDay(new Date().toISOString())));
-        heroMain.appendChild(h('h2', 'bkc-hero-title', 'Trung tâm điều hành Bá Khí'));
-        heroMain.appendChild(h('p', 'bkc-hero-sub',
-            'Xuất bản thông báo và changelog tức thời, quản lý học sinh và theo dõi mọi thao tác quản trị.'));
-        hero.appendChild(heroMain);
-        var heroActions = h('div', 'bkc-hero-actions');
-        heroActions.appendChild(btn('Tạo thông báo', 'bkc-btn-primary', function () {
+        var founder = isFounder();
+        var nowIso = new Date().toISOString();
+
+        var head = h('section', founder ? 'vc-deck' : 'vc-ops-head');
+        var intro = h('div', founder ? 'vc-deck-intro' : 'vc-ops-intro');
+        intro.appendChild(h('span', 'vc-eyebrow', founder
+            ? 'Founder · Control Deck'
+            : 'Vận hành · ' + fmtDay(nowIso)));
+        intro.appendChild(h('h2', founder ? 'vc-deck-title' : 'vc-ops-title', founder
+            ? 'Toàn cảnh Bá Khí'
+            : greeting() + ', quản trị viên.'));
+        intro.appendChild(h('p', founder ? 'vc-deck-sub' : 'vc-ops-sub', founder
+            ? 'Sức khoẻ nền tảng, nhịp hoạt động và những điểm cần Người sáng lập quyết định.'
+            : 'Xử lý báo cáo, xuất bản nội dung và theo dõi hoạt động quản trị trong một màn hình.'));
+        if (founder) {
+            var meta = h('div', 'vc-deck-meta');
+            meta.appendChild(h('span', 'vc-meta-item', fmtDay(nowIso)));
+            meta.appendChild(h('span', 'vc-meta-dot'));
+            meta.appendChild(h('span', 'vc-meta-item', 'Phiên bản ' + APP_VERSION));
+            meta.appendChild(h('span', 'vc-meta-dot'));
+            meta.appendChild(h('span', 'vc-meta-item', 'Quyền Founder'));
+            intro.appendChild(meta);
+        }
+        head.appendChild(intro);
+
+        var actions = h('div', founder ? 'vc-deck-actions' : 'vc-ops-actions');
+        actions.appendChild(btn('Tạo thông báo', 'bkc-btn-primary', function () {
             S.notif.editing = null; S.notif.draft = null; switchTab('notifications');
         }, 'fa-plus'));
-        heroActions.appendChild(btn('Đăng changelog', 'bkc-btn-ghost', function () {
-            S.cl.editing = null; S.cl.draft = null; S.cl.sections = []; S.cl.loadedFor = null; switchTab('changelog');
-        }, 'fa-code-branch'));
-        hero.appendChild(heroActions);
-        pane.appendChild(hero);
+        actions.appendChild(btn(founder ? 'Cấp vật phẩm' : 'Đăng changelog', 'bkc-btn-ghost', founder
+            ? function () { switchTab('founder'); }
+            : function () {
+                S.cl.editing = null; S.cl.draft = null; S.cl.sections = [];
+                S.cl.loadedFor = null; switchTab('changelog');
+            }, founder ? 'fa-crown' : 'fa-code-branch'));
+        head.appendChild(actions);
+        pane.appendChild(head);
 
-        var statsHost = h('div');
-        var grid = h('div', 'bkc-grid');
-        statsHost.appendChild(grid);
-        pane.appendChild(statsHost);
+        var healthHost = founder ? h('div', 'vc-health') : null;
+        if (healthHost) pane.appendChild(healthHost);
 
-        var quick = card('Thao tác nhanh', null, 'Đi thẳng tới việc bạn cần làm');
-        var quickGrid = h('div', 'bkc-quick');
-        [
-            ['fa-bullhorn', 'Thông báo mới', 'Soạn và push ngay', function () {
-                S.notif.editing = null; S.notif.draft = null; switchTab('notifications');
+        var kpiHost = h('div', founder ? 'vc-metrics' : 'vc-kpis');
+        pane.appendChild(kpiHost);
+
+        var cols = h('div', 'vc-cols' + (founder ? ' vc-cols-exec' : ''));
+        var mainCol = h('div', 'vc-col-main');
+        var sideCol = h('div', 'vc-col-side');
+        cols.appendChild(mainCol);
+        cols.appendChild(sideCol);
+        pane.appendChild(cols);
+
+        var recent = opsPanel('Hoạt động gần đây', 'Thao tác quản trị mới nhất trên máy chủ', [
+            btn('Nhật ký đầy đủ', 'bkc-btn-ghost bkc-btn-xs', function () { switchTab('logs'); })
+        ]);
+        mainCol.appendChild(recent.root);
+
+        var attention = opsPanel('Cần chú ý', founder
+            ? 'Điểm nghẽn dữ liệu cần Người sáng lập xử lý'
+            : 'Hồ sơ chưa đủ thông tin phân biệt');
+        sideCol.appendChild(attention.root);
+
+        var quick = opsPanel(founder ? 'Lối tắt điều hành' : 'Tác nghiệp nhanh', founder
+            ? 'Những khu vực dùng nhiều trong một phiên'
+            : 'Đi thẳng tới việc đang chờ');
+        var quickList = h('div', 'vc-quick');
+        var shortcuts = founder ? [
+            ['fa-crown', 'Cấp vật phẩm Founder', 'Badge, khung, danh hiệu', function () { switchTab('founder'); }],
+            ['fa-chart-line', 'Vận hành & chi phí', 'Latency, lỗi, token', function () { switchTab('observability'); }],
+            ['fa-flag', 'Báo cáo học sinh', 'Hộp thư cần xử lý', function () { switchTab('reports'); }],
+            ['fa-screwdriver-wrench', 'Bảo trì nền tảng', 'Đóng cửa tạm thời', function () { switchTab('maintenance'); }],
+            ['fa-database', 'Dữ liệu & sao lưu', 'Toàn vẹn và xuất tệp', function () { switchTab('data'); }]
+        ] : [
+            ['fa-flag', 'Báo cáo học sinh', 'Tiếp nhận và phản hồi', function () { switchTab('reports'); }],
+            ['fa-user-plus', 'Học sinh & hồ sơ', 'Danh sách, phân biệt', function () { switchTab('students'); }],
+            ['fa-bullhorn', 'Thông báo', 'Soạn và xuất bản', function () { switchTab('notifications'); }],
+            ['fa-code-branch', 'Changelog', 'Ghi bản cập nhật', function () {
+                S.cl.editing = null; S.cl.draft = null; S.cl.sections = [];
+                S.cl.loadedFor = null; switchTab('changelog');
             }],
-            ['fa-user-plus', 'Import học sinh', 'Tải danh sách từ TXT', function () { switchTab('students'); }],
-            ['fa-file-arrow-up', 'Changelog mới', 'Ghi lại bản cập nhật', function () {
-                S.cl.editing = null; S.cl.draft = null; S.cl.sections = []; S.cl.loadedFor = null; switchTab('changelog');
-            }],
-            ['fa-clock-rotate-left', 'Nhật ký hoạt động', 'Xem thao tác gần đây', function () { switchTab('logs'); }]
-        ].forEach(function (q) {
-            var item = h('button', 'bkc-quick-item');
-            item.type = 'button';
-            var qi = h('span', 'bkc-quick-ic');
-            qi.appendChild(icon(q[0]));
-            item.appendChild(qi);
-            var qt = h('span', 'bkc-quick-text');
-            qt.appendChild(h('b', null, q[1]));
-            qt.appendChild(h('span', null, q[2]));
-            item.appendChild(qt);
-            item.appendChild(icon('fa-arrow-right'));
-            item.addEventListener('click', q[3]);
-            quickGrid.appendChild(item);
-        });
-        quick.body.appendChild(quickGrid);
-        pane.appendChild(quick.root);
+            ['fa-heart-pulse', 'Giám sát máy chủ', 'Sức khoẻ và lỗi gần đây', function () { switchTab('monitoring'); }]
+        ];
+        shortcuts.forEach(function (s) { quickList.appendChild(opsQuickItem(s[0], s[1], s[2], s[3])); });
+        quick.body.appendChild(quickList);
+        sideCol.appendChild(quick.root);
 
-        var reviewCard = h('div');
-        pane.appendChild(reviewCard);
-
-        var recent = card('Hoạt động gần đây', [btn('Xem tất cả', 'bkc-btn-ghost', function () { switchTab('logs'); })],
-            '10 thao tác quản trị mới nhất');
-        pane.appendChild(recent.root);
-
-        var loadingBox = loading(pane, 'Đang tải tổng quan…');
+        var loadBox = loading(recent.body, 'Đang tải tổng quan…');
 
         api('overview').then(function (data) {
-            loadingBox.remove();
-            grid.textContent = '';
+            if (loadBox.parentNode) loadBox.remove();
             var c = data.counts || {};
             var review = data.needsReview || [];
-            statCard(grid, 'Tổng học sinh', c.students, (c.studentsActive || 0) + ' đang hoạt động', 'fa-users', 'indigo');
-            statCard(grid, 'Học sinh hoạt động', c.studentsActive, 'Được phép chọn tên', 'fa-user-check', 'green');
-            statCard(grid, 'Cần phân biệt', review.length, review.length ? 'Trùng họ tên' : 'Không có hồ sơ trùng', 'fa-user-clock', review.length ? 'amber' : 'green');
-            statCard(grid, 'Tổng thông báo', c.announcements, (c.announcementsPublished || 0) + ' đang hiển thị', 'fa-bullhorn', 'purple');
-            statCard(grid, 'Đang hiển thị', c.announcementsPublished, 'Trên website', 'fa-eye', 'sky');
-            statCard(grid, 'Changelog', c.changelog, 'Bản ghi lịch sử', 'fa-code-branch', 'slate');
-            statCard(grid, 'Phiên bản mới nhất', data.latestVersion ? data.latestVersion.version : '—',
-                data.latestVersion ? fmt(data.latestVersion.published_at || data.latestVersion.created_at) : 'Chưa có', 'fa-tag', 'indigo');
-            statCard(grid, 'Cập nhật gần nhất',
-                data.recentActivity && data.recentActivity[0] ? fmt(data.recentActivity[0].created_at) : '—',
-                'Hoạt động quản trị', 'fa-clock', 'slate');
+            var recentActivity = data.recentActivity || [];
+            var version = data.latestVersion ? data.latestVersion.version : '—';
 
             paintNavBadge(review.length);
             if (S.statusPill) {
@@ -983,58 +1130,99 @@
                 S.statusPill.className = 'bkc-pill is-ok bkc-status-pill';
             }
 
-            reviewCard.textContent = '';
-            if (review.length) {
-                var warnCard = card('Hồ sơ cần phân biệt', [
-                    btn('Mở danh sách', 'bkc-btn-ghost', function () {
-                        S.students.reviewOnly = true;
-                        S.students.status = 'all';
-                        S.students.page = 1;
-                        switchTab('students');
-                    })
-                ], 'Có ' + review.length + ' hồ sơ trùng họ tên cần bổ sung thông tin phân biệt.');
-                warnCard.body.appendChild(alertBox(
-                    'Có ' + review.length + ' hồ sơ trùng họ tên cần phân biệt. Hãy thêm ghi chú (lớp, STT…) để học sinh chọn đúng.', 'warn'));
-                var list = h('div', 'bkc-review-list');
-                review.forEach(function (st) {
-                    var item = h('div', 'bkc-review-item');
-                    var info = h('div', 'bkc-review-info');
-                    info.appendChild(h('b', null, st.display_name));
+            kpiHost.textContent = '';
+            if (founder) {
+                opsStat(kpiHost, { label: 'Học sinh', value: c.students, note: (c.studentsActive || 0) + ' đang hoạt động' });
+                opsStat(kpiHost, { label: 'Hồ sơ cần phân biệt', value: review.length, note: review.length ? 'Cần bổ sung ghi chú' : 'Không có trùng lặp', tone: review.length ? 'warn' : 'ok' });
+                opsStat(kpiHost, { label: 'Thông báo hiển thị', value: c.announcementsPublished, note: (c.announcements || 0) + ' tổng cộng' });
+                opsStat(kpiHost, { label: 'Changelog', value: c.changelog, note: 'Bản ghi lịch sử' });
+                opsStat(kpiHost, { label: 'Phiên bản mới nhất', value: version, note: data.latestVersion ? fmt(data.latestVersion.published_at || data.latestVersion.created_at) : 'Chưa phát hành' });
+                opsStat(kpiHost, { label: 'Hoạt động cuối', value: recentActivity[0] ? fmtDay(recentActivity[0].created_at) : '—', note: recentActivity[0] ? fmt(recentActivity[0].created_at) : 'Chưa có thao tác' });
+            } else {
+                opsStat(kpiHost, { label: 'Tổng học sinh', value: c.students, note: (c.studentsActive || 0) + ' đang hoạt động' });
+                opsStat(kpiHost, { label: 'Cần phân biệt', value: review.length, note: review.length ? 'Xử lý trước khi import' : 'Không có hồ sơ trùng', tone: review.length ? 'warn' : 'ok' });
+                opsStat(kpiHost, { label: 'Đang hiển thị', value: c.announcementsPublished, note: 'Thông báo trên website' });
+                opsStat(kpiHost, { label: 'Changelog', value: c.changelog, note: 'Bản ghi lịch sử' });
+                opsStat(kpiHost, { label: 'Bản phát hành', value: version, note: data.latestVersion ? fmt(data.latestVersion.created_at) : 'Chưa có' });
+                opsStat(kpiHost, { label: 'Cập nhật cuối', value: recentActivity[0] ? fmtDay(recentActivity[0].created_at) : '—', note: recentActivity[0] ? fmt(recentActivity[0].created_at) : 'Chưa có thao tác' });
+            }
+
+            if (healthHost) {
+                healthHost.textContent = '';
+                [
+                    { label: 'Kết nối máy chủ', value: 'Ổn định', tone: 'ok' },
+                    { label: 'Hồ sơ cần xử lý', value: String(review.length), tone: review.length ? 'warn' : 'ok' },
+                    { label: 'Bản phát hành', value: version, tone: 'neutral' },
+                    { label: 'Hoạt động cuối', value: recentActivity[0] ? fmt(recentActivity[0].created_at) : '—', tone: 'neutral' }
+                ].forEach(function (x) {
+                    var cell = h('div', 'vc-health-cell is-' + x.tone);
+                    var label = h('span', 'vc-health-label');
+                    label.appendChild(h('span', 'vc-dot'));
+                    label.appendChild(D.createTextNode(x.label));
+                    cell.appendChild(label);
+                    cell.appendChild(h('strong', 'vc-health-value', x.value));
+                    healthHost.appendChild(cell);
+                });
+            }
+
+            attention.body.textContent = '';
+            if (!review.length) {
+                var calm = h('div', 'vc-calm');
+                calm.appendChild(icon('fa-circle-check'));
+                var calmText = h('div');
+                calmText.appendChild(h('b', null, 'Không có hồ sơ trùng họ tên'));
+                calmText.appendChild(h('span', null, 'Dữ liệu học sinh đang sạch. Hồ sơ mới cần xử lý sẽ xuất hiện tại đây.'));
+                calm.appendChild(calmText);
+                attention.body.appendChild(calm);
+            } else {
+                var list = h('div', 'vc-attention-list');
+                review.slice(0, 6).forEach(function (st) {
+                    var row = h('div', 'vc-attention-item');
+                    var info = h('div', 'vc-attention-info');
+                    info.appendChild(h('b', null, st.display_name || '—'));
                     info.appendChild(h('span', null, st.disambiguator || 'Chưa có thông tin phân biệt'));
-                    item.appendChild(info);
-                    item.appendChild(btn('Phân biệt', 'bkc-btn-primary bkc-btn-xs', function () {
+                    row.appendChild(info);
+                    row.appendChild(btn('Phân biệt', 'bkc-btn-ghost bkc-btn-xs', function () {
                         openStudentEditor({ id: st.id, display_name: st.display_name, disambiguator: st.disambiguator || '' }, function () {
                             switchTab('overview');
                         });
                     }, 'fa-pen'));
-                    list.appendChild(item);
+                    list.appendChild(row);
                 });
-                warnCard.body.appendChild(list);
-                reviewCard.appendChild(warnCard.root);
+                attention.body.appendChild(list);
+                attention.body.appendChild(btn('Mở danh sách học sinh', 'bkc-btn-ghost bkc-btn-sm', function () {
+                    S.students.reviewOnly = true;
+                    S.students.status = 'all';
+                    S.students.page = 1;
+                    switchTab('students');
+                }, 'fa-users'));
             }
 
             recent.body.textContent = '';
-            if (!data.recentActivity || !data.recentActivity.length) {
-                emptyState(recent.body, 'fa-clock-rotate-left', 'Chưa có hoạt động', 'Các thao tác quản trị sẽ xuất hiện tại đây.');
+            if (!recentActivity.length) {
+                emptyState(recent.body, 'fa-clock-rotate-left', 'Chưa có hoạt động',
+                    'Các thao tác quản trị sẽ xuất hiện tại đây.');
             } else {
-                var act = h('div', 'bkc-activity');
-                data.recentActivity.forEach(function (log) {
-                    var item = h('div', 'bkc-activity-item');
-                    item.appendChild(h('span', 'bkc-activity-dot'));
-                    var main = h('div', 'bkc-activity-main');
-                    main.appendChild(h('b', null, log.action));
-                    if (log.target_type) main.appendChild(h('span', null, ' · ' + log.target_type));
-                    if (log.target_id) main.appendChild(h('span', 'bkc-activity-id', ' · ' + log.target_id));
+                var act = h('div', 'vc-activity');
+                recentActivity.slice(0, 9).forEach(function (log) {
+                    var item = h('div', 'vc-activity-item');
+                    item.appendChild(h('span', 'vc-activity-dot'));
+                    var main = h('div', 'vc-activity-main');
+                    main.appendChild(h('b', null, log.action || '—'));
+                    var bits = [];
+                    if (log.target_type) bits.push(log.target_type);
+                    if (log.target_id) bits.push(log.target_id);
+                    if (bits.length) main.appendChild(h('span', 'vc-activity-meta', bits.join(' · ')));
                     item.appendChild(main);
-                    item.appendChild(h('span', 'bkc-activity-time', fmt(log.created_at)));
+                    item.appendChild(h('span', 'vc-activity-time', fmt(log.created_at)));
                     act.appendChild(item);
                 });
                 recent.body.appendChild(act);
             }
         }).catch(function (err) {
-            if (!loadingBox.parentNode) return;
-            loadingBox.remove();
-            pane.appendChild(alertBox(err.message || 'Không tải được tổng quan.', 'error'));
+            if (loadBox.parentNode) loadBox.remove();
+            recent.body.appendChild(alertBox(err.message || 'Không tải được tổng quan.', 'error'));
+            attention.body.appendChild(alertBox('Không tải được dữ liệu cần chú ý.', 'warn'));
         });
     }
 

@@ -146,7 +146,7 @@ ok('CSS: khu vực thông báo + thanh chọn nhiều có mặt',
   /\.bkc-spotlight \{/.test(DASH_CSS) && /\.bkc-bulkbar \{/.test(DASH_CSS) &&
   /\.bkc-check \{/.test(DASH_CSS));
 ok('CSS: ô chọn lớn hơn trên thiết bị cảm ứng',
-  /@media \(pointer: coarse\) \{[\s\S]{0,120}\.bkc-check \{ width: 1\.35rem/.test(DASH_CSS));
+  /@media \(pointer: coarse\) \{[\s\S]{0,140}(?:input\.bkc-check|\.bkc-check input)[^{]*\{[^}]*width: 1\.35rem/.test(DASH_CSS));
 
 /* ------------------------------------------------------------------ 4 */
 console.log('\n== 4. Giao diện: một nguồn theme, Light Theme đầy đủ ==');

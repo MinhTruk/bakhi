@@ -2,6 +2,33 @@
 
 Mọi thay đổi đáng chú ý của Bá Khí. Định dạng dựa trên Keep a Changelog.
 
+## [9.2.0] — 2026-11-29
+
+**v9.2.0 — VOID Control System: dựng lại giao diện Administrator Dashboard và
+Founder Dashboard.** Không đổi API, schema, quyền truy cập hay nội dung giáo dục.
+
+### Giao diện
+
+- **Lớp thiết kế mới `bk-control.css`** nạp sau các lớp dashboard cũ: nền than
+  nhiều tầng, đường kẻ 1px, kiểu chữ tiết chế, số liệu dùng chữ số đẳng khoảng
+  (tabular), bỏ gradient và đổ bóng màu. Hai bản sắc: Administrator dùng thép
+  lạnh, Founder dùng đồng mờ trên nền ấm.
+- **Điều hướng có nhóm:** sidebar chia Điều hành / Học sinh / Nội dung & AI /
+  Hệ thống / Nền tảng / Người sáng lập, kèm nhãn nhóm và trạng thái active rõ.
+  Thứ tự tab đổi theo nhóm công việc; phím tắt Alt+1…9 theo thứ tự mới.
+- **Header có ngữ cảnh:** đường dẫn `Dashboard / Khu vực`, tiêu đề trang theo
+  tab, mô tả tab, chip phạm vi Admin/Founder và trạng thái kết nối.
+- **Tổng quan riêng cho từng phạm vi:** Administrator nhận bảng tác nghiệp
+  (KPI, việc cần xử lý, hoạt động, lối tắt); Founder nhận bảng chỉ huy (dải
+  sức khoẻ hệ thống, ma trận số liệu, nhịp đọc rộng hơn). Mọi số liệu vẫn lấy
+  từ `api('overview')`.
+- **Bảng dữ liệu sắp xếp được:** bấm tiêu đề cột để sắp xếp tăng/giảm, có chỉ
+  báo hướng và `aria-sort`; một listener uỷ nhiệm dùng chung cho mọi mô-đun.
+- **Thẻ, bảng, biểu mẫu, nút, nhãn trạng thái, hộp thoại và toast** dùng chung
+  một thang bo góc, tiêu điểm bàn phím và trạng thái hover/active.
+- **Responsive:** sidebar thành drawer dưới 960px, KPI 3→2 cột, bảng cuộn
+  ngang trong khung, header gọn lại; tôn trọng `prefers-reduced-motion`.
+
 ## [9.1.1] — 2026-11-29
 
 **v9.1.1 — Sửa ba lỗi giao diện phát hiện khi đăng nhập thật vào hai dashboard.**
