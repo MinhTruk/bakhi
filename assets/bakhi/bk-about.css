@@ -1,0 +1,464 @@
+/* =========================================================================
+   Bá Khí — bk-about.css (9.1.0)
+   Trang /aboutme/ — hồ sơ người sáng lập.
+
+   Quy ước:
+   · Chỉ dùng token --bk-* (bk-tokens.css); không viết mã màu mới ngoài
+     vài giá trị alpha cho đường kẻ/ánh sáng.
+   · Không dùng backdrop-filter và không có animation chạy nền: trang này chỉ
+     có chuyển động khi trỏ chuột hoặc khi focus bàn phím.
+   · Tiền tố .bka- để không đụng CSS của phần còn lại.
+   ========================================================================= */
+
+.bka {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 72rem;
+    margin: 0 auto;
+    padding: clamp(1.25rem, 3vw, 2.5rem) clamp(1rem, 4vw, 3.5rem) clamp(3rem, 8vw, 6rem);
+    color: var(--bk-text);
+}
+
+.bka *,
+.bka *::before,
+.bka *::after { box-sizing: border-box; }
+
+.bka h1, .bka h2, .bka h3 {
+    font-family: Lexend, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    letter-spacing: -.02em;
+    margin: 0;
+}
+
+/* Chỗ cần bạn điền: gạch chân đứt nét để nhìn ra ngay khi mở trang. */
+.bka-placeholder {
+    color: var(--bk-text-3);
+    font-style: italic;
+    border-bottom: 1px dashed var(--bk-line-strong);
+    padding-bottom: .05em;
+}
+
+.bka-eyebrow {
+    margin: 0 0 .75rem;
+    font-size: .68rem;
+    font-weight: 600;
+    letter-spacing: .26em;
+    text-transform: uppercase;
+    color: var(--bk-brand);
+}
+
+/* ------------------------------- 1. HERO ------------------------------- */
+.bka-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+    gap: clamp(1.5rem, 4vw, 3.5rem);
+    align-items: center;
+    padding: clamp(1.5rem, 4vw, 2.5rem) 0 clamp(2rem, 5vw, 3.5rem);
+    border-bottom: 1px solid var(--bk-line-soft);
+}
+
+.bka-name {
+    font-size: clamp(2.1rem, 1.2rem + 4vw, 4rem);
+    line-height: 1.02;
+    font-weight: 600;
+}
+
+.bka-name .bka-placeholder {
+    border-bottom-width: 2px;
+    display: inline;
+}
+
+.bka-lead {
+    margin: 1.1rem 0 1.4rem;
+    font-size: clamp(1rem, .94rem + .35vw, 1.18rem);
+    line-height: 1.7;
+    color: var(--bk-text-2);
+    max-width: 46ch;
+}
+
+.bka-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.bka-chips li {
+    padding: .38rem .8rem;
+    border: 1px solid var(--bk-line);
+    border-radius: 999px;
+    font-size: .8rem;
+    color: var(--bk-text-2);
+    background: var(--bk-surface);
+}
+
+/* Khung ảnh: hai lớp lồng nhau (vỏ + lòng) để có độ dày như vật liệu. */
+.bka-portrait-frame {
+    margin: 0;
+    padding: 6px;
+    border-radius: 26px;
+    background: linear-gradient(160deg, var(--bk-surface-3), var(--bk-surface));
+    border: 1px solid var(--bk-line);
+}
+
+.bka-portrait {
+    display: grid;
+    place-items: center;
+    gap: .4rem;
+    aspect-ratio: 4 / 5;
+    border-radius: 21px;
+    background:
+        radial-gradient(120% 90% at 20% 0%, rgba(255, 182, 193, .16), transparent 60%),
+        radial-gradient(110% 90% at 100% 100%, rgba(196, 181, 253, .14), transparent 60%),
+        var(--bk-surface-2);
+    border: 1px solid var(--bk-line-soft);
+    text-align: center;
+    overflow: hidden;
+}
+
+/* Khi bạn thay bằng <img>, ảnh tự lấp đầy khung. */
+.bka-portrait > img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.bka-portrait-mark {
+    font: 600 clamp(2rem, 6vw, 3rem)/1 Lexend, sans-serif;
+    letter-spacing: .16em;
+    color: var(--bk-text-3);
+}
+
+.bka-portrait-note {
+    font-size: .72rem;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--bk-text-3);
+}
+
+.bka-portrait-caption {
+    margin: .7rem 0 0;
+    font-size: .78rem;
+    line-height: 1.5;
+    color: var(--bk-text-3);
+    text-align: center;
+}
+
+/* ----------------------------- 2. SECTION ------------------------------ */
+.bka-section {
+    padding: clamp(2rem, 5vw, 3.5rem) 0;
+    border-bottom: 1px solid var(--bk-line-soft);
+}
+
+.bka-section:last-of-type {
+    border-bottom: 0;
+    padding-bottom: 0;
+}
+
+.bka-section-head { max-width: 60ch; }
+
+.bka-section h2 {
+    font-size: clamp(1.35rem, 1.1rem + 1.1vw, 1.9rem);
+    line-height: 1.25;
+    font-weight: 600;
+}
+
+.bka-sub {
+    margin: .7rem 0 0;
+    color: var(--bk-text-2);
+    font-size: .92rem;
+    line-height: 1.65;
+}
+
+/* ------------------------------ 3. FACTS ------------------------------- */
+.bka-facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: 1px;
+    margin: clamp(1.5rem, 4vw, 2.25rem) 0 0;
+    padding: 0;
+    background: var(--bk-line-soft);
+    border: 1px solid var(--bk-line-soft);
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+.bka-fact {
+    padding: 1.15rem 1.25rem 1.3rem;
+    background: var(--bk-surface);
+}
+
+.bka-fact dt {
+    margin-bottom: .45rem;
+    font-size: .7rem;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--bk-text-3);
+}
+
+.bka-fact dd {
+    margin: 0;
+    font-size: .95rem;
+    line-height: 1.6;
+    color: var(--bk-text);
+}
+
+/* ------------------------------ 4. PROSE ------------------------------- */
+.bka-prose {
+    margin-top: clamp(1.25rem, 3vw, 2rem);
+    max-width: 68ch;
+    display: grid;
+    gap: 1rem;
+}
+
+.bka-prose p {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.8;
+    color: var(--bk-text-2);
+}
+
+/* ------------------------------ 5. STORY ------------------------------- */
+.bka-story {
+    margin: clamp(1.5rem, 4vw, 2.25rem) 0 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: chapter;
+    display: grid;
+    gap: 1.5rem;
+}
+
+.bka-story li {
+    counter-increment: chapter;
+    position: relative;
+    padding: 1.35rem 1.4rem 1.4rem 4rem;
+    border: 1px solid var(--bk-line-soft);
+    border-radius: 18px;
+    background: var(--bk-surface);
+}
+
+.bka-story li::before {
+    content: counter(chapter, decimal-leading-zero);
+    position: absolute;
+    left: 1.25rem;
+    top: 1.3rem;
+    font: 600 .9rem/1 Lexend, sans-serif;
+    letter-spacing: .06em;
+    color: var(--bk-brand);
+}
+
+.bka-story h3 {
+    font-size: 1.02rem;
+    font-weight: 600;
+    margin-bottom: .4rem;
+}
+
+.bka-story p {
+    margin: 0;
+    font-size: .95rem;
+    line-height: 1.7;
+    color: var(--bk-text-2);
+}
+
+/* ----------------------------- 6. VISION ------------------------------- */
+.bka-vision {
+    padding-top: clamp(2rem, 5vw, 3.5rem);
+}
+
+.bka-quote {
+    margin: clamp(1.5rem, 4vw, 2.25rem) 0 0;
+    padding: 0 0 0 clamp(1.1rem, 3vw, 1.75rem);
+    border-left: 2px solid var(--bk-brand);
+}
+
+.bka-quote p {
+    margin: 0;
+    max-width: 48ch;
+    font-size: clamp(1.15rem, 1rem + 1vw, 1.6rem);
+    line-height: 1.5;
+    color: var(--bk-text);
+}
+
+.bka-principles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: clamp(1rem, 3vw, 1.75rem);
+    margin-top: clamp(1.75rem, 4vw, 2.5rem);
+}
+
+.bka-principles article {
+    padding-top: 1rem;
+    border-top: 1px solid var(--bk-line);
+}
+
+.bka-principles h3 {
+    font-size: .96rem;
+    font-weight: 600;
+    margin-bottom: .45rem;
+}
+
+.bka-principles p {
+    margin: 0;
+    font-size: .9rem;
+    line-height: 1.7;
+    color: var(--bk-text-2);
+}
+
+/* ----------------------------- 7. INTERESTS ---------------------------- */
+.bka-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .6rem;
+    margin: clamp(1.25rem, 3vw, 1.75rem) 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.bka-tags li {
+    padding: .5rem .95rem;
+    border-radius: 999px;
+    border: 1px solid var(--bk-line);
+    background: var(--bk-surface-2);
+    font-size: .85rem;
+    color: var(--bk-text-2);
+}
+
+/* ---------------------------- 8. HIGHLIGHTS ---------------------------- */
+.bka-highlights {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: clamp(1rem, 3vw, 1.5rem);
+    margin-top: clamp(1.5rem, 4vw, 2.25rem);
+}
+
+.bka-card {
+    padding: 1.35rem 1.4rem 1.5rem;
+    border: 1px solid var(--bk-line-soft);
+    border-radius: 18px;
+    background: var(--bk-surface);
+    box-shadow: var(--bk-elev-1);
+    transition: transform .18s cubic-bezier(.2, .7, .3, 1), border-color .18s ease;
+}
+
+.bka-card-kicker {
+    margin: 0 0 .5rem;
+    font-size: .7rem;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--bk-text-3);
+}
+
+.bka-card h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: .5rem;
+}
+
+.bka-card p {
+    margin: 0;
+    font-size: .9rem;
+    line-height: 1.7;
+    color: var(--bk-text-2);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .bka-card:hover {
+        transform: translateY(-2px);
+        border-color: var(--bk-line);
+    }
+}
+
+/* ------------------------------ 9. CLOSING ----------------------------- */
+.bka-closing { padding-top: clamp(2rem, 5vw, 3rem); }
+
+.bka-closing h2 { margin-bottom: .8rem; }
+
+.bka-closing p {
+    margin: 0 0 1.5rem;
+    max-width: 56ch;
+    color: var(--bk-text-2);
+    line-height: 1.75;
+}
+
+.bka-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .7rem;
+    margin: 0;
+}
+
+.bka-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    padding: .7rem 1.25rem;
+    border-radius: 999px;
+    border: 1px solid var(--bk-line);
+    background: var(--bk-surface-2);
+    color: var(--bk-text);
+    font-size: .88rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: transform .16s cubic-bezier(.2, .7, .3, 1), background-color .16s ease;
+}
+
+.bka-btn-primary {
+    background: var(--bk-brand);
+    border-color: var(--bk-brand);
+    color: #1a1015;
+    font-weight: 600;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .bka-btn:hover { transform: translateY(-1px); }
+    .bka-btn:not(.bka-btn-primary):hover { background: var(--bk-hover); }
+}
+
+.bka-btn:active { transform: translateY(0); }
+
+.bka-btn:focus-visible,
+.bka-card:focus-within {
+    outline: 2px solid var(--bk-brand);
+    outline-offset: 3px;
+}
+
+/* ------------------------------- MOBILE -------------------------------- */
+@media (max-width: 860px) {
+    .bka-hero {
+        grid-template-columns: minmax(0, 1fr);
+        align-items: start;
+    }
+    .bka-portrait-frame {
+        max-width: 20rem;
+        width: 100%;
+    }
+    .bka-story li { padding-left: 3.4rem; }
+}
+
+@media (max-width: 520px) {
+    .bka { padding-inline: 1rem; }
+    .bka-name { font-size: clamp(1.9rem, 9vw, 2.6rem); }
+    .bka-facts { grid-template-columns: minmax(0, 1fr); }
+    .bka-btn { width: 100%; }
+}
+
+/* Giảm chuyển động: bỏ trượt, giữ nguyên phản hồi màu. */
+@media (prefers-reduced-motion: reduce) {
+    .bka-card, .bka-btn { transition: none; }
+    .bka-card:hover, .bka-btn:hover, .bka-btn:active { transform: none; }
+}
+html[data-bk-perf="low"] .bka-card,
+html[data-bk-perf="low"] .bka-btn {
+    transition: none;
+    box-shadow: none;
+}
+
+/* In ra: nền trắng, bỏ hiệu ứng trang trí của khung ảnh. */
+@media print {
+    .bka { max-width: none; padding: 0; }
+    .bka-portrait-frame { background: none; border: 1px solid #999; }
+    .bka-placeholder { color: #444; }
+}

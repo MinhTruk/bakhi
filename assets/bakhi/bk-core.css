@@ -298,6 +298,54 @@ html.bk-focus.bk-ambient::before { opacity: 1; }
 .lite .bk-toast, .lite .bk-overlay, .lite .bk-modal, .lite .bk-spinner { animation: none !important; }
 .lite .bk-progress > span { transition: none !important; }
 html.lite, html.lite * { scroll-behavior: auto !important; }
+
+/* =========================================================================
+   Mức hiệu năng — html[data-bk-perf] do BKPerf (bk-core.js) đặt.
+
+   Mức thấp bỏ những chi phí lặp lại MỖI KHUNG HÌNH (blur nền, bóng dày, nền
+   động) nhưng giữ nguyên bố cục, màu, phản hồi bấm và vòng xoay tải — mất
+   chúng thì người dùng tưởng trang treo. Mức balanced/cao không bị đụng tới.
+   ========================================================================= */
+html[data-bk-perf="low"] {
+    --bk-elev-1: 0 1px 2px rgba(2, 6, 23, .55);
+    --bk-elev-2: 0 2px 10px -4px rgba(2, 6, 23, .6);
+    --bk-glow: none;
+    --bk-glow-soft: none;
+}
+
+/* backdrop-filter là chi phí GPU lớn nhất khi cuộn trang. */
+html[data-bk-perf="low"] *,
+html[data-bk-perf="low"] *::before,
+html[data-bk-perf="low"] *::after {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+/* Lớp hiệu ứng mùa (bí ngô rơi, tuyết, đèn lồng) và tuyết phủ trang. */
+html[data-bk-perf="low"] #bkThemeFx,
+html[data-bk-perf="low"] #bkThemeOverlay .bkth-snow-pile,
+html[data-bk-perf="low"] .bkth-head-snow { display: none !important; }
+
+/* Animation trang trí chạy vô hạn: đứng yên, giữ nguyên hình dạng tĩnh. */
+html[data-bk-perf="low"] .bk-title-fx-flow,
+html[data-bk-perf="low"] .bk-title-fx-shimmer,
+html[data-bk-perf="low"] .bk-title-fx-aurora,
+html[data-bk-perf="low"] .bk-title-fx-pulse,
+html[data-bk-perf="low"] .bk-avatar-frame-svg,
+html[data-bk-perf="low"] .bk-avatar-frame-svg.is-animated,
+html[data-bk-perf="low"] .bk-avatar-frame-svg .bk-frame-orbit,
+html[data-bk-perf="low"] .bk-avatar-frame-svg .bk-frame-spark,
+html[data-bk-perf="low"] .bk-avatar-frame-svg .bk-frame-aura,
+html[data-bk-perf="low"] .bk-avatar-frame-svg .bk-frame-crown,
+html[data-bk-perf="low"] .bkmusic-now,
+html[data-bk-perf="low"] .bkmusic-panel.playing .bkmusic-art { animation: none !important; }
+
+/* Nền gradient trang trí (không mang thông tin) tĩnh lại thay vì trôi. */
+html[data-bk-perf="low"] .bk-ambient::before { opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+    html[data-bk-perf="low"] * { scroll-behavior: auto !important; }
+}
 @media (prefers-reduced-motion: reduce) {
     .bk-toast, .bk-overlay, .bk-modal, .bk-spinner { animation: none !important; }
     .bk-progress > span { transition: none !important; }

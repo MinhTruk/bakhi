@@ -21,7 +21,17 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
-const VERSION = '9.0.0';
+/* Đọc từ bk-version.js (nguồn duy nhất). Bản cũ ghi cứng '9.0.0' nên mỗi lần
+   chạy lại đã hạ ?v= của mọi trang xuống 9.0.0 — lệch với các asset khác. */
+const VERSION = (function () {
+    try {
+        const src = fs.readFileSync(path.join(ROOT, 'assets/bakhi/bk-version.js'), 'utf8');
+        const m = src.match(/app:\s*'([0-9.]+)'/);
+        return m ? m[1] : '9.0.5';
+    } catch (e) {
+        return '9.0.5';
+    }
+})();
 const MARK = '<!-- assets/bakhi/bk-rebirth — Quiet Graphite -->';
 const SKIP_DIRS = new Set(['.git', 'node_modules', '.next', 'dist', 'build']);
 const CHECK = process.argv.includes('--check');
@@ -76,6 +86,10 @@ function inject(file, html) {
     return out.replace(/\s+$/, '') + '\n';
 }
 
+/* Administrator / Founder tự dựng khung đăng nhập và console riêng: không
+   nhận app-shell (rail, skip link, typography) vì lớp đó đẩy lệch bố cục. */
+const NO_SHELL = new Set(['admin/index.html', 'founder/index.html']);
+
 function processFile(file) {
     let html = fs.readFileSync(file, 'utf8');
     if (!/<html[\s>]/i.test(html) || !/<\/body>/i.test(html)) {
@@ -83,7 +97,8 @@ function processFile(file) {
     }
     const original = html;
     html = stripRebirth(html);
-    html = inject(file, html);
+    const relPath = path.relative(ROOT, file).replace(/\\/g, '/');
+    if (!NO_SHELL.has(relPath)) html = inject(file, html);
     const changed = html !== original;
     if (changed && !CHECK) fs.writeFileSync(file, html, 'utf8');
     return { file, changed };

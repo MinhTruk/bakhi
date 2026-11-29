@@ -389,6 +389,42 @@
     if (global.BKRoles && global.BKRoles.onReady) global.BKRoles.onReady(paintIdentityChip);
 
     /* --------------------------- Màn hình nhập tên ---------------------- */
+    /* 9.1.0 — Cô lập màn hình nhận diện khỏi phần còn lại của trang.
+
+       Nâng z-index một mình là chưa đủ: menu tài khoản, chuông thông báo,
+       panel và toast nằm ở stacking context riêng nên vẫn có thể lọt lên trên,
+       còn trình đọc màn hình vẫn đọc được nội dung phía sau. Ở đây:
+         · html.bkc-gate-open (bk-cloud.css) ẩn mọi con trực tiếp của <body>
+           trừ chính gate
+         · inert chặn tab/click vào nền
+       Đây là lớp che THỊ GIÁC, không phải kiểm soát truy cập: quyền vẫn do
+       Edge Function + RLS quyết định. */
+    function gateIsolate(on, keep) {
+        try { D.documentElement.classList.toggle('bkc-gate-open', !!on); } catch (e) { }
+        if (!D.body || !D.body.children) return;
+        var kids = D.body.children;
+        for (var i = 0; i < kids.length; i++) {
+            var node = kids[i];
+            if (!node || !node.tagName) continue;
+            if (keep && (node === keep || node.contains(keep))) continue;
+            var tag = node.tagName;
+            if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'LINK') continue;
+            // Lớp con trỏ tuỳ biến không tương tác: đừng khoá nó bằng inert.
+            if (node.classList && node.classList.contains('bk-cur')) continue;
+            try {
+                if (on) {
+                    if ('inert' in node && !node.hasAttribute('inert')) {
+                        node.setAttribute('inert', '');
+                        node.setAttribute('data-bk-gate-inert', '1');
+                    }
+                } else if (node.hasAttribute('data-bk-gate-inert')) {
+                    node.removeAttribute('inert');
+                    node.removeAttribute('data-bk-gate-inert');
+                }
+            } catch (e) { }
+        }
+    }
+
     function buildGate() {
         if (S.gate) return S.gate;
         var wrap = el('div', 'bkc-gate');
@@ -463,6 +499,7 @@
             codePanel: null, codeInput: null, codeMsg: null, codeSubmit: null, codeFor: null
         };
         bindGateEvents();
+        gateIsolate(true, wrap);
         return S.gate;
     }
 
@@ -1031,18 +1068,21 @@
         retry.type = 'button';
         retry.addEventListener('click', function () {
             wrap.remove();
+            gateIsolate(false);
             S.booting = null; S.ready = false;
             boot();
         });
         card.appendChild(retry);
         wrap.appendChild(card);
         (D.body || D.documentElement).appendChild(wrap);
+        gateIsolate(true, wrap);
     }
 
     function closeGate() {
         if (S.gate) S.gate.wrap.remove();
         S.gate = null;
         D.documentElement.classList.remove('bkc-lock');
+        gateIsolate(false);
     }
 
     /* ------------------------- Đổi / thoát học sinh --------------------- */
@@ -2628,12 +2668,24 @@
     /* ---------------------------------------------------------------------
        Khởi động
        ------------------------------------------------------------------ */
+    /* Số phiên bản dùng cho ?v= của CSS nạp muộn. bk-version.js là defer nên
+       thường CHƯA chạy khi injectCss() gọi: đọc ?v= của một asset đã có trong
+       HTML (bump-version.js cập nhật tất cả), nếu không mới rơi về BK.version.
+       Bản cũ ghi cứng '3.9.0' nên trình duyệt giữ CSS cũ mãi. */
+    function assetVersion() {
+        var nodes = D.querySelectorAll('script[src*="assets/bakhi/"], link[href*="assets/bakhi/"]');
+        for (var i = 0; i < nodes.length; i++) {
+            var m = (nodes[i].getAttribute('src') || nodes[i].getAttribute('href') || '').match(/[?&]v=([0-9][0-9.]*)/);
+            if (m) return m[1];
+        }
+        return (global.BAKHI_VERSION && global.BAKHI_VERSION.app) || '3.9.0';
+    }
+
     function injectCss() {
         if (D.querySelector('link[data-bk-cloud]')) return;
         var link = D.createElement('link');
         link.rel = 'stylesheet';
-        link.href = basePath() + 'assets/bakhi/bk-cloud.css?v=' +
-            ((global.BAKHI_VERSION && global.BAKHI_VERSION.app) || '3.9.0');
+        link.href = basePath() + 'assets/bakhi/bk-cloud.css?v=' + assetVersion();
         link.setAttribute('data-bk-cloud', '1');
         (D.head || D.documentElement).appendChild(link);
     }

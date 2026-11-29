@@ -11,7 +11,8 @@
 .bk-cur {
     position: fixed;
     inset: 0;
-    z-index: var(--bk-z-cursor, 2147482500);
+    /* Trên màn nhận diện học sinh (2147483050) và dưới màn bảo trì (2147483600). */
+    z-index: var(--bk-z-cursor, 2147483550);
     pointer-events: none;
     opacity: 0;
     transition: opacity 140ms linear;

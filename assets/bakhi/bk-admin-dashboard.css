@@ -1570,8 +1570,11 @@ html:not(.light) .bkc-shortcut-row { background: rgba(148, 163, 184, .1); }
     font: 600 .72rem/1.3 Lexend, system-ui, sans-serif;
 }
 
-/* Ô chọn: đủ lớn để bấm trên điện thoại, màu nhấn theo thương hiệu. */
-.bkc-check {
+/* Ô chọn: đủ lớn để bấm trên điện thoại, màu nhấn theo thương hiệu.
+   9.2.0 — chỉ nhắm input: `.bkc-check` cũng là lớp của <label>, nên đặt
+   width/height trực tiếp lên nó từng bóp nhãn thành ô 16px. */
+input.bkc-check,
+.bkc-check input {
     width: 1.05rem;
     height: 1.05rem;
     margin: 0;
@@ -1580,9 +1583,10 @@ html:not(.light) .bkc-shortcut-row { background: rgba(148, 163, 184, .1); }
     vertical-align: middle;
 }
 .bkc-pick-cell { width: 2.1rem; padding-right: 0 !important; }
-.bkc-table thead th .bkc-check { display: block; }
+.bkc-table thead th input.bkc-check { display: block; }
 @media (pointer: coarse) {
-    .bkc-check { width: 1.35rem; height: 1.35rem; }
+    input.bkc-check,
+    .bkc-check input { width: 1.35rem; height: 1.35rem; }
     .bkc-pick-cell { width: 2.7rem; }
 }
 @media (max-width: 640px) {
@@ -1666,3 +1670,123 @@ html.light .bkc-spotlight.is-empty .bkc-spotlight-ic { color: #059669; }
 @media (prefers-reduced-motion: reduce) {
     .bkc-spotlight { animation: none; }
 }
+
+/* =========================================================================
+   9.1.0 — CÁC LỚP PHỤ CÒN THIẾU
+
+   bk-devboard.js (Founder + Administrator dùng chung) đã dùng 17 lớp .bkc-*
+   nhưng chưa có CSS, nên chúng rơi về kiểu mặc định của trình duyệt: nút to
+   nhỏ khác nhau, nhãn dính sát ô nhập, các khối kv không có đường kẻ. Bổ sung
+   ở đây, chỉ dùng token --bkc-* để cả hai dashboard và light mode đều đúng.
+   Không đổi tên lớp hay cấu trúc DOM — chỉ tô lại.
+   ========================================================================= */
+
+/* Nút nhỏ dùng trong thanh công cụ bảng và thẻ thông báo. */
+.bkc-btn-sm { padding: .34rem .6rem; font-size: .7rem; border-radius: 9px; gap: .3rem; }
+.bkc-btn-sm i { font-size: .72rem; }
+
+/* Nút biểu tượng chỉ có viền, dùng ở header thẻ. */
+.bkc-icon-btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 9px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--bkc-muted);
+    cursor: pointer;
+    transition: background .15s, color .15s, border-color .15s;
+}
+.bkc-icon-btn-ghost:hover { background: var(--bkc-hover); color: var(--bkc-text); border-color: var(--bkc-line); }
+.bkc-icon-btn-ghost:active { transform: scale(.96); }
+/* Nhãn trường trong form dashboard — cùng nhịp với .bkc-label. */
+.bkc-field-label {
+    display: block;
+    margin: 0 0 .3rem;
+    font: 600 .68rem/1.3 Lexend, system-ui, sans-serif;
+    color: var(--bkc-muted);
+}
+
+/* Danh sách khoá/giá trị (chi tiết học sinh, báo cáo). */
+.bkc-kv { display: grid; gap: .1rem; }
+.bkc-kv-row {
+    display: grid;
+    grid-template-columns: minmax(7rem, 34%) minmax(0, 1fr);
+    gap: .6rem;
+    padding: .45rem .1rem;
+    border-bottom: 1px solid var(--bkc-line);
+    font-size: .74rem;
+}
+.bkc-kv-row:last-child { border-bottom: 0; }
+.bkc-kv-key { color: var(--bkc-muted); }
+.bkc-kv-val { color: var(--bkc-text); word-break: break-word; }
+
+/* Khung tải trang của bảng khi đổi tab — chỗ đặt phân trang. */
+.bkc-pager-host { min-height: 2.6rem; }
+.bkc-pager-host:empty { min-height: 0; }
+
+/* Trình soạn changelog: danh sách mục thay đổi. */
+.bkc-sections { display: grid; gap: .5rem; }
+.bkc-section-row {
+    display: grid;
+    grid-template-columns: minmax(8rem, 12rem) minmax(0, 1fr) auto;
+    gap: .5rem;
+    align-items: start;
+    padding: .5rem;
+    border: 1px solid var(--bkc-line);
+    border-radius: 12px;
+    background: var(--bkc-panel-2);
+}
+.bkc-section-row .bkc-field { min-width: 0; }
+.bkc-section-tools { display: flex; flex-direction: column; gap: .25rem; }
+
+/* Tiêu đề trong sheet xem trước thông báo/changelog. */
+.bkc-sheet-titles { min-width: 0; flex: 1 1 auto; }
+
+/* Số liệu phụ trong thẻ thống kê. */
+.bkc-stat-k {
+    display: block;
+    font: 600 .64rem/1.3 Lexend, system-ui, sans-serif;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--bkc-muted);
+}
+.bkc-sub-title {
+    margin: .1rem 0 .4rem;
+    font: 700 .78rem/1.35 Lexend, system-ui, sans-serif;
+    color: var(--bkc-text);
+}
+
+/* Thẻ con lồng trong thẻ cha (thông báo, chi tiết). */
+.bkc-subcard {
+    padding: .7rem .75rem;
+    border: 1px solid var(--bkc-line);
+    border-radius: 12px;
+    background: var(--bkc-panel-2);
+    min-width: 0;
+}
+
+/* Viền khung huy hiệu đang chọn (biến --bkc-frame-ring do JS đặt). */
+.bkc-frame-ring { box-shadow: 0 0 0 2px var(--bkc-frame-ring, var(--bkc-accent)); border-radius: 50%; }
+
+/* ----------------------------- Bổ sung UX ----------------------------- */
+
+/* Focus bàn phím thấy rõ trong toàn bộ dashboard. */
+.bkc-dash :is(button, a, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid var(--bkc-accent);
+    outline-offset: 2px;
+    border-radius: 8px;
+}
+
+/* Bảng dài trên màn hẹp: cuộn ngang trong khung, không đẩy cả trang. */
+@media (max-width: 720px) {
+    .bkc-table-wrap { max-width: 100%; }
+    .bkc-table th, .bkc-table td { padding: .45rem .5rem; }
+    .bkc-section-row { grid-template-columns: minmax(0, 1fr); }
+    .bkc-section-tools { flex-direction: row; }
+    .bkc-kv-row { grid-template-columns: minmax(0, 1fr); gap: .15rem; }
+}
+
+/* Người dùng giảm chuyển động: không thêm hiệu ứng nào ở trên. */

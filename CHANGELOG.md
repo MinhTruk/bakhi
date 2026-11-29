@@ -2,6 +2,107 @@
 
 Mọi thay đổi đáng chú ý của Bá Khí. Định dạng dựa trên Keep a Changelog.
 
+## [9.2.1] — 2026-11-29
+
+**v9.2.1 — Sửa khung đăng nhập hai dashboard và con trỏ ở màn nhận diện.**
+Không đổi API, schema, quyền truy cập hay nội dung giáo dục.
+
+### Sửa lỗi
+
+- **Khung đăng nhập `/admin/` và `/founder/` bị app-shell trang chủ làm lệch:**
+  hai trang không còn nạp `bk-rebirth.css`/`bk-rebirth.js`, không nhận class
+  `bk-rebirth`, skip link hay typography của rail; `bk-tokens.css` được đưa vào
+  `<head>` thay vì chèn sau `</html>`. Trang đăng nhập chỉ còn đúng thẻ nhập mã.
+  `tools/inject-rebirth.js` bỏ qua hai tệp này để lần chèn sau không tái phát.
+- **Trình phát nhạc tự nạp ở màn đăng nhập:** `bk-core.js` không tải
+  `bk-music.js` trên `/admin/` và `/founder/`, nên không còn nút nhạc nổi.
+- **Con trỏ tuỳ biến biến mất khi màn nhận diện học sinh mở:** lớp `.bk-cur`
+  được nâng lên `2147483550` (trên gate, dưới màn bảo trì) và được miễn khỏi
+  quy tắc `visibility:hidden`/`inert` của `html.bkc-gate-open`.
+
+## [9.2.0] — 2026-11-29
+
+**v9.2.0 — VOID Control System: dựng lại giao diện Administrator Dashboard và
+Founder Dashboard.** Không đổi API, schema, quyền truy cập hay nội dung giáo dục.
+
+### Giao diện
+
+- **Lớp thiết kế mới `bk-control.css`** nạp sau các lớp dashboard cũ: nền than
+  nhiều tầng, đường kẻ 1px, kiểu chữ tiết chế, số liệu dùng chữ số đẳng khoảng
+  (tabular), bỏ gradient và đổ bóng màu. Hai bản sắc: Administrator dùng thép
+  lạnh, Founder dùng đồng mờ trên nền ấm.
+- **Điều hướng có nhóm:** sidebar chia Điều hành / Học sinh / Nội dung & AI /
+  Hệ thống / Nền tảng / Người sáng lập, kèm nhãn nhóm và trạng thái active rõ.
+  Thứ tự tab đổi theo nhóm công việc; phím tắt Alt+1…9 theo thứ tự mới.
+- **Header có ngữ cảnh:** đường dẫn `Dashboard / Khu vực`, tiêu đề trang theo
+  tab, mô tả tab, chip phạm vi Admin/Founder và trạng thái kết nối.
+- **Tổng quan riêng cho từng phạm vi:** Administrator nhận bảng tác nghiệp
+  (KPI, việc cần xử lý, hoạt động, lối tắt); Founder nhận bảng chỉ huy (dải
+  sức khoẻ hệ thống, ma trận số liệu, nhịp đọc rộng hơn). Mọi số liệu vẫn lấy
+  từ `api('overview')`.
+- **Bảng dữ liệu sắp xếp được:** bấm tiêu đề cột để sắp xếp tăng/giảm, có chỉ
+  báo hướng và `aria-sort`; một listener uỷ nhiệm dùng chung cho mọi mô-đun.
+- **Thẻ, bảng, biểu mẫu, nút, nhãn trạng thái, hộp thoại và toast** dùng chung
+  một thang bo góc, tiêu điểm bàn phím và trạng thái hover/active.
+- **Responsive:** sidebar thành drawer dưới 960px, KPI 3→2 cột, bảng cuộn
+  ngang trong khung, header gọn lại; tôn trọng `prefers-reduced-motion`.
+
+## [9.1.1] — 2026-11-29
+
+**v9.1.1 — Sửa ba lỗi giao diện phát hiện khi đăng nhập thật vào hai dashboard.**
+Không đổi API, schema hay nội dung giáo dục.
+
+### Sửa lỗi
+
+- **Thẻ đăng nhập `/admin/` và `/founder/` tràn hết màn hình:** `main.bkadm-card`
+  cũng là `<main>`, nên bị `body.bk-rebirth main` cùng khung dashboard
+  (`body.bk-rebirth[data-bk-page="admin"] main`) đè `width`/`padding`. Hai quy tắc
+  đó nay bỏ qua `.bkadm-card`; bảng điều khiển sau khi đăng nhập vẫn toàn chiều rộng.
+- **CSS lớp cloud không bao giờ cập nhật ở trình duyệt cũ:** `injectCss()` trong
+  `bk-cloud.js` ghim `bk-cloud.css?v=3.9.0`. Giờ đọc `?v=` thật của một tài nguyên
+  đã có trong trang.
+- **Danh sách thông báo bị bẻ chữ thành cột dọc:** form và danh sách nay xếp dọc
+  trong dashboard Founder/Administrator (`.bkc-stack`), để bảng 7 cột có đủ chỗ
+  thay vì nhồi vào cột 1fr cạnh form.
+
+## [9.1.0] — 2026-11-28
+
+**v9.1.0 — Phân tầng hiệu năng thích ứng, trang Người sáng lập, khoá lớp đăng nhập
+và thống nhất các lớp UI còn thiếu của dashboard.** Không đổi API, schema, nội dung
+giáo dục hay quyền truy cập.
+
+### Tính năng
+
+- **Phân tầng hiệu năng (`window.BKPerf`)** trong `bk-core.js`: gom nhiều tín hiệu
+  (reduced-motion, `hardwareConcurrency`, `deviceMemory`, `connection`, độ ổn định
+  khung hình) thành ba tầng `high` / `balanced` / `low`, đặt `html[data-bk-perf]`
+  và giữ nguyên `.lite` cho mã cũ. API không có thì bỏ qua — không đoán máy yếu.
+- **Chọn mức hiệu năng trong Cài đặt → Hiển thị:** Tự động (khuyến nghị) / Chất
+  lượng cao / Tiết kiệm, lưu ở `localStorage` và áp dụng cho mọi trang.
+- **`html[data-bk-perf="low"]`** hạ đổ bóng, bỏ hiệu ứng trang trí và dừng
+  animation nền; nội dung và bố cục giữ nguyên.
+- **Trang `/aboutme/`** — giới thiệu người sáng lập, 8 phần, mọi thông tin cá nhân
+  là chỗ trống `[ĐIỀN: …]` có comment hướng dẫn; CSS riêng `bk-about.css` theo
+  token `--bk-*`; lối vào ở cột “Sản phẩm” của footer dùng chung.
+
+### Sửa lỗi
+
+- **Lớp đăng nhập học sinh không che hết nền:** `.bkc-gate` lên lớp phủ cao nhất,
+  `html.bkc-gate-open` ẩn mọi con của `body` trừ lớp đăng nhập, khoá cuộn nền và
+  gắn `inert` cho phần tử phía sau nên không thể bấm/đọc nội dung bên dưới. Logic
+  xác thực và phân quyền phía server không đổi.
+- **Tiêu đề breadcrumb `/aboutme/`:** hiện “Người sáng lập” thay vì lặp “Bá Khí”.
+- **`tools/inject-rebirth.js`:** đọc phiên bản từ `bk-version.js` thay vì ghi cứng
+  `9.0.0` (mỗi lần chạy lại hạ `?v=` của toàn bộ 130 trang).
+
+### Giao diện dashboard
+
+- Bổ sung CSS cho 17 lớp `bkc-*` mà `bk-devboard.js` vẫn dùng nhưng chưa được tô
+  kiểu: nút nhỏ, nút biểu tượng, nhãn trường, danh sách khoá/giá trị, thẻ con,
+  trình soạn changelog, chỗ đặt phân trang, viền khung huy hiệu.
+- Thêm `:focus-visible` rõ ràng cho mọi điều khiển trong dashboard và chuyển bảng
+  nhiều cột sang cuộn ngang trong khung ở màn hẹp.
+
 ## [9.0.5] — 2026-11-28
 
 **v9.0.5 — Ổn định lại hai cổng kiểm tra tự động.** Sửa false positive của

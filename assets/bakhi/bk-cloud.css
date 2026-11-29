@@ -6,6 +6,26 @@
    ========================================================================= */
 
 .bkc-lock { overflow: hidden; }
+/* 9.1.0 — Màn hình nhận diện là một LỚP CÁCH LY, không phải tấm kính mờ.
+   Trước đây .bkc-gate chỉ ở z-index 2147480900 nên chuông thông báo, menu tài
+   khoản, panel, toast và app-shell (tới 2147483600) nằm TRÊN nó → nội dung
+   phía sau bị lộ đúng như báo cáo. Giờ:
+     · gate nằm trên mọi chrome (dưới màn bảo trì) và
+     · html.bkc-gate-open ẩn hẳn các con trực tiếp của <body> trừ chính gate
+       (chặn tab/click bằng inert trong bk-cloud.js).
+   Đây chỉ là lớp che thị giác; quyền truy cập vẫn do Edge Function + RLS
+   quyết định, không dựa vào việc ẩn DOM. */
+html.bkc-gate-open body > *:not(#bkIdentityGate):not(.bk-cur) { visibility: hidden !important; }
+/* Con trỏ tuỳ biến là lớp phủ aria-hidden, pointer-events:none — giữ hiện để
+   người dùng vẫn thấy chuột khi màn nhận diện đang mở. */
+html.bkc-gate-open body > .bk-cur { visibility: visible !important; }
+html.bkc-gate-open body > .bkc-modal,
+html.bkc-gate-open body > .bk-overlay,
+html.bkc-gate-open body > .bk-toast-host { visibility: visible !important; }
+html.bkc-gate-open.bkc-lock .bkc-modal,
+html.bkc-gate-open.bkc-lock .bk-overlay { z-index: 2147483100; }
+/* iOS Safari vẫn cuộn được nền khi chỉ đặt overflow:hidden trên <html>. */
+html.bkc-gate-open, html.bkc-gate-open body { overflow: hidden; height: 100%; }
 
 /* -------------------------------------------------------------------------
    Chủ đề tối dùng chung cho MỌI giao diện thông báo:
@@ -359,10 +379,13 @@ html.light .bkc-tag-notice { background: rgba(168, 85, 247, .13); color: #7e22ce
 
 /* --------------------------- Màn hình nhập tên ------------------------ */
 .bkc-gate {
-    /* Thấp hơn .bk-overlay (2147481000), sheet, panel và toast để mọi hộp thoại
-       xác nhận luôn nằm TRÊN màn hình nhận diện — nếu không sẽ không bấm được. */
-    position: fixed; inset: 0; z-index: 2147480900;
+    position: fixed; inset: 0; z-index: 2147483050;
+    /* ^ Trên mọi chrome (menu tài khoản 2147481900, toast 2147482000,
+       app-shell 2147483000), dưới màn bảo trì 2147483600. Hộp thoại xác nhận
+       vẫn nằm trên nhờ html.bkc-gate-open.bkc-lock ở đầu tệp. */
     display: flex; align-items: center; justify-content: center; padding: 1.1rem;
+    padding-bottom: max(1.1rem, env(safe-area-inset-bottom));
+    overscroll-behavior: contain;
     background:
         radial-gradient(900px 500px at 15% 0%, rgba(99, 102, 241, .28), transparent 60%),
         radial-gradient(800px 460px at 90% 100%, rgba(168, 85, 247, .22), transparent 60%),
@@ -377,15 +400,18 @@ html.light .bkc-gate {
         var(--bk-bg, #f4f6fb);
 }
 .bkc-gate-card {
+    /* Tự khai báo border-box: card phải vừa màn hình kể cả khi trang chưa nạp
+       reset box-sizing (bk-core.css). */
+    box-sizing: border-box;
     position: relative; width: min(30rem, 100%); max-height: 92vh; overflow-y: auto;
     overscroll-behavior: contain;
     padding: 1.7rem 1.5rem 1.3rem;
     background: var(--bk-surface, #0f172a); color: var(--bk-text, #e2e8f0);
     border: 1px solid var(--bk-line, rgba(148, 163, 184, .28)); border-radius: 20px;
     box-shadow: var(--bk-elev-2, 0 30px 70px -30px rgba(0, 0, 0, .85));
-    backdrop-filter: blur(6px);
+    /* Không dùng backdrop-filter: card đã đục hoàn toàn nên blur chỉ tốn GPU
+       mà không thấy gì (và từng bị hiểu nhầm là "trong suốt"). */
 }
-html.light .bkc-gate-card { backdrop-filter: none; }
 .bkc-gate-card::before {
     content: ''; position: absolute; inset: 0 0 auto; height: 3px; border-radius: 20px 20px 0 0;
     background: linear-gradient(90deg, #6366f1, #a855f7, #0ea5e9);

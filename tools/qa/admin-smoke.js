@@ -154,14 +154,22 @@ const CHANGELOG = [{
   /* 8.5.0: thêm tab AI Tutor → 15 tab. */
   ok('sidebar Administrator có đúng 15 tab', tabs.length === 15, String(tabs.length));
   const adminTitle = D.querySelector('.bkc-dash-title');
-  ok('tiêu đề mặc định là Administrator Dashboard',
-    !!adminTitle && adminTitle.textContent.trim() === 'Administrator Dashboard',
+  /* 9.2.0 — header đổi sang mô hình “Dashboard / Khu vực”: tên dashboard
+     nằm ở breadcrumb, tiêu đề lớn là tab đang mở. */
+  const adminBrand = D.querySelector('.bkc-crumb-brand');
+  ok('tên dashboard mặc định là Administrator Dashboard',
+    !!adminBrand && adminBrand.textContent.trim() === 'Administrator Dashboard',
+    adminBrand && adminBrand.textContent);
+  ok('tiêu đề trang theo tab đang mở',
+    !!adminTitle && adminTitle.textContent.trim().length > 0,
     adminTitle && adminTitle.textContent);
   const tabIds = tabs.map((b) => b.getAttribute('data-tab'));
-  ok('thứ tự tab đúng', tabIds.join(',') === 'overview,students,profiles,badges,gamification,ai,chat,reports,notifications,whatsnew,changelog,logs,monitoring,permissions,settings', tabIds.join(','));
-  ok('tab mới có nhãn tiếng Việt', /Hồ sơ/.test(tabs[2].textContent) && /Thành tích/.test(tabs[3].textContent) &&
-    /Tiến trình/.test(tabs[4].textContent) && /AI Tutor/.test(tabs[5].textContent) &&
-    /Chat/.test(tabs[6].textContent) && /Report/.test(tabs[7].textContent) && /What's New/.test(tabs[9].textContent), tabs.map((b) => b.textContent.trim()).join(' | '));
+  ok('thứ tự tab theo nhóm công việc', tabIds.join(',') === 'overview,reports,notifications,students,profiles,badges,gamification,ai,chat,whatsnew,changelog,logs,monitoring,permissions,settings', tabIds.join(','));
+  const labels = {};
+  tabs.forEach((b) => { labels[b.getAttribute('data-tab')] = b.textContent.trim(); });
+  ok('tab mới có nhãn tiếng Việt', /Hồ sơ/.test(labels.profiles || '') && /Thành tích/.test(labels.badges || '') &&
+    /Tiến trình/.test(labels.gamification || '') && /AI Tutor/.test(labels.ai || '') &&
+    /Chat/.test(labels.chat || '') && /Report/.test(labels.reports || '') && /What's New/.test(labels.whatsnew || ''), tabs.map((b) => b.textContent.trim()).join(' | '));
   ok('Alt+1…9 chuyển tab được khai báo', /altKey && \/\^\[1-9\]\$\/\.test/.test(read('assets/bakhi/bk-devboard.js')));
   ok('dashboard không nạp tệp badge vào localStorage khi mở admin', /if \(global\.BK_ADMIN_ONLY\) return;/.test(read('assets/bakhi/bk-badges.js')));
 

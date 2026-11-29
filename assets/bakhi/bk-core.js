@@ -2290,6 +2290,9 @@
     try {
         if (window.BKMusicLoaded) return;
         window.BKMusicLoaded = true;
+        // Administrator / Founder: màn đăng nhập chỉ có khung nhập mã.
+        var path = (location.pathname || '').replace(/index\.html$/, '');
+        if (/(^|\/)(admin|founder)\/?$/.test(path)) return;
         if (document.querySelector('script[src*="bk-music.js"]')) return;
         var cur = document.currentScript;
         var src = 'assets/bakhi/bk-music.js';
@@ -2303,19 +2306,168 @@
 })();
 
 
-/* Giảm animation cho máy yếu / prefers-reduced-motion: thêm lớp .lite toàn cục */
+/* ==========================================================================
+   BKPerf — MỘT nguồn duy nhất cho mức hiệu năng toàn website.
+
+   Vì sao: trước 9.1.0 mỗi mô-đun tự đoán "máy yếu" theo cách riêng (bk-core
+   thêm .lite, index.html đọc window.__lowEnd, bk-themes gọi lowPower()). Ba
+   kết luận khác nhau trên cùng một máy → vừa thừa vừa thiếu. Từ đây:
+     · BKPerf quyết định tier: high | balanced | low
+     · CSS đọc html[data-bk-perf] để bỏ chi phí GPU lớn ở mức thấp
+     · .lite và window.__lowEnd vẫn được đặt để mã cũ không phải sửa
+
+   Không dựa vào một tín hiệu duy nhất: thiếu API (iOS không có deviceMemory,
+   Safari không có connection) thì bỏ qua, không coi là máy yếu.
+   ========================================================================== */
 (function () {
     try {
         var w = (typeof window !== 'undefined') ? window : null;
         if (!w || !w.document) return;
-        var r = w.document.documentElement;
-        var reduce = false;
-        try { reduce = w.matchMedia && w.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { reduce = false; }
-        var nav = w.navigator || {};
-        var cn = nav.connection || nav.mozConnection || nav.webkitConnection || {};
-        var low = !!(cn.saveData || /2g|3g/.test(cn.effectiveType || '') || (nav.hardwareConcurrency || 8) <= 4 || (nav.deviceMemory || 8) <= 4);
-        if (reduce || low) r.classList.add('lite');
-    } catch (e) {}
+        if (w.BKPerf && w.BKPerf.ready) return;
+        var D = w.document;
+        var KEY = 'bakhiPerf.v1';
+        var subs = [];
+        var state = { mode: 'auto', tier: 'balanced', reduced: false, signals: {} };
+
+        function mq(q) {
+            try { return !!(w.matchMedia && w.matchMedia(q).matches); } catch (e) { return false; }
+        }
+        function readMode() {
+            try {
+                var o = JSON.parse(w.localStorage.getItem(KEY) || 'null');
+                var m = o && o.mode;
+                return (m === 'high' || m === 'low') ? m : 'auto';
+            } catch (e) { return 'auto'; }
+        }
+        function collect() {
+            var nav = w.navigator || {};
+            var cn = nav.connection || nav.mozConnection || nav.webkitConnection || {};
+            var cores = typeof nav.hardwareConcurrency === 'number' ? nav.hardwareConcurrency : null;
+            var mem = typeof nav.deviceMemory === 'number' ? nav.deviceMemory : null;
+            return {
+                reduce: mq('(prefers-reduced-motion: reduce)'),
+                saveData: !!cn.saveData,
+                slowNet: /(^|-)2g$|^3g$/.test(String(cn.effectiveType || '')),
+                cores: cores,
+                mem: mem,
+                jank: state.signals.jank === true
+            };
+        }
+        /* Chấm điểm nhiều tín hiệu: yếu +1, rất yếu +2. Ngưỡng 3 = mức thấp. */
+        function classify(s) {
+            var n = 0;
+            if (s.saveData) n += 2;
+            if (s.slowNet) n += 2;
+            if (s.cores !== null && s.cores <= 2) n += 2;
+            else if (s.cores !== null && s.cores <= 4) n += 1;
+            if (s.mem !== null && s.mem <= 2) n += 2;
+            else if (s.mem !== null && s.mem <= 4) n += 1;
+            if (s.jank) n += 2;
+            return n >= 3 ? 'low' : (n >= 1 ? 'balanced' : 'high');
+        }
+        function paint() {
+            var s = collect();
+            state.signals = s;
+            state.reduced = !!s.reduce;
+            var tier = state.mode === 'high' ? 'high' : (state.mode === 'low' ? 'low' : classify(s));
+            state.tier = tier;
+            var r = D.documentElement;
+            r.setAttribute('data-bk-perf', tier);
+            /* .lite: chỉ giảm animation của toast/overlay/scroll — rẻ, giữ cho
+               mọi mô-đun cũ vẫn hoạt động. Người dùng chọn "chất lượng cao"
+               thì gỡ, trừ khi họ bật giảm chuyển động ở hệ điều hành. */
+            if (tier === 'low' || s.reduce) r.classList.add('lite');
+            else if (state.mode === 'high' || tier === 'high') r.classList.remove('lite');
+            w.__lowEnd = tier === 'low';
+            for (var i = 0; i < subs.length; i++) {
+                try { subs[i](state.tier, state.mode); } catch (e) { }
+            }
+            try {
+                w.dispatchEvent(new w.CustomEvent('bk:perf', {
+                    detail: { tier: state.tier, mode: state.mode, reduced: state.reduced }
+                }));
+            } catch (e) { }
+        }
+        function setMode(mode) {
+            var next = (mode === 'high' || mode === 'low') ? mode : 'auto';
+            state.mode = next;
+            try { w.localStorage.setItem(KEY, JSON.stringify({ mode: next })); } catch (e) { }
+            paint();
+            return state.tier;
+        }
+        /* Đo độ ổn định khung hình 1,2 giây khi trang rảnh: chỉ để HẠ tier,
+           không bao giờ nâng — máy nhanh không bị đoán nhầm thành yếu. */
+        function probeFrames() {
+            if (state.mode !== 'auto' || !w.requestAnimationFrame) return;
+            var frames = 0, slow = 0, last = 0, stop = false;
+            function tick(t) {
+                if (stop) return;
+                if (last) {
+                    var dt = t - last;
+                    if (dt > 34) slow++;          /* dưới 30fps */
+                }
+                last = t;
+                frames++;
+                if (frames < 72) w.requestAnimationFrame(tick);
+                else finish();
+            }
+            function finish() {
+                stop = true;
+                if (frames < 20) return;
+                if (slow / frames > 0.4 && state.tier !== 'low') {
+                    state.signals.jank = true;
+                    paint();
+                }
+            }
+            try {
+                if (D.hidden) return;
+                w.requestAnimationFrame(tick);
+                setTimeout(function () { stop = true; }, 4000);
+            } catch (e) { }
+        }
+        function watch(q, fn) {
+            try {
+                var m = w.matchMedia && w.matchMedia(q);
+                if (!m) return;
+                if (m.addEventListener) m.addEventListener('change', fn);
+                else if (m.addListener) m.addListener(fn);
+            } catch (e) { }
+        }
+
+        state.mode = readMode();
+        paint();
+
+        watch('(prefers-reduced-motion: reduce)', paint);
+        try {
+            var cn = (w.navigator && (w.navigator.connection || w.navigator.mozConnection ||
+                w.navigator.webkitConnection));
+            if (cn && cn.addEventListener) cn.addEventListener('change', paint);
+        } catch (e) { }
+        try {
+            if (D.readyState === 'complete') setTimeout(probeFrames, 1200);
+            else w.addEventListener('load', function () { setTimeout(probeFrames, 1200); });
+        } catch (e) { }
+
+        w.BKPerf = {
+            ready: true,
+            get mode() { return state.mode; },
+            get tier() { return state.tier; },
+            get reduced() { return state.reduced; },
+            get signals() { return state.signals; },
+            setMode: setMode,
+            isLow: function () { return state.tier === 'low'; },
+            isReduced: function () { return state.reduced; },
+            /* Đăng ký nhận thay đổi; trả về hàm huỷ để mô-đun dọn dẹp. */
+            onChange: function (fn) {
+                if (typeof fn !== 'function') return function () { };
+                subs.push(fn);
+                return function () {
+                    var i = subs.indexOf(fn);
+                    if (i >= 0) subs.splice(i, 1);
+                };
+            }
+        };
+    } catch (e) { }
 })();
 
 /* Đánh dấu badge "Portal [môn]" để ẩn trên mobile (CSS bk-core). */

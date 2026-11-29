@@ -440,6 +440,45 @@
         panel.appendChild(settingRow('Chế độ giao diện', 'Sáng hoặc tối, áp dụng ngay.', seg));
         paintSeg();
 
+        /* Hiệu năng (9.1.0) — quyết định nằm ở window.BKPerf (bk-core.js); ở đây
+           chỉ đổi lựa chọn. "Giảm chuyển động" bên dưới vẫn được tôn trọng ở
+           mọi mức, nên hai điều khiển không mâu thuẫn nhau. */
+        panel.appendChild(el('h2', null, 'Hiệu năng'));
+        panel.appendChild(el('p', 'bk-set-lead', 'Chọn cách website dùng tài nguyên máy. Tự động là lựa chọn tốt nhất cho hầu hết thiết bị.'));
+
+        var perfSeg = el('div', 'bk-seg');
+        perfSeg.setAttribute('role', 'group');
+        perfSeg.setAttribute('aria-label', 'Mức hiệu năng');
+        var perfStatus = el('p', 'bk-set-lead');
+        var perfButtons = [];
+        var PERF_MODES = [['auto', 'Tự động'], ['high', 'Chất lượng cao'], ['low', 'Tiết kiệm']];
+        function tierLabel(t) {
+            return t === 'low' ? 'mức tiết kiệm' : (t === 'high' ? 'mức đầy đủ' : 'mức cân bằng');
+        }
+        function paintPerf() {
+            var mode = (global.BKPerf && global.BKPerf.mode) || 'auto';
+            perfButtons.forEach(function (pair) {
+                pair.btn.setAttribute('aria-pressed', pair.mode === mode ? 'true' : 'false');
+            });
+            var tier = global.BKPerf && global.BKPerf.tier;
+            perfStatus.textContent = tier
+                ? 'Đang áp dụng ' + tierLabel(tier) + (mode === 'auto' ? ' theo cấu hình máy.' : ' theo lựa chọn của bạn.')
+                : 'Thiết bị không cung cấp thông tin hiệu năng; website giữ mức cân bằng.';
+        }
+        PERF_MODES.forEach(function (row) {
+            var b = el('button', null, row[1]);
+            b.type = 'button';
+            b.addEventListener('click', function () {
+                if (global.BKPerf) global.BKPerf.setMode(row[0]);
+                paintPerf();
+            });
+            perfButtons.push({ btn: b, mode: row[0] });
+            perfSeg.appendChild(b);
+        });
+        panel.appendChild(settingRow('Mức hiệu năng', 'Tự động giảm hiệu ứng trên máy yếu; chọn "Chất lượng cao" để giữ nguyên mọi hiệu ứng.', perfSeg));
+        panel.appendChild(perfStatus);
+        paintPerf();
+
         panel.appendChild(el('h2', null, 'Trợ năng'));
         panel.appendChild(el('p', 'bk-set-lead', 'Điều chỉnh để đọc dễ hơn. Không ảnh hưởng nội dung học tập.'));
 
