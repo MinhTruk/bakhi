@@ -34,9 +34,9 @@
 }
 .bk-set-tab:hover { background: var(--bkl-surface-2); color: var(--bkl-text); }
 .bk-set-tab[aria-selected="true"] {
-    background: linear-gradient(135deg, rgba(99, 102, 241, .16), rgba(168, 85, 247, .16));
+    background: linear-gradient(135deg, rgb(255 182 193 / .16), rgb(196 181 253 / .16));
     color: var(--bkl-primary);
-    box-shadow: inset 0 0 0 1px rgba(99, 102, 241, .35);
+    box-shadow: inset 0 0 0 1px rgb(255 182 193 / .35);
 }
 .bk-set-tab:focus-visible { outline: 2px solid var(--bkl-primary); outline-offset: 1px; }
 
@@ -238,7 +238,7 @@ html.dark .bk-auth-msg.ok { color: #34d399; }
     border-radius: var(--bkl-radius-sm);
     border: 1px solid transparent;
     background: var(--bkl-primary);
-    color: #fff;
+    color: var(--bk-accent-ink, #2b0f16);
     font: 600 .79rem/1.2 Lexend, system-ui, sans-serif;
     cursor: pointer;
     text-decoration: none;

@@ -20,13 +20,13 @@
     --bkrep-line-strong: var(--bk-line-strong, rgba(165, 180, 252, .42));
     --bkrep-text: var(--bk-text, #e8edf5);
     --bkrep-muted: var(--bk-text-2, #9aa8b8);
-    --bkrep-primary: #818cf8;
-    --bkrep-primary-2: #c084fc;
+    --bkrep-primary: var(--bk-brand, #ffb6c1);
+    --bkrep-primary-2: var(--bk-brand-2, #c4b5fd);
     --bkrep-ok: var(--bk-ok, #34d399);
     --bkrep-warn: var(--bk-warn, #fbbf24);
     --bkrep-error: var(--bk-danger, #fb7185);
-    --bkrep-head-bg: linear-gradient(135deg, rgba(99, 102, 241, .3), rgba(168, 85, 247, .22));
-    --bkrep-ring: rgba(129, 140, 248, .22);
+    --bkrep-head-bg: linear-gradient(135deg, rgb(255 182 193 / .3), rgb(196 181 253 / .22));
+    --bkrep-ring: rgb(255 182 193 / .22);
     --bkrep-shadow: 0 28px 70px -28px rgba(2, 6, 23, .95), 0 2px 10px rgba(2, 6, 23, .5);
     --bkrep-radius: 14px;
 }
@@ -41,16 +41,16 @@ html.light .bkrep-inline {
     --bkrep-surface-2: #e2e8f6;
     --bkrep-input-bg: #ffffff;
     --bkrep-line: rgba(15, 23, 42, .12);
-    --bkrep-line-strong: rgba(79, 70, 229, .4);
+    --bkrep-line-strong: rgb(255 182 193 / .4);
     --bkrep-text: #12141c;
     --bkrep-muted: #565d75;
-    --bkrep-primary: #4f46e5;
-    --bkrep-primary-2: #9333ea;
+    --bkrep-primary: var(--bk-brand, #ffb6c1);
+    --bkrep-primary-2: var(--bk-brand-2, #c4b5fd);
     --bkrep-ok: #059669;
     --bkrep-warn: #b45309;
     --bkrep-error: #dc2626;
-    --bkrep-head-bg: linear-gradient(135deg, rgba(99, 102, 241, .14), rgba(168, 85, 247, .1));
-    --bkrep-ring: rgba(79, 70, 229, .16);
+    --bkrep-head-bg: linear-gradient(135deg, rgb(255 182 193 / .14), rgb(196 181 253 / .1));
+    --bkrep-ring: rgb(255 182 193 / .16);
     --bkrep-shadow: 0 24px 60px -26px rgba(15, 23, 42, .45), 0 2px 8px rgba(15, 23, 42, .08);
 }
 
@@ -71,8 +71,8 @@ html.light .bkrep-inline {
     padding: .6rem .9rem;
     border: 1px solid rgba(255, 255, 255, .16);
     border-radius: 999px;
-    background: linear-gradient(135deg, #7c8cff, #a855f7);
-    color: #fff;
+    background: linear-gradient(135deg, #7c8cff, var(--bk-brand-2, #c4b5fd));
+    color: var(--bk-accent-ink, #2b0f16);
     font: 700 .78rem/1 Lexend, system-ui, sans-serif;
     cursor: grab;
     touch-action: none;
@@ -103,7 +103,7 @@ html.light .bkrep-inline {
 .bkrep-fab.has-unread { animation: bkrep-pulse 2.4s ease-in-out infinite; }
 @keyframes bkrep-pulse {
     0%, 100% { box-shadow: 0 10px 28px rgba(12, 14, 30, .38); }
-    50% { box-shadow: 0 10px 34px rgba(168, 85, 247, .55); }
+    50% { box-shadow: 0 10px 34px rgb(196 181 253 / .55); }
 }
 @media (max-width: 640px) {
     .bkrep-fab { right: 12px; bottom: 116px; padding: .55rem .8rem; }
@@ -196,7 +196,7 @@ html.light .bkrep-inline {
     overscroll-behavior: contain;
     flex: 1;
     background:
-        radial-gradient(38rem 16rem at 100% 0%, rgba(129, 140, 248, .07), transparent 60%),
+        radial-gradient(38rem 16rem at 100% 0%, rgb(255 182 193 / .07), transparent 60%),
         var(--bkrep-bg-2);
 }
 #bkReportWin .bkrep-body { max-height: calc(78vh - 96px); }
@@ -467,7 +467,7 @@ html.light .bkrep-inline {
 }
 .bkrep-msg.is-me .bkrep-bubble {
     border-color: var(--bkrep-line-strong);
-    background: linear-gradient(135deg, rgba(129, 140, 248, .26), rgba(192, 132, 252, .2));
+    background: linear-gradient(135deg, rgb(255 182 193 / .26), rgba(192, 132, 252, .2));
 }
 .bkrep-bubble-top { display: flex; align-items: center; gap: .4rem; flex-wrap: wrap; margin-bottom: .2rem; font-size: .68rem; }
 .bkrep-msg-time { color: var(--bkrep-muted); font-weight: 500; }
@@ -495,10 +495,10 @@ html.dark .bkrep-x:hover { background: var(--bkrep-surface-2); }
 html.dark .bkrep-tab.is-active { background: var(--bkrep-surface); }
 html.dark .bkrep-fab { box-shadow: 0 12px 28px -12px rgba(76, 29, 149, .85), 0 2px 10px rgba(2, 6, 23, .55); }
 html.dark #bkReportWin .bkrep-body::-webkit-scrollbar-thumb { background: var(--bkrep-surface-2); }
-html.dark .bkrep-pill.is-info { background: rgba(129, 140, 248, .2); }
+html.dark .bkrep-pill.is-info { background: rgb(255 182 193 / .2); }
 html.dark .bkrep-thread-empty { background: rgba(148, 163, 184, .06); }
 html.dark .bkrep-form-msg { background: rgba(251, 113, 133, .16); }
-html.dark .bkrep-filebtn:hover { background: rgba(129, 140, 248, .12); }
+html.dark .bkrep-filebtn:hover { background: rgb(255 182 193 / .12); }
 
 @media (max-width: 640px) {
     #bkReportWin .bkrep-shell {

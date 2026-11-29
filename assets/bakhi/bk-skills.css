@@ -10,7 +10,7 @@
     --bks-text: var(--bkl-text, #0f172a);
     --bks-muted: var(--bkl-muted, #64748b);
     --bks-line: var(--bkl-line, rgba(100, 116, 139, .22));
-    --bks-primary: var(--bkl-primary, #6366f1);
+    --bks-primary: var(--bkl-primary, var(--bk-brand, #ffb6c1));
     --bks-accent: var(--bkl-accent, #0ea5e9);
     --bks-ok: var(--bkl-ok, #10b981);
     --bks-warn: var(--bkl-warn, #f59e0b);
@@ -164,7 +164,7 @@ html.dark .bks-page {
     z-index: 3;
 }
 .bks-node:focus-visible { outline: 2px solid var(--bks-primary); outline-offset: 2px; }
-.bks-node.is-selected { border-color: var(--bks-primary); box-shadow: 0 0 0 2px rgba(99, 102, 241, .35); }
+.bks-node.is-selected { border-color: var(--bks-primary); box-shadow: 0 0 0 2px rgb(255 182 193 / .35); }
 
 .bks-node-top { display: flex; align-items: center; gap: .4rem; }
 .bks-node-icon {

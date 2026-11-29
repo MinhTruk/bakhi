@@ -102,11 +102,14 @@ html {
     --bkth-art-midautumn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 140'%3E%3Cpath d='M70 10 l14 34 36 2 -28 24 9 36 -31 -20 -31 20 9 -36 -28 -24 36 -2 z' fill='%23fbbf24' stroke='%23b91c1c' stroke-width='3' stroke-linejoin='round'/%3E%3Ccircle cx='70' cy='66' r='11' fill='%23fef3c7'/%3E%3Cpath d='M70 106 v20' stroke='%23b91c1c' stroke-width='4'/%3E%3Cpath d='M70 126 l-5 8 h10 z' fill='%23fbbf24'/%3E%3C/svg%3E");
 }
 
+/* Mặc định: điểm nhấn = màu nhận diện hồng, không phải tím "AI".
+   Thuộc tính data-bk-theme luôn có mặt (dark/light) nên khối này áp cho mọi
+   trang; các bảng màu mùa lễ bên dưới vẫn ghi đè bình thường. */
 html[data-bk-theme] {
-    --bkth-1: #6366f1;
-    --bkth-2: #a855f7;
-    --bkth-accent: #6366f1;
-    --bkth-glow: rgba(99, 102, 241, .35);
+    --bkth-1: var(--bk-brand, #ffb6c1);
+    --bkth-2: var(--bk-brand-2, #c4b5fd);
+    --bkth-accent: var(--bk-brand, #ffb6c1);
+    --bkth-glow: rgb(255 182 193 / .35);
     --bkth-head: linear-gradient(120deg, #1e293b, #0f172a);
     --bkth-art: none;
 }
@@ -466,15 +469,15 @@ html.bk-a11y-reduce-motion .bkth-flake { display: none; }
 
 /* ------------------------------------------------- Điểm nhấn nhẹ (accent) */
 html[data-bk-theme-scope="accent"] {
-    --bk-page-accent: var(--bkth-accent, #6366f1);
+    --bk-page-accent: var(--bkth-accent, var(--bk-brand, #ffb6c1));
 }
 html[data-bk-theme-scope="accent"] .bk-page-title,
 html[data-bk-theme-scope="accent"] .bkg-hero {
-    --bk-th-accent: var(--bkth-accent, #6366f1);
+    --bk-th-accent: var(--bkth-accent, var(--bk-brand, #ffb6c1));
 }
 html[data-bk-theme-scope="accent"] .bkg-progress > span,
 html[data-bk-theme-scope="accent"] .bk-progress > span {
-    background: linear-gradient(90deg, var(--bkth-1, #6366f1), var(--bkth-2, #a855f7)) !important;
+    background: var(--bkth-1, var(--bk-brand, #ffb6c1)) !important;
 }
 
 /* ------------------------------------------- Biểu tượng trang trí cạnh tên */
@@ -501,9 +504,8 @@ html[data-bk-theme-scope="accent"] .bk-progress > span {
     height: 1.35em;
     font-size: .82em;
     border-radius: 999px;
-    color: var(--bkth-accent, #a855f7);
-    background: color-mix(in srgb, var(--bkth-accent, #a855f7) 16%, transparent);
-    filter: drop-shadow(0 0 6px var(--bkth-glow, rgba(168, 85, 247, .35)));
+    color: var(--bkth-accent, var(--bk-brand, #ffb6c1));
+    background: color-mix(in srgb, var(--bkth-accent, var(--bk-brand, #ffb6c1)) 16%, transparent);
 }
 .bk-user-deco.is-plain {
     background: transparent;

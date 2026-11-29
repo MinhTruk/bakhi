@@ -558,8 +558,8 @@ html.bkai-side-lock body { overflow: hidden; }
     gap: 8px;
     padding: 11px 16px;
     border-radius: 999px;
-    border: 1px solid rgba(56, 189, 248, .45);
-    background: linear-gradient(140deg, rgba(56, 189, 248, .3), rgba(129, 140, 248, .3)), var(--bkai-panel, #111a2e);
+    border: 1px solid color-mix(in srgb, var(--bk-brand, #ffb6c1) 45%, transparent);
+    background: linear-gradient(140deg, color-mix(in srgb, var(--bk-brand, #ffb6c1) 24%, transparent), transparent), var(--bkai-panel, #111a2e);
     color: #e7edf7;
     font: inherit;
     font-size: 14px;

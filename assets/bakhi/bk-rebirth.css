@@ -127,7 +127,7 @@ html.dark {
     --bk-text-3: var(--rb-text-3);
     --bk-brand: var(--rb-accent);
     --bk-brand-2: var(--rb-violet);
-    --bk-brand-soft: var(--rb-violet);
+    --bk-brand-soft: var(--rb-accent-text);
     --bk-primary: var(--rb-accent);
     --bk-secondary: var(--rb-violet);
     --bk-accent: var(--rb-accent);
@@ -205,7 +205,7 @@ html.light {
 
     --bk-brand: var(--rb-accent);
     --bk-brand-2: var(--rb-violet);
-    --bk-brand-soft: var(--rb-violet);
+    --bk-brand-soft: var(--rb-accent-text);
     --bk-primary: var(--rb-accent);
     --bk-secondary: var(--rb-violet);
     --bk-highlight: var(--rb-sky);
@@ -2565,4 +2565,101 @@ body.bk-rebirth .bk-menu-search i { font-size: .75rem; color: var(--rb-text-3); 
         min-width: 38px !important;
         min-height: 38px !important;
     }
+}
+
+/* -------------------------------------------------------------------------
+   28. TRANG CHỜ (ktck1/*)
+   ---------------------------------------------------------------------- */
+/* Mười trang "coming soon" cũ dựng bằng kính tối, chữ gradient indigo và ba
+   chấm nhấp nháy. Đưa về ngôn ngữ thị giác Quiet Graphite: một thẻ phẳng,
+   viền mảnh, không chuyển động, nhấn hồng. Nội dung chữ giữ nguyên.
+   `:has()` chỉ đổi nền trang; trình duyệt cũ bỏ qua và vẫn đọc được thẻ. */
+body:has(> main.soon) {
+    background: var(--rb-bg);
+    color: var(--rb-text);
+    font-family: var(--rb-font-sans);
+}
+
+body:has(> main.soon)::before { display: none; }
+
+body.bk-rebirth main.soon {
+    border-radius: var(--rb-r-xl);
+    border: 1px solid var(--rb-line);
+    background: var(--rb-surface-1);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: 0 32px 64px -48px #000;
+}
+
+body.bk-rebirth main.soon .logo-ring,
+body.bk-rebirth main.soon .logo::after,
+body.bk-rebirth main.soon .dots { display: none; }
+
+body.bk-rebirth main.soon .logo-wrap { width: 64px; height: 64px; margin-bottom: var(--rb-sp-5); }
+
+body.bk-rebirth main.soon .logo {
+    width: 64px;
+    height: 64px;
+    border-radius: var(--rb-r-lg);
+    background: var(--rb-accent);
+    color: var(--rb-accent-ink);
+    box-shadow: none;
+    font-family: var(--rb-font-sans);
+    font-size: 22px;
+    letter-spacing: 0;
+}
+
+body.bk-rebirth main.soon .brand {
+    color: var(--rb-text-3);
+    letter-spacing: .24em;
+}
+
+body.bk-rebirth main.soon h1 {
+    font-family: var(--rb-font-sans);
+    font-weight: 700;
+    letter-spacing: -.02em;
+    color: var(--rb-text);
+}
+
+body.bk-rebirth main.soon .cat {
+    border-color: var(--rb-line-strong);
+    background: var(--rb-surface-2);
+    color: var(--rb-text-2);
+}
+
+/* Chữ gradient chạy là dấu vết rõ nhất; đổi thành một dòng chữ thường. */
+body.bk-rebirth main.soon .msg {
+    background: none;
+    -webkit-background-clip: border-box;
+    background-clip: border-box;
+    -webkit-text-fill-color: var(--rb-text);
+    color: var(--rb-text);
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: -.01em;
+    animation: none;
+}
+
+body.bk-rebirth main.soon .sub { color: var(--rb-text-2); }
+
+body.bk-rebirth main.soon .home {
+    border-radius: var(--rb-r-md);
+    background: var(--rb-accent);
+    color: var(--rb-accent-ink);
+    box-shadow: none;
+    font-weight: 700;
+    transition: transform var(--rb-dur-fast) var(--rb-ease-out), filter var(--rb-dur-fast) linear;
+}
+
+body.bk-rebirth main.soon .home:hover {
+    transform: none;
+    filter: brightness(1.06);
+    box-shadow: none;
+}
+
+body.bk-rebirth main.soon .home:active { transform: scale(.98); }
+
+body.bk-rebirth main.soon .home:focus-visible {
+    outline: 2px solid var(--rb-accent);
+    outline-offset: 3px;
 }

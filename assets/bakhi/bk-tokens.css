@@ -39,6 +39,10 @@ html.dark {
     --bk-brand: var(--bk-primary, #ffb6c1);
     --bk-brand-2: var(--bk-secondary, #c4b5fd);
     --bk-brand-soft: #ffd0d8;
+    /* Mực dùng TRÊN nền --bk-brand (nút, huy hiệu): hồng nhạt nên chữ phải tối. */
+    --bk-accent-ink: #2b0f16;
+    /* Màu nhấn DÙNG LÀM CHỮ/VIỀN trên bề mặt: đủ tương phản ở cả hai giao diện. */
+    --bk-accent-text: #ffd0d8;
     --bk-highlight: #7dd3fc;
     --bk-ok: #86efac;
     --bk-warn: #fcd34d;
@@ -88,7 +92,7 @@ html.light {
     --bk-text-2: #5a4049;
     --bk-text-3: #7a616a;
 
-    --bk-brand-soft: #4f46e5;
+    --bk-brand-soft: #b3304f;
     --bk-highlight: #0284c7;
     --bk-ok: #059669;
     --bk-warn: #b45309;
@@ -100,11 +104,14 @@ html.light {
 
     /* Glow của giao diện tối không nhìn rõ (và gây chói) trên nền sáng:
        thay bằng bóng mờ, giữ nguyên cảm giác “nổi” của thành phần. */
-    --bk-glow: 0 0 0 1px rgba(99, 102, 241, .22), 0 8px 20px -12px rgba(15, 23, 42, .35);
+    --bk-glow: 0 0 0 1px rgb(255 182 193 / .22), 0 8px 20px -12px rgba(15, 23, 42, .35);
     --bk-glow-soft: 0 6px 16px -12px rgba(2, 132, 199, .45);
     --bk-glow-danger: 0 6px 16px -12px rgba(220, 38, 38, .4);
     --bk-skeleton: linear-gradient(90deg, rgba(100, 116, 139, .1), rgba(100, 116, 139, .2), rgba(100, 116, 139, .1));
     --bk-press: rgba(100, 116, 139, .16);
+
+    --bk-accent-ink: #2b0f16;
+    --bk-accent-text: #b3304f;
 }
 
 /* Chuyển giao diện mượt: chỉ đổi nền/chữ của khung, không transition mọi

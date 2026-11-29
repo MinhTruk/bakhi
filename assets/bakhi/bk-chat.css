@@ -216,7 +216,7 @@
     border: 0;
     border-radius: 10px;
     background: linear-gradient(135deg, var(--bkl-primary), var(--bkl-secondary));
-    color: #fff;
+    color: var(--bk-accent-ink, #2b0f16);
     font: inherit;
     font-size: .82rem;
     font-weight: 600;
@@ -414,7 +414,7 @@
     border-radius: 14px 14px 4px 14px;
     background: linear-gradient(135deg, var(--bkl-primary), var(--bkl-secondary));
     border-color: transparent;
-    color: #fff;
+    color: var(--bk-accent-ink, #2b0f16);
 }
 .bkchat-bubble.is-deleted { opacity: .7; font-style: italic; }
 .bkchat-deleted { color: var(--bkl-muted); }
@@ -639,7 +639,7 @@
     border: 0;
     border-radius: 50%;
     background: linear-gradient(135deg, var(--bkl-primary), var(--bkl-secondary));
-    color: #fff;
+    color: var(--bk-accent-ink, #2b0f16);
     cursor: pointer;
 }
 .bkchat-send:disabled { opacity: .55; cursor: default; }
