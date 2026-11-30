@@ -16,7 +16,7 @@
         {"u":"ktck1/su/indexsu.html","t":"Lịch Sử · Kiểm tra cuối kì 1 — Coming soon | Bá Khí","n":"Lịch Sử","s":"su","e":"KTCK · Cuối kỳ 1","k":"su Lịch Sử KTCK · Cuối kỳ 1 indexsu"},
         {"u":"ktck1/tin/indextin.html","t":"Tin Học · Kiểm tra cuối kì 1 — Coming soon | Bá Khí","n":"Tin Học","s":"tin","e":"KTCK · Cuối kỳ 1","k":"tin Tin Học KTCK · Cuối kỳ 1 indextin"},
         {"u":"ktck1/toan/indextoan.html","t":"Toán Học · Kiểm tra cuối kì 1 — Coming soon | Bá Khí","n":"Toán Học","s":"toan","e":"KTCK · Cuối kỳ 1","k":"toan Toán KTCK · Cuối kỳ 1 indextoan"},
-        {"u":"ktck1/van/indexvan.html","t":"Ngữ Văn · Kiểm tra cuối kì 1 — Coming soon | Bá Khí","n":"Ngữ Văn","s":"van","e":"KTCK · Cuối kỳ 1","k":"van Ngữ Văn KTCK · Cuối kỳ 1 indexvan"},
+        {"u":"ktck1/van/indexvan.html","t":"Hướng dẫn giải KTCK1 · Ngữ Văn 11 (2025–2026) | Bá Khí","n":"Kiểm tra cuối kì I – Ngữ Văn 11","s":"van","e":"KTCK · Cuối kỳ 1","k":"van Ngữ Văn KTCK · Cuối kỳ 1 indexvan"},
         {"u":"ktck2/anh/indexanh.html","t":"Tiếng Anh · Kiểm tra cuối kì 2 — Coming soon | Bá Khí","n":"Tiếng Anh","s":"anh","e":"KTCK · Cuối kỳ 2","k":"anh Tiếng Anh KTCK · Cuối kỳ 2 indexanh"},
         {"u":"ktck2/gddp/indexgddp.html","t":"GDĐP · Kiểm tra cuối kì 2 — Coming soon | Bá Khí","n":"GDĐP","s":"gddp","e":"KTCK · Cuối kỳ 2","k":"gddp GDĐP KTCK · Cuối kỳ 2 indexgddp"},
         {"u":"ktck2/gdqp/indexqp.html","t":"GDQP · Kiểm tra cuối kì 2 — Coming soon | Bá Khí","n":"GDQP","s":"gdqp","e":"KTCK · Cuối kỳ 2","k":"gdqp GDQP KTCK · Cuối kỳ 2 indexqp"},

@@ -45,8 +45,8 @@
       }
     },
     "index.html": {
-      "hash": "cd7adf9d74fe515423afcffccbf952b7e9f56d1378a65d69808c5ab28a8c9e1b",
-      "bytes": 173779,
+      "hash": "4daf13a7004007fbff382bcbd7af7668da3d75ba1f14452b2a1b7014d3555202",
+      "bytes": 175632,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -185,13 +185,13 @@
       }
     },
     "ktck1/van/indexvan.html": {
-      "hash": "35b49f9ad367de4828b726653010851f2cffaec397cf2cc2a9145519ab53a38a",
-      "bytes": 6100,
+      "hash": "6dee32c7f1e07970d67d25921711b48c87d944b3a19fb1e6227ee49d2ca2d6d1",
+      "bytes": 68110,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
         "explanation": 0,
-        "questionField": 0,
+        "questionField": 3,
         "optionsArray": 0,
         "essayBank": 0,
         "mcqBank": 0,
@@ -1971,6 +1971,21 @@
       "reason": "Trang giao diện không chứa nội dung giáo dục: viết lại có chủ đích hoặc bổ sung vào baseline. Không có tệp môn/bài học nào thay đổi.",
       "files": [
         "aboutme/index.html"
+      ]
+    },
+    {
+      "at": "2026-11-30T13:36:53.307Z",
+      "reason": "Trang giao diện không chứa nội dung giáo dục: viết lại có chủ đích hoặc bổ sung vào baseline. Không có tệp môn/bài học nào thay đổi.",
+      "files": [
+        "index.html",
+        "ktck1/van/indexvan.html"
+      ]
+    },
+    {
+      "at": "2026-11-30T13:57:04.395Z",
+      "reason": "Trang giao diện không chứa nội dung giáo dục: viết lại có chủ đích hoặc bổ sung vào baseline. Không có tệp môn/bài học nào thay đổi.",
+      "files": [
+        "ktck1/van/indexvan.html"
       ]
     }
   ]

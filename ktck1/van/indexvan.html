@@ -6,32 +6,277 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Ngữ Văn · Kiểm tra cuối kì 1 — Coming soon | Bá Khí</title>
+<meta name="description" content="Hướng dẫn giải đề Kiểm tra cuối kì I môn Ngữ Văn 11, năm học 2025–2026, Trường THPT Huỳnh Ngọc Huệ: 6 câu đọc hiểu, bài văn nghị luận về lòng biết ơn và tài liệu ôn tập.">
+<title>Hướng dẫn giải KTCK1 · Ngữ Văn 11 (2025–2026) | Bá Khí</title>
 <style>
-:root{--bg:#070b18;--text:#e8ecff;--muted:#9aa6c8;--a:#818cf8;--b:#c084fc;--line:rgba(148,163,184,.16)}
-*{box-sizing:border-box}html,body{height:100%}
-body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;background:radial-gradient(1200px 700px at 18% -10%,#1b2350 0%,transparent 55%),radial-gradient(900px 600px at 100% 100%,#2a1550 0%,transparent 55%),var(--bg);color:var(--text);display:grid;place-items:center;padding:24px;overflow:hidden}
-body::before{content:"";position:fixed;inset:0;background-image:linear-gradient(rgba(148,163,184,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,.05) 1px,transparent 1px);background-size:48px 48px;-webkit-mask-image:radial-gradient(circle at 50% 45%,#000 0%,transparent 72%);mask-image:radial-gradient(circle at 50% 45%,#000 0%,transparent 72%);pointer-events:none}
-.soon{position:relative;width:min(560px,100%);text-align:center;padding:clamp(28px,5vw,48px) clamp(20px,4vw,40px);border:1px solid var(--line);border-radius:28px;background:linear-gradient(180deg,rgba(30,38,70,.82),rgba(12,17,34,.88));box-shadow:0 30px 80px -30px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.06);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-.logo-wrap{position:relative;width:84px;height:84px;margin:0 auto 18px}
-.logo-ring{position:absolute;inset:-7px;border-radius:26px;background:conic-gradient(from 0deg,transparent 0 18%,var(--a) 30%,var(--b) 55%,transparent 70%);filter:blur(1px);animation:spin 3.6s linear infinite;opacity:.85}
-.logo{position:relative;width:84px;height:84px;border-radius:24px;display:grid;place-items:center;background:linear-gradient(145deg,#6366f1,#a855f7);box-shadow:0 16px 40px -12px rgba(129,140,248,.75);font-weight:800;font-size:30px;letter-spacing:.5px;color:#fff}
-.logo::after{content:"";position:absolute;inset:0;border-radius:24px;background:linear-gradient(160deg,rgba(255,255,255,.35),transparent 45%);opacity:.5}
-.brand{margin:0 0 4px;font-size:12px;font-weight:700;letter-spacing:.38em;color:#c7d2fe;text-transform:uppercase}
-h1{margin:10px 0 8px;font-size:clamp(26px,5vw,36px);letter-spacing:-.02em}
-.cat{display:inline-block;margin:0;padding:6px 12px;border-radius:999px;border:1px solid rgba(129,140,248,.35);background:rgba(99,102,241,.14);color:#c7d2fe;font-size:12px;font-weight:600}
-.dots{display:flex;justify-content:center;gap:7px;margin:26px 0 12px}
-.dots span{width:8px;height:8px;border-radius:50%;background:linear-gradient(180deg,#a5b4fc,#8b5cf6);animation:bounce 1.2s ease-in-out infinite}
-.dots span:nth-child(2){animation-delay:.15s}.dots span:nth-child(3){animation-delay:.3s}
-.msg{margin:0;font-size:clamp(20px,4vw,26px);font-weight:700;background:linear-gradient(90deg,#e0e7ff,#a5b4fc,#e9d5ff,#e0e7ff);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite}
-.sub{margin:10px auto 26px;max-width:38ch;color:var(--muted);font-size:13.5px;line-height:1.65}
-.home{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:12px;text-decoration:none;font-size:13px;font-weight:600;color:#eef2ff;background:linear-gradient(135deg,#4f46e5,#7c3aed);box-shadow:0 12px 24px -12px rgba(99,102,241,.9);transition:transform .2s,box-shadow .2s}
-.home:hover{transform:translateY(-1px);box-shadow:0 16px 30px -12px rgba(99,102,241,1)}
-.home:focus-visible{outline:2px solid #a5b4fc;outline-offset:3px}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes bounce{0%,80%,100%{transform:translateY(0);opacity:.55}40%{transform:translateY(-6px);opacity:1}}
-@keyframes shine{to{background-position:-220% 0}}
-@media (prefers-reduced-motion:reduce){.logo-ring,.dots span,.msg{animation:none}.msg{color:#dbeafe;background:none;-webkit-text-fill-color:#dbeafe}}
+/* ---------------------------------------------------------------------------
+   Trang giải đề KTCK1 · Ngữ Văn 11
+   Bảng màu lấy từ token Quiet Graphite (bk-rebirth.css) — không viết hex rời.
+   --------------------------------------------------------------------------- */
+.ktc{
+  --k-bg: var(--rb-bg, #050507);
+  --k-s1: var(--rb-surface-1, #0a0a12);
+  --k-s2: var(--rb-surface-2, #101018);
+  --k-s3: var(--rb-surface-3, #171724);
+  --k-line: var(--rb-line, rgb(196 181 253 / .10));
+  --k-line-2: var(--rb-line-strong, rgb(196 181 253 / .20));
+  --k-text: var(--rb-text, #ffe4eb);
+  --k-text-2: var(--rb-text-2, #d9b6c2);
+  --k-text-3: var(--rb-text-3, #ad8b99);
+  --k-accent: var(--rb-accent, #ffb6c1);
+  --k-accent-ink: var(--rb-accent-ink, #2b0f16);
+  --k-accent-soft: var(--rb-accent-soft, rgb(255 182 193 / .12));
+  --k-accent-line: var(--rb-accent-line, rgb(255 182 193 / .42));
+  --k-tabbar: var(--rb-tabbar-h, 64px);
+  --k-ease: var(--rb-ease-out, cubic-bezier(.16,1,.3,1));
+  --k-sans: var(--rb-font-sans, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif);
+  --k-serif: ui-serif, Georgia, "Times New Roman", "Noto Serif", serif;
+  --k-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --k-r: var(--rb-r-lg, 16px);
+  background: var(--k-bg);
+  color: var(--k-text);
+  font-family: var(--k-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  padding-bottom: calc(var(--k-tabbar) + 40px);
+}
+.ktc *,.ktc *::before,.ktc *::after{box-sizing:border-box}
+.ktc :focus-visible{outline:2px solid var(--k-accent);outline-offset:3px;border-radius:4px}
+.ktc a{color:var(--k-accent);text-underline-offset:3px}
+.ktc img,.ktc svg{max-width:100%}
+.ktc-skip{position:absolute;left:-9999px;top:0;background:var(--k-accent);color:var(--k-accent-ink);padding:10px 16px;border-radius:0 0 10px 0;z-index:70;font-weight:600}
+.ktc-skip:focus{left:0}
+
+/* Thanh tiến trình đọc */
+.ktc-progress{position:fixed;inset:0 auto auto 0;height:2px;width:100%;z-index:45;pointer-events:none}
+.ktc-progress i{display:block;height:100%;width:0;background:var(--k-accent);transition:width .12s linear}
+
+/* Khung chung */
+.ktc-wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+.ktc-hero{position:relative;overflow:hidden;border-bottom:1px solid var(--k-line);padding:clamp(44px,7vw,88px) 0 clamp(28px,4vw,44px)}
+.ktc-hero::before{content:"";position:absolute;inset:-40% -10% auto -10%;height:120%;background:radial-gradient(58% 62% at 22% 0%,rgb(255 182 193 / .10),transparent 70%);pointer-events:none}
+.ktc-eyebrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 22px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--k-text-3);font-weight:600}
+.ktc-eyebrow b{color:var(--k-accent);font-weight:700}
+.ktc-eyebrow span.dot{width:4px;height:4px;border-radius:50%;background:var(--k-text-3)}
+.ktc-hero h1{margin:0;font-size:clamp(2rem,5.6vw,3.9rem);line-height:1.04;letter-spacing:-.035em;font-weight:750;max-width:16ch}
+.ktc-hero h1 em{font-style:normal;color:var(--k-accent);display:block;font-size:clamp(1.35rem,3.2vw,2.15rem);letter-spacing:-.02em;margin-top:.28em;font-weight:650}
+.ktc-subject{margin:18px 0 0;font-size:clamp(1rem,2.2vw,1.2rem);color:var(--k-text-2);max-width:52ch}
+.ktc-meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin:22px 0 0;padding:0;list-style:none;color:var(--k-text-3);font-size:13.5px}
+.ktc-meta li{display:flex;align-items:center;gap:7px}
+.ktc-meta li+li::before{content:"";width:4px;height:4px;border-radius:50%;background:var(--k-line-2);margin-right:6px}
+.ktc-tally{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 0}
+.ktc-tally span{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--k-line-2);background:var(--k-s1);border-radius:999px;padding:7px 14px;font-size:12.5px;color:var(--k-text-2)}
+.ktc-tally b{color:var(--k-text);font-weight:650}
+.ktc-note{margin:26px 0 0;border:1px solid var(--k-accent-line);border-left-width:3px;background:var(--k-accent-soft);border-radius:0 var(--k-r) var(--k-r) 0;padding:14px 18px;color:var(--k-text-2);font-size:13.5px;line-height:1.65;max-width:78ch}
+.ktc-note strong{color:var(--k-text)}
+
+/* Bố cục hai cột: mục lục dính + nội dung */
+.ktc-body{display:grid;grid-template-columns:250px minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start;padding:clamp(28px,4vw,52px) 0 40px}
+.ktc-toc{position:sticky;top:18px;max-height:calc(100vh - 40px);display:flex;flex-direction:column;gap:14px}
+.ktc-toc__head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ktc-toc__head h2{margin:0;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--k-text-3);font-weight:650}
+.ktc-search{position:relative}
+.ktc-search__row{display:flex;align-items:center;gap:8px;border:1px solid var(--k-line-2);background:var(--k-s1);border-radius:10px;padding:8px 10px}
+.ktc-search__row svg{flex:none;color:var(--k-text-3)}
+.ktc-search input{flex:1;min-width:0;border:0;background:transparent;color:var(--k-text);font:inherit;font-size:13px;padding:2px 0}
+.ktc-search input::placeholder{color:var(--k-text-3)}
+.ktc-search kbd{font-family:var(--k-mono);font-size:10px;color:var(--k-text-3);border:1px solid var(--k-line-2);border-radius:4px;padding:1px 5px}
+.ktc-results{list-style:none;margin:8px 0 0;padding:0;border:1px solid var(--k-line-2);border-radius:10px;background:var(--k-s1);overflow:hidden;max-height:min(46vh,340px);overflow-y:auto}
+.ktc-results[hidden]{display:none}
+.ktc-results li+li{border-top:1px solid var(--k-line)}
+.ktc-results button{display:block;width:100%;text-align:left;background:none;border:0;color:var(--k-text);font:inherit;padding:9px 11px;cursor:pointer}
+.ktc-results button:hover,.ktc-results button:focus-visible{background:var(--k-s3)}
+.ktc-results b{display:block;font-size:11.5px;color:var(--k-accent);font-weight:650;margin-bottom:2px;letter-spacing:.02em}
+.ktc-results small{display:block;font-size:11.5px;line-height:1.5;color:var(--k-text-3);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.ktc-results__empty{padding:10px 11px;font-size:12px;color:var(--k-text-3)}
+.ktc-nav{list-style:none;margin:0;padding:0 4px 0 0;overflow-y:auto;border-left:1px solid var(--k-line)}
+.ktc-nav a{display:block;padding:6px 0 6px 12px;margin-left:-1px;border-left:2px solid transparent;color:var(--k-text-3);text-decoration:none;font-size:13px;line-height:1.35;transition:color .18s var(--k-ease),border-color .18s var(--k-ease)}
+.ktc-nav a:hover{color:var(--k-text)}
+.ktc-nav a[aria-current="true"]{color:var(--k-text);border-left-color:var(--k-accent);font-weight:600}
+.ktc-nav .lvl2{padding-left:26px;font-size:12.5px}
+.ktc-nav .grp{padding:12px 0 4px 12px;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--k-text-3);opacity:.75}
+.ktc-toc__tools{display:grid;grid-template-columns:1fr;gap:6px}
+.ktc-tbtn{display:flex;align-items:center;justify-content:center;gap:7px;min-height:38px;border:1px solid var(--k-line-2);background:var(--k-s1);color:var(--k-text-2);border-radius:9px;font:inherit;font-size:12px;padding:7px 10px;cursor:pointer;transition:background .16s var(--k-ease),color .16s var(--k-ease),border-color .16s var(--k-ease)}
+.ktc-tbtn:hover{background:var(--k-s3);color:var(--k-text);border-color:var(--k-accent-line)}
+.ktc-tbtn:active{transform:translateY(1px)}
+.ktc-toc__mobile{display:none}
+
+/* Nội dung */
+.ktc-main{min-width:0;display:flex;flex-direction:column;gap:clamp(34px,5vw,60px)}
+.ktc-sec{scroll-margin-top:22px}
+.ktc-sec__head{display:flex;align-items:baseline;gap:14px;border-bottom:1px solid var(--k-line);padding-bottom:12px;margin-bottom:22px}
+.ktc-sec__num{font-family:var(--k-mono);font-size:12px;color:var(--k-accent);letter-spacing:.08em;flex:none;padding-top:4px}
+.ktc-sec h2{margin:0;font-size:clamp(1.25rem,2.6vw,1.65rem);line-height:1.22;letter-spacing:-.02em;font-weight:700}
+.ktc-sec h2 small{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--k-text-3);font-weight:600;margin-top:6px}
+.ktc-lead{margin:0 0 22px;color:var(--k-text-2);font-size:15.5px;line-height:1.78;max-width:74ch}
+
+/* Bản đề gốc */
+.ktc-paper{border:1px solid var(--k-line-2);background:var(--k-s1);border-radius:var(--k-r);padding:clamp(20px,3.4vw,34px)}
+.ktc-paper__head{display:flex;flex-wrap:wrap;gap:8px 26px;align-items:flex-start;justify-content:space-between;border-bottom:1px solid var(--k-line);padding-bottom:14px;margin-bottom:20px}
+.ktc-paper__school{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--k-text-3);line-height:1.75}
+.ktc-paper__school b{display:block;color:var(--k-text-2);font-weight:650}
+.ktc-paper__pages{font-size:11.5px;font-style:italic;color:var(--k-text-3)}
+.ktc-paper__title{text-align:center;margin:0 0 24px}
+.ktc-paper__title h3{margin:0;font-size:clamp(1rem,2.4vw,1.2rem);letter-spacing:.03em;font-weight:700}
+.ktc-paper__title p{margin:5px 0 0;font-size:13px;letter-spacing:.04em;color:var(--k-text-2)}
+.ktc-paper__title em{display:block;margin-top:6px;font-style:normal;font-size:11.5px;color:var(--k-text-3)}
+.ktc-paper h4{margin:28px 0 12px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--k-accent);font-weight:700}
+.ktc-paper h4:first-of-type{margin-top:0}
+.ktc-poem{font-family:var(--k-serif);font-size:17px;line-height:1.95;margin:0 0 4px;color:var(--k-text)}
+.ktc-poem p{margin:0}
+.ktc-poem cite{display:block;margin-top:12px;font-family:var(--k-sans);font-size:12.5px;font-style:normal;color:var(--k-text-3);line-height:1.65}
+.ktc-paper__list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+.ktc-paper__list li{position:relative;padding-left:16px;font-size:15px;line-height:1.75;color:var(--k-text-2)}
+.ktc-paper__list li::before{content:"";position:absolute;left:0;top:.72em;width:5px;height:5px;border-radius:50%;background:var(--k-accent-line)}
+.ktc-paper__list li b{color:var(--k-text);font-weight:650}
+.ktc-paper__list li blockquote{margin:10px 0 0;font-family:var(--k-serif);font-size:16px;line-height:1.9;color:var(--k-text);font-style:normal}
+.ktc-paper__list li blockquote p{margin:0}
+.ktc-paper__score{font-family:var(--k-mono);font-size:11.5px;font-style:italic;letter-spacing:.02em;color:var(--k-accent);white-space:nowrap}
+.ktc-paper__end{text-align:center;margin:28px 0 6px;font-size:12px;letter-spacing:.24em;color:var(--k-text-3)}
+.ktc-paper__rule{text-align:center;margin:0;font-size:11.5px;font-style:italic;color:var(--k-text-3);line-height:1.6}
+@media (max-width:520px){
+  .ktc-poem{font-size:16px;line-height:1.9}
+  .ktc-paper__list li{font-size:14.5px}
+}
+
+/* Câu hỏi */
+.ktc-q{border:1px solid var(--k-line);background:var(--k-s1);border-radius:var(--k-r);overflow:hidden;margin-bottom:14px;scroll-margin-top:22px;transition:border-color .2s var(--k-ease),background .2s var(--k-ease)}
+.ktc-q:hover{border-color:var(--k-line-2)}
+.ktc-q[open]{background:var(--k-s2)}
+.ktc-q__sum{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:start;padding:18px 20px;cursor:pointer;list-style:none}
+.ktc-q__sum::-webkit-details-marker{display:none}
+.ktc-q__n{font-family:var(--k-mono);font-size:12px;font-weight:600;color:var(--k-accent-ink);background:var(--k-accent);border-radius:7px;min-width:30px;height:24px;display:inline-flex;align-items:center;justify-content:center;margin-top:1px}
+.ktc-q__sum h3{margin:0;font-size:15px;line-height:1.5;font-weight:600;letter-spacing:-.005em}
+.ktc-q__chev{width:22px;height:22px;color:var(--k-text-3);transition:transform .22s var(--k-ease);margin-top:2px}
+.ktc-q[open] .ktc-q__chev{transform:rotate(180deg)}
+.ktc-q__body{padding:0 20px 20px 20px;border-top:1px solid var(--k-line);margin-top:0;padding-top:16px}
+.ktc-q__ans{margin:0;color:var(--k-text);font-size:15.5px;line-height:1.85;max-width:72ch}
+.ktc-q__ans strong{color:var(--k-text);font-weight:650}
+.ktc-tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px;padding:0;list-style:none}
+.ktc-tags li{font-size:11px;letter-spacing:.02em;color:var(--k-accent);border:1px solid var(--k-accent-line);background:var(--k-accent-soft);border-radius:999px;padding:3px 10px}
+.ktc-em{color:var(--k-accent);font-weight:650;font-style:normal}
+.ktc-q__tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.ktc-copy{display:inline-flex;align-items:center;gap:6px;min-height:34px;border:1px solid var(--k-line-2);background:transparent;color:var(--k-text-3);border-radius:8px;font:inherit;font-size:11.5px;padding:5px 10px;cursor:pointer;transition:color .16s var(--k-ease),border-color .16s var(--k-ease),background .16s var(--k-ease)}
+.ktc-copy:hover{color:var(--k-text);border-color:var(--k-accent-line);background:var(--k-accent-soft)}
+.ktc-copy[data-done="1"]{color:var(--k-accent);border-color:var(--k-accent-line)}
+
+/* Đề bài + bài văn */
+.ktc-prompt{border:1px solid var(--k-accent-line);background:linear-gradient(180deg,var(--k-accent-soft),transparent 70%);border-radius:var(--k-r);padding:20px 22px;margin:0 0 26px}
+.ktc-prompt p{margin:0;color:var(--k-text);font-size:15.5px;line-height:1.78}
+.ktc-prompt b{display:block;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--k-accent);margin-bottom:9px}
+.ktc-essay{max-width:68ch;margin:0 auto;font-family:var(--k-serif);font-size:17.5px;line-height:1.92;color:var(--k-text)}
+.ktc-essay p{margin:0 0 1.25em}
+.ktc-essay h3{font-family:var(--k-sans);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--k-accent);margin:2.1em 0 .8em;font-weight:650;scroll-margin-top:22px}
+.ktc-essay h3:first-child{margin-top:0}
+.ktc-essay p:first-of-type::first-letter{initial-letter:normal}
+.ktc-essay .lead{font-size:18.5px}
+
+/* Tài liệu */
+.ktc-refs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:0;padding:0;list-style:none}
+.ktc-ref{position:relative;display:flex;flex-direction:column;gap:8px;height:100%;border:1px solid var(--k-line);background:var(--k-s1);border-radius:var(--k-r);padding:18px 18px 16px;transition:transform .18s var(--k-ease),border-color .18s var(--k-ease),background .18s var(--k-ease)}
+.ktc-ref:hover{transform:translateY(-2px);border-color:var(--k-line-2);background:var(--k-s2)}
+.ktc-ref__top{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:11px;color:var(--k-text-3);letter-spacing:.04em}
+.ktc-ref__top svg{flex:none;color:var(--k-text-3);transition:transform .18s var(--k-ease),color .18s var(--k-ease)}
+.ktc-ref:hover .ktc-ref__top svg{transform:translate(2px,-2px);color:var(--k-accent)}
+.ktc-ref__link{text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:8px;height:100%}
+.ktc-ref__link::after{content:"";position:absolute;inset:0;border-radius:var(--k-r)}
+.ktc-ref h3{margin:0;font-size:15px;line-height:1.45;font-weight:600;letter-spacing:-.01em;color:var(--k-text)}
+.ktc-ref p{margin:0;font-size:13px;line-height:1.62;color:var(--k-text-3)}
+.ktc-ref--rec{border-color:var(--k-accent-line);background:linear-gradient(180deg,var(--k-accent-soft),var(--k-s1) 42%)}
+.ktc-chip{display:inline-flex;align-items:center;gap:5px;background:var(--k-accent);color:var(--k-accent-ink);border-radius:999px;padding:3px 9px;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;width:max-content}
+
+/* Gợi ý ôn tập */
+.ktc-ot{border:1px solid var(--k-line);background:var(--k-s1);border-radius:var(--k-r);padding:22px}
+.ktc-ot p{margin:0;color:var(--k-text-2);font-size:15px;line-height:1.85;max-width:74ch}
+.ktc-ot b{color:var(--k-text)}
+
+/* Chân trang */
+.ktc-foot{border-top:1px solid var(--k-line);padding:22px 0 8px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;color:var(--k-text-3);font-size:12px}
+.ktc-foot a{color:var(--k-text-2);text-decoration:none}
+.ktc-foot a:hover{color:var(--k-accent)}
+
+/* Nút lên đầu trang */
+.ktc-top{position:fixed;right:16px;bottom:calc(var(--k-tabbar) + 18px);z-index:38;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--k-line-2);background:var(--k-s2);color:var(--k-text-2);cursor:pointer;opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .2s var(--k-ease),transform .2s var(--k-ease),visibility .2s}
+.ktc-top[data-show="1"]{opacity:1;visibility:visible;transform:none}
+.ktc-top:hover{color:var(--k-text);border-color:var(--k-accent-line)}
+
+/* Thông báo nhỏ */
+.ktc-toast{position:fixed;left:50%;bottom:calc(var(--k-tabbar) + 20px);transform:translate(-50%,10px);z-index:60;background:var(--k-s3);color:var(--k-text);border:1px solid var(--k-line-2);border-radius:999px;padding:8px 16px;font-size:12.5px;opacity:0;visibility:hidden;transition:opacity .18s var(--k-ease),transform .18s var(--k-ease),visibility .18s}
+.ktc-toast[data-show="1"]{opacity:1;visibility:visible;transform:translate(-50%,0)}
+
+/* Vào trang + hiện theo cuộn. Mặc định luôn hiển thị: không có JS vẫn đọc được. */
+.ktc-ready .ktc-rise{animation:ktcRise .62s var(--k-ease) both}
+.ktc-ready .ktc-rise:nth-child(2){animation-delay:.06s}
+.ktc-ready .ktc-rise:nth-child(3){animation-delay:.12s}
+.ktc-ready .ktc-rise:nth-child(4){animation-delay:.18s}
+@keyframes ktcRise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.ktc-reveal.ktc-hide{opacity:0;transform:translateY(12px)}
+.ktc-reveal.ktc-hide.in{opacity:1;transform:none;transition:opacity .5s var(--k-ease),transform .5s var(--k-ease)}
+
+@media (max-width:1020px){
+  .ktc-body{grid-template-columns:210px minmax(0,1fr);gap:26px}
+}
+@media (max-width:860px){
+  .ktc-body{display:block;padding-top:20px}
+  .ktc-toc{position:static;max-height:none;margin-bottom:26px;border:1px solid var(--k-line);background:var(--k-s1);border-radius:var(--k-r);padding:14px}
+  .ktc-toc__mobile{display:flex;width:100%}
+  .ktc-nav,.ktc-toc__tools{display:none}
+  .ktc-toc__open .ktc-nav{display:block;margin-top:10px;border-left:0;padding-left:0}
+  .ktc-toc__open .ktc-nav a{border-left:0;border-top:1px solid var(--k-line);padding:10px 2px;font-size:14px}
+  .ktc-toc__open .ktc-nav .lvl2{padding-left:16px}
+  .ktc-toc__open .ktc-nav .grp{padding:8px 2px 2px}
+  .ktc-toc__open .ktc-toc__tools{display:grid;margin-top:10px}
+  .ktc-search{margin-top:10px}
+  .ktc-results{max-height:32vh}
+  .ktc-hero{padding-top:38px}
+  .ktc-essay{font-size:17px;line-height:1.9}
+}
+@media (max-width:520px){
+  .ktc-wrap{width:min(1160px,100% - 28px)}
+  .ktc-q__sum{grid-template-columns:auto 1fr auto;gap:10px;padding:15px 14px}
+  .ktc-q__sum h3{font-size:14px}
+  .ktc-q__body{padding:14px}
+  .ktc-q__ans{font-size:15px;line-height:1.8}
+  .ktc-meta{font-size:12.5px}
+  .ktc-note{font-size:13px}
+  .ktc-essay{font-size:16.5px}
+  .ktc-top{right:12px;width:42px;height:42px}
+}
+@media (pointer:coarse){
+  .ktc-copy,.ktc-tbtn,.ktc-search__row{min-height:44px}
+}
+@media (prefers-reduced-motion:reduce){
+  .ktc *,.ktc *::before,.ktc *::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+  .ktc-rise,.ktc-reveal.ktc-hide{opacity:1!important;transform:none!important}
+}
+html.bk-motion-reduced .ktc-rise,html.bk-motion-reduced .ktc-reveal.ktc-hide{opacity:1!important;transform:none!important;animation:none!important}
+
+@media print{
+  html,body{background:#fff!important}
+  .ktc{background:#fff;color:#111;padding:0;font-size:11.5pt}
+  .ktc-progress,.ktc-toc,.ktc-top,.ktc-toast,.ktc-q__tools,.ktc-copy,.ktc-skip{display:none!important}
+  .ktc-hero{padding:0 0 12pt;border-bottom:1pt solid #bbb}
+  .ktc-hero::before{display:none}
+  .ktc-hero h1 em,.ktc-sec__num,.ktc-essay h3,.ktc-prompt b{color:#7a2740!important}
+  .ktc-wrap{width:100%}
+  .ktc-body{display:block;padding:0}
+  .ktc-main{gap:18pt}
+  .ktc-q{break-inside:avoid;border:1pt solid #ccc;background:#fff}
+  .ktc-paper{border:1pt solid #ccc;background:#fff;padding:0}
+  .ktc-paper__title h3,.ktc-paper__end,.ktc-paper__rule{color:#111}
+  .ktc-poem,.ktc-paper__list li,.ktc-paper__list li blockquote{color:#111}
+  .ktc-poem cite,.ktc-paper__school,.ktc-paper__pages{color:#444}
+  .ktc-q__body{border-top:1pt solid #ddd}
+  .ktc-q__ans,.ktc-lead,.ktc-essay,.ktc-ot p{color:#111}
+  .ktc-q[open]{background:#fff}
+  .ktc-tags li,.ktc-note,.ktc-prompt,.ktc-ref--rec{border-color:#ccc;background:#fdfdfd}
+  .ktc-essay{max-width:none;font-size:11.5pt;line-height:1.6}
+  .ktc-refs{grid-template-columns:1fr 1fr}
+  .ktc-ref{break-inside:avoid;background:#fff}
+  .ktc-foot{color:#444}
+  a{color:#111!important;text-decoration:none}
+}
 </style>
 <script src="../../assets/bakhi/bk-bkt.js?v=9.4.0" data-bkt-head="1"></script>
 <!-- Bá Khí static favicon — assets/bakhi/favicon.svg -->
@@ -41,17 +286,641 @@ h1{margin:10px 0 8px;font-size:clamp(26px,5vw,36px);letter-spacing:-.02em}
 <link rel="icon" href="../../assets/bakhi/favicon.ico" sizes="16x16 32x32 48x48" data-bk-favicon="1">
 <link rel="apple-touch-icon" sizes="180x180" href="../../assets/bakhi/apple-touch-icon.png" data-bk-favicon="1">
 </head>
-<body>
-<main class="soon">
-  <div class="logo-wrap"><div class="logo-ring"></div><div class="logo">BK</div></div>
-  <p class="brand">Bá Khí</p>
-  <h1>Ngữ Văn</h1>
-  <p class="cat">Kiểm tra cuối kì 1</p>
-  <div class="dots" aria-hidden="true"><span></span><span></span><span></span></div>
-  <p class="msg">Coming soon...</p>
-  <p class="sub">Trang này đang được hoàn thiện. Nội dung sẽ sớm xuất hiện — bạn quay lại sau nhé.</p>
-  <a class="home" href="../../index.html">← Về trang chủ</a>
-</main>
+<body class="ktc">
+<a class="ktc-skip" href="#doc-hieu">Bỏ qua phần giới thiệu</a>
+<div class="ktc-progress" aria-hidden="true"><i id="ktcProgress"></i></div>
+
+<header class="ktc-hero">
+  <div class="ktc-wrap">
+    <p class="ktc-eyebrow ktc-rise">KTCK1 <span class="dot"></span> Hướng dẫn giải đề <span class="dot"></span> <b>Bá Khí</b></p>
+    <h1 class="ktc-rise">Kiểm tra cuối kì I <em>– Ngữ Văn 11</em></h1>
+    <p class="ktc-subject ktc-rise">Hướng dẫn giải và tài liệu ôn tập cho đề Kiểm tra cuối kì I môn Ngữ Văn lớp 11.</p>
+    <ul class="ktc-meta ktc-rise">
+      <li>Năm học 2025 – 2026</li>
+      <li>Trường THPT Huỳnh Ngọc Huệ</li>
+      <li>Thời gian: 90 phút · không kể thời gian phát đề</li>
+      <li>Đề kiểm tra có 2 trang</li>
+    </ul>
+    <div class="ktc-tally ktc-rise">
+      <span><b>I.</b> Đọc hiểu · 6,0 điểm</span>
+      <span><b>II.</b> Viết · 4,0 điểm</span>
+      <span>6 câu hỏi · 1 bài văn</span>
+    </div>
+    <p class="ktc-note ktc-rise"><strong>Lưu ý:</strong> Đây là bài giải tham khảo. Khi làm bài, nên diễn đạt bằng lời văn của mình, lựa chọn ý phù hợp và điều chỉnh độ dài theo yêu cầu của giáo viên.</p>
+  </div>
+</header>
+
+<div class="ktc-wrap">
+  <div class="ktc-body">
+
+    <aside class="ktc-toc ktc-reveal" id="ktcToc" aria-label="Mục lục trang">
+      <div class="ktc-toc__head">
+        <h2>Mục lục</h2>
+        <button class="ktc-tbtn ktc-toc__mobile" id="ktcTocToggle" type="button" aria-expanded="false" aria-controls="ktcNav">Mở mục lục</button>
+      </div>
+      <div class="ktc-search" role="search">
+        <div class="ktc-search__row">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+          <input id="ktcSearch" type="search" placeholder="Tìm trong trang…" aria-label="Tìm trong trang" autocomplete="off" spellcheck="false">
+          <kbd>/</kbd>
+        </div>
+        <ul class="ktc-results" id="ktcResults" hidden></ul>
+      </div>
+      <nav id="ktcNavWrap">
+        <ul class="ktc-nav" id="ktcNav">
+          <li class="grp">Tổng quan</li>
+          <li><a href="#gioi-thieu">Giới thiệu đề</a></li>
+          <li><a href="#de-bai">Đề bài gốc</a></li>
+          <li class="grp">I. Đọc hiểu</li>
+          <li><a href="#doc-hieu">I. Đọc hiểu</a></li>
+          <li><a href="#cau-1" class="lvl2">Câu 1</a></li>
+          <li><a href="#cau-2" class="lvl2">Câu 2</a></li>
+          <li><a href="#cau-3" class="lvl2">Câu 3</a></li>
+          <li><a href="#cau-4" class="lvl2">Câu 4</a></li>
+          <li><a href="#cau-5" class="lvl2">Câu 5</a></li>
+          <li><a href="#cau-6" class="lvl2">Câu 6</a></li>
+          <li class="grp">II. Viết</li>
+          <li><a href="#viet">II. Viết</a></li>
+          <li><a href="#bai-van">Bài văn tham khảo</a></li>
+          <li class="grp">Tham khảo</li>
+          <li><a href="#tai-lieu">Tài liệu tham khảo</a></li>
+          <li><a href="#on-tap">Gợi ý ôn tập</a></li>
+        </ul>
+      </nav>
+      <div class="ktc-toc__tools">
+        <button class="ktc-tbtn" id="ktcToggleAll" type="button" aria-controls="ktcMain">Ẩn tất cả đáp án</button>
+        <a class="ktc-tbtn" href="../../index.html">← Về trang chủ</a>
+      </div>
+    </aside>
+
+    <main class="ktc-main" id="ktcMain">
+
+      <!-- ================= GIỚI THIỆU ĐỀ ================= -->
+      <section class="ktc-sec ktc-reveal" id="gioi-thieu">
+        <div class="ktc-sec__head">
+          <span class="ktc-sec__num">00</span>
+          <h2>Giới thiệu đề<small>Trường THPT Huỳnh Ngọc Huệ · Năm học 2025 – 2026</small></h2>
+        </div>
+        <p class="ktc-lead">Đoạn thơ trích từ trường ca “Mặt đường khát vọng” của Nguyễn Khoa Điềm thể hiện niềm tin vào những giá trị tốt đẹp của con người, tình yêu quê hương, đất nước và khát vọng vươn tới những chân trời rộng lớn.</p>
+        <p class="ktc-lead">Đề gồm hai phần: <b>Đọc hiểu (6,0 điểm)</b> với sáu câu hỏi về thể thơ, chất liệu văn học dân gian, hình ảnh thơ, biện pháp nghệ thuật, tình cảm của nhà thơ và thông điệp; <b>Viết (4,0 điểm)</b> yêu cầu một bài văn nghị luận xã hội về sự cần thiết phải nuôi dưỡng lòng biết ơn.</p>
+      </section>
+
+      <!-- ================= ĐỀ BÀI GỐC ================= -->
+      <section class="ktc-sec ktc-reveal" id="de-bai" data-search data-title="Đề bài gốc · Đề kiểm tra cuối kì I Ngữ Văn 11 (2025–2026)">
+        <div class="ktc-sec__head">
+          <span class="ktc-sec__num">Đ.</span>
+          <h2>Đề bài gốc<small>Nguyên văn đề kiểm tra · 90 phút</small></h2>
+        </div>
+        <p class="ktc-lead">Toàn văn đề kiểm tra được ghi lại dưới đây để đối chiếu với phần hướng dẫn giải. Nội dung giữ nguyên như văn bản đề gốc.</p>
+
+        <div class="ktc-paper">
+          <div class="ktc-paper__head">
+            <p class="ktc-paper__school">Sở Giáo dục và Đào tạo Thành phố Đà Nẵng <b>Trường THPT Huỳnh Ngọc Huệ</b></p>
+            <p class="ktc-paper__pages">Đề kiểm tra có 2 trang</p>
+          </div>
+
+          <div class="ktc-paper__title">
+            <h3>ĐỀ KIỂM TRA CUỐI KÌ I</h3>
+            <p>MÔN NGỮ VĂN – LỚP 11</p>
+            <p>NĂM HỌC 2025 – 2026</p>
+            <em>Thời gian: 90 phút</em>
+            <em>(Không kể thời gian phát đề)</em>
+          </div>
+
+          <h4>I. Đọc hiểu (6,0 điểm)</h4>
+          <p class="ktc-lead" style="margin-bottom:12px">Đọc đoạn trích sau:</p>
+          <div class="ktc-poem">
+            <p>Ta lớn lên bằng niềm tin rất thật</p>
+            <p>Biết bao nhiêu hạnh phúc có trên đời</p>
+            <p>Dẫu phải khi cay đắng dập vùi</p>
+            <p>Rằng cô Tấm cũng về làm hoàng hậu</p>
+            <p>Cây khế chua có đại bàng đến đậu</p>
+            <p>Chim ăn rồi trả ngon ngọt cho ta</p>
+            <p>Đất đai cỗi cằn thì người sẽ nở hoa</p>
+            <p>Hoa của đất, người trồng cây dựng cửa</p>
+            <p>Khi ta đến gõ lên từng cánh cửa</p>
+            <p>Thì tin yêu ngay thẳng đón ta vào</p>
+            <p>Ta nghẹn ngào, Đất Nước Việt Nam ơi!...</p>
+            <p>Ta lớn lên khao khát những chân trời</p>
+            <p>Những mảnh đất chân mình chưa bén được</p>
+            <p>Những biển khơi chứa mặt trời đỏ rực</p>
+            <p>Những ngàn sao trôi miết giữa màu xanh…</p>
+            <cite>(Trích <em>Mặt đường khát vọng</em>, Nguyễn Khoa Điềm, NXB Văn nghệ giải phóng, 1974, tr.35-36)</cite>
+          </div>
+
+          <h4>Thực hiện các yêu cầu:</h4>
+          <ol class="ktc-paper__list">
+            <li><b>Câu 1</b> <span class="ktc-paper__score">(0,75 điểm).</span> Xác định dấu hiệu để nhận biết thể thơ.</li>
+            <li><b>Câu 2</b> <span class="ktc-paper__score">(0,75 điểm).</span> Những từ ngữ, hình ảnh nào trong bài thơ được lấy từ chất liệu văn học dân gian?</li>
+            <li><b>Câu 3</b> <span class="ktc-paper__score">(1,0 điểm).</span> Anh/chị hiểu như thế nào về nội dung dòng thơ: “Đất đai cỗi cằn thì người sẽ nở hoa”?</li>
+            <li><b>Câu 4</b> <span class="ktc-paper__score">(1,0 điểm).</span> Phân tích tác dụng nghệ thuật của phép điệp trong các dòng thơ sau:
+              <blockquote>
+                <p>Ta lớn lên khao khát những chân trời</p>
+                <p>Những mảnh đất chân mình chưa bén được</p>
+                <p>Những biển khơi chứa mặt trời đỏ rực</p>
+                <p>Những ngàn sao trôi miết giữa màu xanh…</p>
+              </blockquote>
+            </li>
+            <li><b>Câu 5</b> <span class="ktc-paper__score">(1,0 điểm).</span> Nhận xét tình cảm của nhà thơ gửi gắm qua những dòng thơ:
+              <blockquote>
+                <p>Khi ta đến gõ lên từng cánh cửa</p>
+                <p>Thì tin yêu ngay thẳng đón ta vào</p>
+                <p>Ta nghẹn ngào, Đất Nước Việt Nam ơi!...</p>
+              </blockquote>
+            </li>
+            <li><b>Câu 6</b> <span class="ktc-paper__score">(1,5 điểm).</span> Rút ra thông điệp ý nghĩa với anh/chị qua đoạn thơ trên. Lí giải.</li>
+          </ol>
+
+          <h4>II. Viết (4,0 điểm)</h4>
+          <p class="ktc-lead" style="margin-bottom:0">Từ việc nhận thức giá trị của lòng biết ơn, anh/ chị hãy viết một bài văn nghị luận bàn về sự cần thiết phải nuôi dưỡng lòng biết ơn đối với mỗi người trong cuộc sống.</p>
+
+          <p class="ktc-paper__end">------------HẾT----------</p>
+          <p class="ktc-paper__rule">(Thí sinh không được sử dụng tài liệu, giám thị không giải thích gì thêm)</p>
+        </div>
+
+        <div class="ktc-q__tools" style="margin-top:16px">
+          <button class="ktc-copy" type="button" data-copy="de-bai">Sao chép đề bài</button>
+        </div>
+      </section>
+
+      <!-- ================= I. ĐỌC HIỂU ================= -->
+      <section class="ktc-sec ktc-reveal" id="doc-hieu">
+        <div class="ktc-sec__head">
+          <span class="ktc-sec__num">I.</span>
+          <h2>Đọc hiểu<small>(6,0 điểm) · 6 câu hỏi</small></h2>
+        </div>
+        <p class="ktc-lead">Sáu câu hỏi dưới đây bám sát đoạn trích trong trường ca “Mặt đường khát vọng”. Mỗi đáp án có thể thu gọn hoặc sao chép để tiện đối chiếu.</p>
+
+        <details class="ktc-q" id="cau-1" data-search data-title="Câu 1. Xác định dấu hiệu để nhận biết thể thơ" open>
+            <summary class="ktc-q__sum">
+              <span class="ktc-q__n">01</span>
+              <h3>Câu 1. Xác định dấu hiệu để nhận biết thể thơ.</h3>
+              <svg class="ktc-q__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+            </summary>
+            <div class="ktc-q__body">
+              <p class="ktc-q__ans"><strong>Trả lời:</strong> Đoạn thơ được viết theo thể thơ tự do. Dấu hiệu nhận biết là số tiếng trong mỗi dòng thơ không cố định, độ dài các dòng thơ dài ngắn khác nhau; cách ngắt nhịp linh hoạt, không bị ràng buộc bởi niêm luật hay số câu, số chữ cố định.</p>
+              <div class="ktc-q__tools"><button class="ktc-copy" type="button" data-copy="cau-1">Sao chép đáp án</button></div>
+            </div>
+          </details>
+
+        <details class="ktc-q" id="cau-2" data-search data-title="Câu 2. Những từ ngữ, hình ảnh nào trong bài thơ được lấy từ chất liệu văn học dân gian" open>
+            <summary class="ktc-q__sum">
+              <span class="ktc-q__n">02</span>
+              <h3>Câu 2. Những từ ngữ, hình ảnh nào trong bài thơ được lấy từ chất liệu văn học dân gian?</h3>
+              <svg class="ktc-q__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+            </summary>
+            <div class="ktc-q__body">
+              <p class="ktc-q__ans"><strong>Trả lời:</strong> Các từ ngữ, hình ảnh được lấy từ chất liệu văn học dân gian gồm: cô Tấm, hình ảnh Tấm trở thành hoàng hậu; cây khế, đại bàng, chim ăn khế rồi trả lại những quả ngọt. Những hình ảnh này gợi nhắc đến truyện cổ tích “Tấm Cám” và truyện “Ăn khế trả vàng”.</p>
+              <div class="ktc-q__tools"><button class="ktc-copy" type="button" data-copy="cau-2">Sao chép đáp án</button></div>
+            </div>
+          </details>
+
+        <details class="ktc-q" id="cau-3" data-search data-title="Câu 3. Hiểu nội dung dòng thơ Đất đai cỗi cằn thì người sẽ nở hoa" open>
+            <summary class="ktc-q__sum">
+              <span class="ktc-q__n">03</span>
+              <h3>Câu 3. Hiểu nội dung dòng thơ “Đất đai cỗi cằn thì người sẽ nở hoa”.</h3>
+              <svg class="ktc-q__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+            </summary>
+            <div class="ktc-q__body">
+              <ul class="ktc-tags" aria-label="Khái niệm cần nhớ"><li>Ẩn dụ</li><li>Khát vọng và niềm tin</li></ul>
+              <p class="ktc-q__ans"><strong>Trả lời:</strong> Câu thơ sử dụng hình ảnh <strong class="ktc-em">ẩn dụ</strong> giàu ý nghĩa. “Đất đai cỗi cằn” gợi những hoàn cảnh sống khó khăn, khắc nghiệt; “người sẽ nở hoa” tượng trưng cho vẻ đẹp, sức sống, thành quả và những giá trị tốt đẹp mà con người tạo nên. Qua đó, nhà thơ khẳng định niềm tin vào sức lao động, nghị lực và khả năng vượt lên nghịch cảnh của con người: dù sống trong hoàn cảnh thiếu thốn, gian khó, con người vẫn có thể vun đắp cuộc sống, tạo ra hạnh phúc và làm cho quê hương ngày càng tươi đẹp.</p>
+              <div class="ktc-q__tools"><button class="ktc-copy" type="button" data-copy="cau-3">Sao chép đáp án</button></div>
+            </div>
+          </details>
+
+        <details class="ktc-q" id="cau-4" data-search data-title="Câu 4. Phân tích tác dụng nghệ thuật của phép điệp trong các dòng thơ" open>
+            <summary class="ktc-q__sum">
+              <span class="ktc-q__n">04</span>
+              <h3>Câu 4. Phân tích tác dụng nghệ thuật của phép điệp trong các dòng thơ.</h3>
+              <svg class="ktc-q__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+            </summary>
+            <div class="ktc-q__body">
+              <ul class="ktc-tags" aria-label="Khái niệm cần nhớ"><li>Phép điệp đầu dòng</li><li>Liệt kê hình ảnh</li><li>Khát vọng và niềm tin</li></ul>
+              <p class="ktc-q__ans"><strong>Trả lời:</strong> Từ “những” được lặp lại ở đầu các dòng thơ, tạo <strong class="ktc-em">phép điệp đầu dòng</strong> và kết hợp với cách <strong class="ktc-em">liệt kê</strong> các hình ảnh “mảnh đất”, “biển khơi”, “ngàn sao”. Cách diễn đạt ấy tạo nhịp thơ dồn dập, ngân vang, làm nổi bật không gian rộng lớn, nhiều tầng bậc. Đồng thời, phép điệp nhấn mạnh khát vọng khám phá những miền đất mới, chinh phục biển trời và vươn tới những ước mơ cao đẹp của con người. Qua đó, người đọc cảm nhận được tâm hồn phóng khoáng, niềm tin và tinh thần lạc quan của chủ thể trữ tình.</p>
+              <div class="ktc-q__tools"><button class="ktc-copy" type="button" data-copy="cau-4">Sao chép đáp án</button></div>
+            </div>
+          </details>
+
+        <details class="ktc-q" id="cau-5" data-search data-title="Câu 5. Nhận xét tình cảm của nhà thơ gửi gắm qua những dòng thơ" open>
+            <summary class="ktc-q__sum">
+              <span class="ktc-q__n">05</span>
+              <h3>Câu 5. Nhận xét tình cảm của nhà thơ gửi gắm qua những dòng thơ.</h3>
+              <svg class="ktc-q__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+            </summary>
+            <div class="ktc-q__body">
+              <p class="ktc-q__ans"><strong>Trả lời:</strong> Qua những dòng thơ, nhà thơ thể hiện niềm tin yêu vào con người và những tấm lòng ngay thẳng, chân thành. Nhà thơ tin rằng khi ta sống tử tế, chân thành và biết trao đi yêu thương, ta sẽ nhận lại sự đón nhận, tin cậy từ mọi người. Tiếng gọi tha thiết hướng về Đất Nước còn bộc lộ tình yêu sâu nặng, niềm xúc động và sự gắn bó, tự hào đối với quê hương, dân tộc.</p>
+              <div class="ktc-q__tools"><button class="ktc-copy" type="button" data-copy="cau-5">Sao chép đáp án</button></div>
+            </div>
+          </details>
+
+        <details class="ktc-q" id="cau-6" data-search data-title="Câu 6. Rút ra thông điệp ý nghĩa và lí giải" open>
+            <summary class="ktc-q__sum">
+              <span class="ktc-q__n">06</span>
+              <h3>Câu 6. Rút ra thông điệp ý nghĩa và lí giải.</h3>
+              <svg class="ktc-q__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+            </summary>
+            <div class="ktc-q__body">
+              <p class="ktc-q__ans"><strong>Thông điệp:</strong> Hãy luôn giữ niềm tin vào những điều tốt đẹp, sống chân thành, nhân ái và không ngừng nỗ lực vươn lên trong cuộc sống.</p>
+              <p class="ktc-q__ans" style="margin-top:.9em"><strong>Lí giải:</strong> Bởi lẽ, cuộc sống không phải lúc nào cũng thuận lợi; mỗi người đều có thể gặp khó khăn, thử thách. Niềm tin giúp ta có thêm động lực để vượt qua nghịch cảnh, còn sự chân thành và lòng nhân ái giúp xây dựng những mối quan hệ tốt đẹp, tạo nên sự gắn kết giữa con người với con người. Khi mỗi người biết sống tích cực, lao động và cống hiến, những điều tốt đẹp sẽ được vun đắp, góp phần làm cho cộng đồng và đất nước ngày càng phát triển.</p>
+              <div class="ktc-q__tools"><button class="ktc-copy" type="button" data-copy="cau-6">Sao chép đáp án</button></div>
+            </div>
+          </details>
+      </section>
+
+      <!-- ================= II. VIẾT ================= -->
+      <section class="ktc-sec ktc-reveal" id="viet">
+        <div class="ktc-sec__head">
+          <span class="ktc-sec__num">II.</span>
+          <h2>Viết<small>(4,0 điểm) · Nghị luận xã hội</small></h2>
+        </div>
+        <div class="ktc-prompt">
+          <b>Đề bài:</b>
+          <p>Từ việc nhận thức giá trị của lòng biết ơn, hãy viết một bài văn nghị luận bàn về sự cần thiết phải nuôi dưỡng lòng biết ơn đối với mỗi người trong cuộc sống.</p>
+        </div>
+        <p class="ktc-lead">Bài văn dưới đây triển khai đủ bốn điểm theo cấu trúc: mở bài, giải thích, bàn luận (ba ý), dẫn chứng và mở rộng, bài học nhận thức – hành động, kết bài.</p>
+      </section>
+
+      <!-- ================= BÀI VĂN THAM KHẢO ================= -->
+      <section class="ktc-sec ktc-reveal" id="bai-van" data-search data-title="Bài văn tham khảo: nghị luận về sự cần thiết phải nuôi dưỡng lòng biết ơn">
+        <div class="ktc-sec__head">
+          <span class="ktc-sec__num">✎</span>
+          <h2>Bài văn tham khảo<small>Nghị luận xã hội · Lòng biết ơn</small></h2>
+        </div>
+        <div class="ktc-essay">
+          <h3 id="mo-bai">Mở bài:</h3>
+          <p class="lead">Trong hành trình trưởng thành, không ai có thể sống và thành công chỉ nhờ vào sức mình. Mỗi người đều nhận được sự yêu thương, giúp đỡ và những giá trị tốt đẹp từ gia đình, thầy cô, bạn bè, cộng đồng và cả những thế hệ đi trước. Vì vậy, lòng biết ơn là một tình cảm vô cùng đáng quý. Nuôi dưỡng lòng biết ơn không chỉ giúp con người sống nhân hậu hơn mà còn góp phần xây dựng một cuộc sống gắn kết, văn minh.</p>
+
+          <h3 id="giai-thich">Giải thích:</h3>
+          <p>Lòng biết ơn là sự ghi nhớ, trân trọng và có ý thức đáp lại những điều tốt đẹp mà mình đã nhận được từ người khác hoặc từ cuộc sống. Đó có thể là công lao sinh thành, dưỡng dục của cha mẹ; sự tận tâm dạy dỗ của thầy cô; sự giúp đỡ của bạn bè; sự hi sinh của những người đã bảo vệ quê hương, đất nước. Biết ơn không chỉ dừng lại ở lời nói “cảm ơn” mà còn cần được thể hiện bằng thái độ trân trọng và hành động thiết thực.</p>
+
+          <h3 id="ban-luan-1">Bàn luận: Lòng biết ơn giúp mỗi người hoàn thiện nhân cách:</h3>
+          <p>Trước hết, lòng biết ơn nhắc nhở con người sống có tình nghĩa, biết trân trọng những gì mình đang có. Khi hiểu rằng thành quả hôm nay được tạo nên từ nhiều công sức và sự hi sinh, ta sẽ không xem sự quan tâm của người khác là điều hiển nhiên. Từ đó, mỗi người biết quan tâm, sẻ chia, cư xử khiêm nhường và có trách nhiệm hơn. Người biết ơn cũng thường có ý thức gìn giữ những giá trị tốt đẹp, không thờ ơ trước sự giúp đỡ mà mình nhận được.</p>
+
+          <h3 id="ban-luan-2">Bàn luận: Lòng biết ơn nuôi dưỡng các mối quan hệ tốt đẹp:</h3>
+          <p>Lòng biết ơn còn là sợi dây gắn kết con người. Một lời cảm ơn chân thành, một hành động quan tâm hay sự cố gắng đáp lại tình cảm đều có thể khiến người trao đi yêu thương cảm thấy được trân trọng. Trong gia đình, lòng biết ơn giúp con cái hiểu và trân quý sự vất vả của cha mẹ. Trong nhà trường, lòng biết ơn khiến học sinh kính trọng thầy cô, có ý thức học tập và rèn luyện. Ngoài xã hội, lòng biết ơn khuyến khích con người giúp đỡ nhau, góp phần tạo nên cộng đồng nhân ái.</p>
+
+          <h3 id="ban-luan-3">Bàn luận: Lòng biết ơn tạo động lực sống và cống hiến:</h3>
+          <p>Khi biết ơn những người đi trước, mỗi người sẽ có ý thức tiếp nối và phát huy những thành quả mà các thế hệ đã tạo dựng. Truyền thống “Uống nước nhớ nguồn”, hoạt động tri ân thầy cô nhân Ngày Nhà giáo Việt Nam 20/11 hay các hoạt động đền ơn đáp nghĩa dành cho gia đình có công với đất nước đều thể hiện đạo lí ấy. Những hành động tưởng nhớ, tri ân không chỉ hướng về quá khứ mà còn nhắc nhở thế hệ hôm nay sống có trách nhiệm, nỗ lực học tập, lao động để đóng góp cho tương lai.</p>
+
+          <h3 id="dan-chung">Dẫn chứng và mở rộng:</h3>
+          <p>Trong thực tế, lòng biết ơn có thể bắt đầu từ những việc rất gần gũi: học sinh lễ phép với ông bà, cha mẹ; chăm chỉ học tập để không phụ công dạy dỗ của thầy cô; biết cảm ơn khi được bạn bè giúp đỡ; tham gia các hoạt động thiện nguyện và tri ân phù hợp với khả năng. Tuy nhiên, vẫn có những người sống ích kỉ, chỉ biết nhận mà không biết trân trọng, thậm chí xem sự hi sinh của người khác là trách nhiệm đương nhiên. Cũng cần phân biệt lòng biết ơn chân thành với sự đền đáp mang tính vụ lợi hoặc mù quáng. Biết ơn không có nghĩa là làm theo mọi yêu cầu sai trái của người từng giúp mình; lòng biết ơn cần đi cùng sự tỉnh táo, tự trọng và lẽ phải.</p>
+
+          <h3 id="bai-hoc">Bài học nhận thức và hành động:</h3>
+          <p>Mỗi người cần nhận thức rằng lòng biết ơn không tự nhiên bền vững nếu không được nuôi dưỡng bằng suy nghĩ và hành động hằng ngày. Bản thân em cần biết trân trọng công lao của gia đình, thầy cô và những người xung quanh; thể hiện sự biết ơn bằng lời nói lễ phép, thái độ chân thành, sự quan tâm và những việc làm cụ thể. Quan trọng hơn, em cần cố gắng học tập, rèn luyện, sống có ích để đáp lại những tình cảm tốt đẹp đã nhận được.</p>
+
+          <h3 id="ket-bai">Kết bài:</h3>
+          <p>Lòng biết ơn là một phẩm chất đẹp, làm nên chiều sâu nhân cách và góp phần giữ gìn truyền thống tốt đẹp của dân tộc. Mỗi người hãy bắt đầu nuôi dưỡng lòng biết ơn từ những điều bình dị nhất, bởi khi biết trân trọng những gì đã nhận, ta sẽ biết sống tử tế hơn với hiện tại và có trách nhiệm hơn với tương lai.</p>
+        </div>
+        <div class="ktc-q__tools" style="margin-top:18px">
+          <button class="ktc-copy" type="button" data-copy="bai-van">Sao chép cả bài văn</button>
+        </div>
+      </section>
+
+      <!-- ================= TÀI LIỆU THAM KHẢO ================= -->
+      <section class="ktc-sec ktc-reveal" id="tai-lieu">
+        <div class="ktc-sec__head">
+          <span class="ktc-sec__num">↗</span>
+          <h2>Tài liệu tham khảo<small>Liên kết ngoài · mở trong tab mới</small></h2>
+        </div>
+        <p class="ktc-lead">Các liên kết dưới đây là tài liệu đọc thêm, không thuộc nội dung hướng dẫn giải của trường. Mô tả chỉ nêu nội dung trang đích cung cấp.</p>
+        <ul class="ktc-refs">
+          <li class="ktc-ref ktc-ref--rec">
+            <div class="ktc-ref__top"><span class="ktc-chip">Đề xuất</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"></path></svg></div>
+            <a class="ktc-ref__link" href="https://www.studocu.vn/vn/document/truong-trung-hoc-co-so-trung-hoc-pho-thong-khang-nhat/tieng-anh/phan-tich-bai-tho-mat-duong-khat-vong-cua-nguyen-khoa-diem/147571823?sid=54a62c39-30db-4673-ab86-0d5e0d3afa861796041895" target="_blank" rel="noopener noreferrer">
+              <h3>Phân tích bài thơ Mặt đường khát vọng của Nguyễn Khoa Điềm</h3>
+              <p>Tài liệu phân tích đoạn trích, hữu ích để mở rộng phần cảm nhận hình ảnh và tình cảm của nhà thơ. Nguồn: studocu.vn.</p>
+            </a>
+          </li>
+          <li class="ktc-ref">
+            <div class="ktc-ref__top"><span>Đọc hiểu</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"></path></svg></div>
+            <a class="ktc-ref__link" href="https://vndoc.com/ta-lon-len-bang-niem-tin-rat-that-doc-hieu-241595" target="_blank" rel="noopener noreferrer">
+              <h3>Ta lớn lên bằng niềm tin rất thật – Đọc hiểu</h3>
+              <p>Bộ câu hỏi đọc hiểu cho đoạn thơ cùng hướng dẫn trả lời, dùng để luyện thêm dạng câu hỏi nhận biết và thông hiểu. Nguồn: vndoc.com.</p>
+            </a>
+          </li>
+          <li class="ktc-ref">
+            <div class="ktc-ref__top"><span>Đọc hiểu</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"></path></svg></div>
+            <a class="ktc-ref__link" href="https://hocvancungricky.com/blog/doc-hieu-doan-trich-mat-duong-khat-vong-nguyen-khoa-diem/" target="_blank" rel="noopener noreferrer">
+              <h3>Đọc hiểu đoạn trích Mặt đường khát vọng – Nguyễn Khoa Điềm</h3>
+              <p>Bài giảng dạng đọc hiểu, tập trung vào thể thơ, hình ảnh và biện pháp tu từ trong đoạn trích. Nguồn: hocvancungricky.com.</p>
+            </a>
+          </li>
+          <li class="ktc-ref">
+            <div class="ktc-ref__top"><span>Bối cảnh tác phẩm</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"></path></svg></div>
+            <a class="ktc-ref__link" href="https://www.vietnamplus.vn/doc-truong-ca-mat-duong-khat-vong-cua-nha-tho-nguyen-khoa-diem/690328.vnp" target="_blank" rel="noopener noreferrer">
+              <h3>Đọc trường ca Mặt đường khát vọng của nhà thơ Nguyễn Khoa Điềm</h3>
+              <p>Bài giới thiệu về trường ca và tác giả, giúp nắm bối cảnh sáng tác trước khi phân tích đoạn trích. Nguồn: vietnamplus.vn.</p>
+            </a>
+          </li>
+          <li class="ktc-ref">
+            <div class="ktc-ref__top"><span>Nghiên cứu</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"></path></svg></div>
+            <a class="ktc-ref__link" href="https://csdlkhoahoc.hueuni.edu.vn/data/2023/8/LONG_BIET_ON_CUA_TRE_VI_THANH_NIEN.pdf" target="_blank" rel="noopener noreferrer">
+              <h3>Lòng biết ơn của trẻ vị thành niên – Nghiên cứu của Đại học Huế</h3>
+              <p>Bài nghiên cứu dạng PDF về lòng biết ơn ở tuổi vị thành niên, có thể dùng làm dẫn chứng khoa học khi mở rộng bài viết. Nguồn: csdlkhoahoc.hueuni.edu.vn.</p>
+            </a>
+          </li>
+          <li class="ktc-ref">
+            <div class="ktc-ref__top"><span>Bài văn mẫu</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"></path></svg></div>
+            <a class="ktc-ref__link" href="https://www.thegioididong.com/hoi-dap/bai-van-mau-nghi-luan-ve-long-biet-on-1601023" target="_blank" rel="noopener noreferrer">
+              <h3>Bài văn mẫu nghị luận về lòng biết ơn</h3>
+              <p>Bài viết tham khảo cùng dàn ý cho đề nghị luận về lòng biết ơn, dùng để đối chiếu cách triển khai ý. Nguồn: thegioididong.com.</p>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <!-- ================= GỢI Ý ÔN TẬP ================= -->
+      <section class="ktc-sec ktc-reveal" id="on-tap">
+        <div class="ktc-sec__head">
+          <span class="ktc-sec__num">✓</span>
+          <h2>Gợi ý ôn tập<small>Cách triển khai bài nghị luận xã hội</small></h2>
+        </div>
+        <div class="ktc-ot">
+          <p><b>Gợi ý ôn tập:</b> Với câu nghị luận xã hội, hãy nhớ triển khai theo trình tự: giải thích vấn đề → phân tích ý nghĩa → nêu dẫn chứng → mở rộng, phản đề → rút ra bài học. Không nhất thiết học thuộc nguyên văn bài mẫu.</p>
+        </div>
+      </section>
+
+      <footer class="ktc-foot">
+        <span>Bá Khí · KTCK1 Ngữ Văn 11 · 2025–2026</span>
+        <span><a href="../../index.html">Trang chủ</a> · <a href="#gioi-thieu">Đầu trang</a></span>
+      </footer>
+    </main>
+  </div>
+</div>
+
+<button class="ktc-top" id="ktcTop" type="button" aria-label="Lên đầu trang">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"></path></svg>
+</button>
+<div class="ktc-toast" id="ktcToast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+  var root = document.body;
+  if (!root || !root.classList.contains('ktc')) return;
+
+  var reduce = function () {
+    return document.documentElement.classList.contains('bk-motion-reduced') ||
+      (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  };
+
+  /* Không dấu: NFD + bỏ dấu kết hợp + đ → d */
+  function norm(s) {
+    return String(s || '')
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/đ/g, 'd').replace(/Đ/g, 'D')
+      .toLowerCase()
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  var progress = document.getElementById('ktcProgress');
+  var topBtn = document.getElementById('ktcTop');
+  var ticks = 0;
+
+  function paint() {
+    ticks = 0;
+    var h = document.documentElement;
+    var max = h.scrollHeight - window.innerHeight;
+    var y = window.pageYOffset || h.scrollTop || 0;
+    if (progress) progress.style.width = (max > 0 ? Math.min(100, (y / max) * 100) : 0) + '%';
+    if (topBtn) topBtn.setAttribute('data-show', y > 420 ? '1' : '0');
+    var links = document.querySelectorAll('#ktcNav a[href^="#"]');
+    for (var i = 0; i < links.length; i++) links[i].removeAttribute('aria-current');
+    var current = null;
+    var targets = document.querySelectorAll('.ktc-sec[id], .ktc-q[id]');
+    for (var j = 0; j < targets.length; j++) {
+      if (targets[j].getBoundingClientRect().top <= 140) current = targets[j].id;
+    }
+    if (current) {
+      var link = document.querySelector('#ktcNav a[href="#' + current + '"]');
+      if (link) link.setAttribute('aria-current', 'true');
+      else {
+        var q = document.getElementById(current);
+        var sec = q && q.closest('.ktc-sec');
+        if (sec) {
+          var l2 = document.querySelector('#ktcNav a[href="#' + sec.id + '"]');
+          if (l2) l2.setAttribute('aria-current', 'true');
+        }
+      }
+    }
+  }
+  function onScroll() {
+    if (ticks) return;
+    ticks = 1;
+    /* setTimeout thay cho rAF: tab ẩn không nhận requestAnimationFrame. */
+    setTimeout(function () { ticks = 0; paint(); }, 60);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+
+  /* Vào trang — chạy ngay, không phụ thuộc requestAnimationFrame
+     (tab ẩn không nhận rAF, khi đó nội dung vẫn phải hiện đầy đủ). */
+  document.documentElement.classList.add('ktc-ready');
+  paint();
+
+  /* Hiện theo cuộn */
+  var revealEls = document.querySelectorAll('.ktc-reveal');
+  if ('IntersectionObserver' in window && !reduce()) {
+    revealEls.forEach(function (el) { el.classList.add('ktc-hide'); });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+    revealEls.forEach(function (el) { io.observe(el); });
+    /* Lưới an toàn: nếu observer không chạy (tab ẩn, trình duyệt lạ), hiện toàn bộ. */
+    setTimeout(function () {
+      revealEls.forEach(function (el) { el.classList.add('in'); });
+    }, 1500);
+  }
+
+  /* Mục lục trên điện thoại */
+  var toc = document.getElementById('ktcToc');
+  var tocBtn = document.getElementById('ktcTocToggle');
+  if (toc && tocBtn) {
+    tocBtn.addEventListener('click', function () {
+      var open = toc.classList.toggle('ktc-toc__open');
+      tocBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      tocBtn.textContent = open ? 'Đóng mục lục' : 'Mở mục lục';
+    });
+    toc.addEventListener('click', function (e) {
+      if (e.target.closest && e.target.closest('#ktcNav a')) {
+        toc.classList.remove('ktc-toc__open');
+        tocBtn.setAttribute('aria-expanded', 'false');
+        tocBtn.textContent = 'Mở mục lục';
+      }
+    });
+  }
+
+  /* Ẩn / hiện tất cả đáp án */
+  var allBtn = document.getElementById('ktcToggleAll');
+  if (allBtn) {
+    allBtn.addEventListener('click', function () {
+      var items = document.querySelectorAll('.ktc-q');
+      var anyOpen = false;
+      for (var i = 0; i < items.length; i++) if (items[i].open) anyOpen = true;
+      for (var j = 0; j < items.length; j++) items[j].open = !anyOpen;
+      allBtn.textContent = anyOpen ? 'Hiện tất cả đáp án' : 'Ẩn tất cả đáp án';
+    });
+  }
+
+  /* In: mở sẵn mọi đáp án, in xong trả lại trạng thái cũ */
+  var printState = null;
+  window.addEventListener('beforeprint', function () {
+    var items = document.querySelectorAll('details.ktc-q');
+    printState = [];
+    for (var i = 0; i < items.length; i++) { printState.push(items[i].open); items[i].open = true; }
+  });
+  window.addEventListener('afterprint', function () {
+    if (!printState) return;
+    var items = document.querySelectorAll('details.ktc-q');
+    for (var i = 0; i < items.length && i < printState.length; i++) items[i].open = printState[i];
+    printState = null;
+  });
+
+  /* Lên đầu trang */
+  if (topBtn) {
+    topBtn.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: reduce() ? 'auto' : 'smooth' });
+    });
+  }
+
+  /* Sao chép đáp án */
+  var toast = document.getElementById('ktcToast');
+  var toastTimer = 0;
+  function say(msg) {
+    if (!toast) return;
+    toast.textContent = msg;
+    toast.setAttribute('data-show', '1');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.removeAttribute('data-show'); }, 1900);
+  }
+  function answerText(id) {
+    var el = document.getElementById(id);
+    if (!el) return '';
+    var box = el.querySelector('.ktc-essay') || el.querySelector('.ktc-q__body') || el;
+    return (box.innerText || box.textContent || '').replace(/\n{3,}/g, '\n\n').trim();
+  }
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest && e.target.closest('[data-copy]');
+    if (!btn) return;
+    var text = answerText(btn.getAttribute('data-copy'));
+    if (!text) return;
+    var done = function () {
+      btn.setAttribute('data-done', '1');
+      btn.textContent = 'Đã sao chép';
+      say('Đã sao chép nội dung');
+      setTimeout(function () { btn.removeAttribute('data-done'); btn.textContent = 'Sao chép đáp án'; }, 1800);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { fallback(text, done); });
+    } else {
+      fallback(text, done);
+    }
+  });
+  function fallback(text, done) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;top:-1000px;left:0;opacity:0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); done(); } catch (err) { say('Không sao chép được'); }
+    document.body.removeChild(ta);
+  }
+
+  /* Tìm kiếm trong trang */
+  var input = document.getElementById('ktcSearch');
+  var list = document.getElementById('ktcResults');
+  if (!input || !list) return;
+
+  var index = [];
+  var blocks = document.querySelectorAll('[data-search]');
+  for (var i = 0; i < blocks.length; i++) {
+    var el = blocks[i];
+    var title = el.getAttribute('data-title') || (el.querySelector('h2,h3') || {}).textContent || '';
+    index.push({ id: el.id, title: String(title).trim(), text: String(el.textContent || '') });
+  }
+
+  function snippet(text, needle) {
+    var at = norm(text).indexOf(needle);
+    if (at < 0) return '';
+    var raw = text.replace(/\s+/g, ' ');
+    var start = Math.max(0, at - 40);
+    var cut = raw.slice(start, start + 150);
+    return (start > 0 ? '…' : '') + cut + (start + 150 < raw.length ? '…' : '');
+  }
+
+  function render(q) {
+    var needle = norm(q);
+    list.innerHTML = '';
+    if (needle.length < 2) { list.hidden = true; list.removeAttribute('data-open'); return; }
+    var hits = [];
+    index.forEach(function (item) {
+      if (norm(item.title + ' ' + item.text).indexOf(needle) >= 0) {
+        hits.push({ id: item.id, title: item.title, snip: snippet(item.text, needle) });
+      }
+    });
+    if (!hits.length) {
+      var empty = document.createElement('li');
+      empty.className = 'ktc-results__empty';
+      empty.textContent = 'Không tìm thấy nội dung phù hợp.';
+      list.appendChild(empty);
+      list.hidden = false;
+      list.removeAttribute('data-open');
+      return;
+    }
+    hits.slice(0, 8).forEach(function (hit) {
+      var li = document.createElement('li');
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('data-goto', hit.id);
+      var t = document.createElement('b');
+      t.textContent = hit.title;
+      var s = document.createElement('small');
+      s.textContent = hit.snip;
+      b.appendChild(t);
+      if (hit.snip) b.appendChild(s);
+      li.appendChild(b);
+      list.appendChild(li);
+    });
+    list.hidden = false;
+    list.setAttribute('data-open', '1');
+  }
+
+  input.addEventListener('input', function () { render(input.value); });
+  input.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { input.value = ''; render(''); input.blur(); return; }
+    if (e.key === 'Enter') {
+      var first = list.querySelector('[data-goto]');
+      if (first) first.click();
+    }
+  });
+  list.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-goto]');
+    if (!b) return;
+    var target = document.getElementById(b.getAttribute('data-goto'));
+    if (!target) return;
+    if (target.tagName === 'DETAILS') target.open = true;
+    var det = target.querySelector ? target.querySelector('details') : null;
+    if (det) det.open = true;
+    target.scrollIntoView({ behavior: reduce() ? 'auto' : 'smooth', block: 'start' });
+    history.replaceState(null, '', '#' + target.id);
+    input.value = '';
+    list.hidden = true;
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === '/' && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName) && !document.activeElement.isContentEditable) {
+      e.preventDefault();
+      input.focus();
+    }
+  });
+
+  paint();
+})();
+</script>
 
 <!-- Bá Khí Learning Platform (chỉ thêm thẻ script, không sửa nội dung) -->
 <script src="../../assets/bakhi/bk-core.js" defer></script>
