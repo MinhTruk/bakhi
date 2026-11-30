@@ -49,7 +49,7 @@
 .bk-title-chip.bk-title-font-sans { font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif; }
 
 .bk-title-font-serif,
-.bk-title-chip.bk-title-font-serif { font-family: "Playfair Display", Georgia, "Times New Roman", serif; }
+.bk-title-chip.bk-title-font-serif { font-family: "Playfair Display", "Times New Roman", serif; }
 
 .bk-title-font-display,
 .bk-title-chip.bk-title-font-display { font-family: "Bricolage Grotesque", "Be Vietnam Pro", "Segoe UI", system-ui, sans-serif; letter-spacing: .09em; }
@@ -58,7 +58,7 @@
 .bk-title-chip.bk-title-font-mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 
 .bk-title-font-elegant,
-.bk-title-chip.bk-title-font-elegant { font-family: "Cormorant Garamond", "Times New Roman", Georgia, serif; font-style: italic; }
+.bk-title-chip.bk-title-font-elegant { font-family: "Cormorant Garamond", "Times New Roman", serif; font-style: italic; }
 
 .bk-title-font-rounded,
 .bk-title-chip.bk-title-font-rounded { font-family: "Nunito", "Segoe UI", system-ui, sans-serif; }

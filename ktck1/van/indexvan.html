@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<script src="../../assets/bakhi/bk-theme-boot.js?v=9.5.0"></script>
+<script src="../../assets/bakhi/bk-theme-boot.js?v=9.6.0"></script>
 <link rel="manifest" href="../../assets/bakhi/manifest.webmanifest" data-bk-pwa="1"><meta name="theme-color" content="#0f172a" data-bk-pwa="1">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -30,7 +30,7 @@
   --k-tabbar: var(--rb-tabbar-h, 64px);
   --k-ease: var(--rb-ease-out, cubic-bezier(.16,1,.3,1));
   --k-sans: var(--rb-font-sans, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif);
-  --k-serif: ui-serif, Georgia, "Times New Roman", "Noto Serif", serif;
+  --k-serif: "Times New Roman", "Noto Serif", serif;
   --k-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --k-r: var(--rb-r-lg, 16px);
   background: var(--k-bg);
@@ -78,6 +78,9 @@
    và ghim cột nội dung, tránh <main> bị đẩy sang cột 250px. */
 .ktc-body > .bk-reader-m{display:none}
 .ktc-body > .ktc-main{grid-column:2}
+/* Lớp shell chèn footer dùng chung ngay sau <main>, tức rơi vào lưới hai cột và bị
+   bóp còn 250px đè lên mục lục. Cho footer chiếm trọn cả hai cột. */
+.ktc-body > .bk-footer{grid-column:1 / -1}
 @media (max-width:860px){.ktc-body > .ktc-main{grid-column:auto}}
 .ktc-toc{position:sticky;top:18px;max-height:calc(100vh - 40px);display:flex;flex-direction:column;gap:14px}
 .ktc-toc__head{display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -284,7 +287,7 @@ html.bk-motion-reduced .ktc-rise,html.bk-motion-reduced .ktc-reveal.ktc-hide{opa
   a{color:#111!important;text-decoration:none}
 }
 </style>
-<script src="../../assets/bakhi/bk-bkt.js?v=9.5.0" data-bkt-head="1"></script>
+<script src="../../assets/bakhi/bk-bkt.js?v=9.6.0" data-bkt-head="1"></script>
 <!-- Bá Khí static favicon — assets/bakhi/favicon.svg -->
 <link rel="icon" type="image/svg+xml" href="../../assets/bakhi/favicon.svg" sizes="any" data-bk-favicon="1">
 <link rel="icon" type="image/png" sizes="32x32" href="../../assets/bakhi/favicon-32x32.png" data-bk-favicon="1">
@@ -930,27 +933,27 @@ html.bk-motion-reduced .ktc-rise,html.bk-motion-reduced .ktc-reveal.ktc-hide{opa
 
 <!-- Bá Khí Learning Platform (chỉ thêm thẻ script, không sửa nội dung) -->
 <script src="../../assets/bakhi/bk-core.js" defer></script>
-<script src="../../assets/bakhi/bk-supabase.config.js?v=9.5.0" defer></script>
-<script src="../../assets/bakhi/bk-cache.js?v=9.5.0" defer></script>
-<script src="../../assets/bakhi/bk-cloud.js?v=9.5.0" data-bk-notify-only="1" defer></script>
-<script src="../../assets/bakhi/bk-gamification.js?v=9.5.0" defer></script>
+<script src="../../assets/bakhi/bk-supabase.config.js?v=9.6.0" defer></script>
+<script src="../../assets/bakhi/bk-cache.js?v=9.6.0" defer></script>
+<script src="../../assets/bakhi/bk-cloud.js?v=9.6.0" data-bk-notify-only="1" defer></script>
+<script src="../../assets/bakhi/bk-gamification.js?v=9.6.0" defer></script>
 
 <!-- assets/bakhi/shell — avatar tài khoản dùng chung -->
-<script src="../../assets/bakhi/bk-version.js?v=9.5.0" defer></script>
-<script src="../../assets/bakhi/bk-profile.js?v=9.5.0" defer></script>
-<script src="../../assets/bakhi/bk-badges.js?v=9.5.0" defer></script>
-    <script src="../../assets/bakhi/bk-roles.js?v=9.5.0" defer></script>
-<script src="../../assets/bakhi/bk-shell.js?v=9.5.0" defer></script>
+<script src="../../assets/bakhi/bk-version.js?v=9.6.0" defer></script>
+<script src="../../assets/bakhi/bk-profile.js?v=9.6.0" defer></script>
+<script src="../../assets/bakhi/bk-badges.js?v=9.6.0" defer></script>
+    <script src="../../assets/bakhi/bk-roles.js?v=9.6.0" defer></script>
+<script src="../../assets/bakhi/bk-shell.js?v=9.6.0" defer></script>
 <script src="../../assets/bakhi/bk-report.js" defer></script>
-    <link rel="stylesheet" href="../../assets/bakhi/bk-readme.css?v=9.5.0">
-    <script src="../../assets/bakhi/bk-readme.js?v=9.5.0" defer></script>
-    <script src="../../assets/bakhi/bk-motion.js?v=9.5.0" defer></script>
-    <link rel="stylesheet" href="../../assets/bakhi/bk-cursor.css?v=9.5.0">
-    <script src="../../assets/bakhi/bk-cursor.js?v=9.5.0" defer></script>
+    <link rel="stylesheet" href="../../assets/bakhi/bk-readme.css?v=9.6.0">
+    <script src="../../assets/bakhi/bk-readme.js?v=9.6.0" defer></script>
+    <script src="../../assets/bakhi/bk-motion.js?v=9.6.0" defer></script>
+    <link rel="stylesheet" href="../../assets/bakhi/bk-cursor.css?v=9.6.0">
+    <script src="../../assets/bakhi/bk-cursor.js?v=9.6.0" defer></script>
 </body>
 </html>
-    <link rel="stylesheet" href="../../assets/bakhi/bk-themes.css?v=9.5.0">
-<script src="../../assets/bakhi/bk-themes.js?v=9.5.0" defer></script>
-    <link rel="stylesheet" href="../../assets/bakhi/bk-ai-tutor.css?v=9.5.0">
-<script src="../../assets/bakhi/bk-ai-tutor.js?v=9.5.0" defer></script>
-    <link rel="stylesheet" href="../../assets/bakhi/bk-tokens.css?v=9.5.0"><!-- assets/bakhi/bk-rebirth — Quiet Graphite --><link rel="stylesheet" href="../../assets/bakhi/bk-rebirth.css?v=9.5.0" data-bk-rebirth="css"><script src="../../assets/bakhi/bk-rebirth.js?v=9.5.0" defer data-bk-rebirth="js"></script>
+    <link rel="stylesheet" href="../../assets/bakhi/bk-themes.css?v=9.6.0">
+<script src="../../assets/bakhi/bk-themes.js?v=9.6.0" defer></script>
+    <link rel="stylesheet" href="../../assets/bakhi/bk-ai-tutor.css?v=9.6.0">
+<script src="../../assets/bakhi/bk-ai-tutor.js?v=9.6.0" defer></script>
+    <link rel="stylesheet" href="../../assets/bakhi/bk-tokens.css?v=9.6.0"><!-- assets/bakhi/bk-rebirth — Quiet Graphite --><link rel="stylesheet" href="../../assets/bakhi/bk-rebirth.css?v=9.6.0" data-bk-rebirth="css"><script src="../../assets/bakhi/bk-rebirth.js?v=9.6.0" defer data-bk-rebirth="js"></script>

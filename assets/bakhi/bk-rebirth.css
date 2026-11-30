@@ -101,7 +101,7 @@ html.dark {
     --rb-font-mono: ui-monospace, 'JetBrains Mono', 'SFMono-Regular', 'Cascadia Code', Consolas, monospace;
     /* Serif đọc bài: chỉ dùng cho nội dung đọc dài (bài học, câu trả lời AI).
        Không tự host font serif → 0 byte; Times New Roman có đủ dấu tiếng Việt. */
-    --rb-font-reading: 'Source Serif 4', 'Noto Serif', 'Times New Roman', Georgia, serif;
+    --rb-font-reading: 'Source Serif 4', 'Noto Serif', 'Times New Roman', serif;
 
     /* Khung */
     --rb-rail-w: 76px;
@@ -717,6 +717,11 @@ body.bk-rebirth.is-scrolled .bk-chrome {
     padding: 28px clamp(16px, 3vw, 40px) 40px;
     color: var(--rb-text-3);
     font-size: .8125rem;
+    /* Nền đặc + lớp xếp riêng: footer luôn che phần tử dính/transition phía trên,
+       không để chữ của mục lục hay overlay lọt qua (lỗi chồng nội dung 9.6.0). */
+    position: relative;
+    z-index: 2;
+    background: var(--rb-bg);
 }
 .bk-footer-inner {
     max-width: var(--rb-content-max);
@@ -736,6 +741,11 @@ body.bk-rebirth.is-scrolled .bk-chrome {
 /* Mục 17 đặt cỡ h2 toàn cục; footer phải thắng để tiêu đề cột không phình to. */
 .bk-footer .bk-footer-inner h2 { font-size: .6875rem; line-height: 1.3; font-weight: 600; }
 .bk-footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+.bk-footer-inner > div { min-width: 0; }
+.bk-footer :is(p, a, h2, li, code) { overflow-wrap: anywhere; }
+@media (max-width: 1023px) {
+    .bk-footer-inner { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 .bk-footer a { color: var(--rb-text-2); text-decoration: none; }
 .bk-footer a:hover { color: var(--rb-text); text-decoration: underline; }
 .bk-footer-meta { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--rb-line); display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: space-between; max-width: var(--rb-content-max); margin-inline: auto; padding-right: 150px; }

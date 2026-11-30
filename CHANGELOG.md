@@ -2,6 +2,40 @@
 
 Mọi thay đổi đáng chú ý của Bá Khí. Định dạng dựa trên Keep a Changelog.
 
+## [9.6.0] — 2026-11-30
+
+**v9.6.0 — Sửa chữ tiếng Việt bị giãn dấu, biểu tượng đóng/thu nhỏ biến mất và chân trang chồng chữ.**
+Không đổi API Supabase, schema hay nội dung giáo dục.
+
+### Sửa lỗi
+
+- **Chữ có dấu bị cách quá xa (ảnh “Đất đai cỗi cằn…”):** font serif dự phòng
+  (`ui-serif`, `Georgia`) thiếu glyph tiếng Việt dựng sẵn nên trình duyệt ghép
+  dấu từ font khác và cộng thêm bề rộng, làm từ có dấu giãn gấp rưỡi. Bỏ hai
+  font đó khỏi `--k-serif` (trang giải đề), `--rb-font-reading` và hai chip
+  tiêu đề serif; chữ nay dùng `Times New Roman`/`Noto Serif` có đủ tiếng Việt.
+- **Nút đóng/thu nhỏ của mọi cửa sổ nổi bị trống:** các mô-đun dùng chung vẽ
+  biểu tượng bằng `<i class="fa-solid …">`, nhưng 71/131 trang không nạp Font
+  Awesome nên chỉ còn nút rỗng. `bk-theme-boot.js` (chạy trong `<head>` ở mọi
+  trang) nay nạp bù Font Awesome một lần nếu trang chưa có.
+- **Chân trang chồng lên mục lục/nội dung:** `.bk-footer` không có nền nên chữ
+  phía trên lọt qua khi cuộn tới cuối trang. Footer nay có nền đặc, lớp xếp
+  riêng, `overflow-wrap` cho liên kết dài và lưới hai cột ở màn ≤1023px.
+
+### Cải tiến
+
+- Phiên bản 9.6.0 đổi `?v=` của toàn bộ tài nguyên và đổi URL đăng ký
+  `sw.js?v=`, nên service worker xoá cache cũ: các bản sửa CSS/JS trước đó
+  không còn bị phục vụ từ cache trên thiết bị đã ghé thăm.
+
+### Kiểm thử
+
+- `node tools/content-integrity.js verify`, `node --check` cho tệp JS đã sửa,
+  `qa/smoke.js`, `qa/cloud-smoke.js`, `qa/shell-smoke.js`,
+  `qa/search-index-smoke.js`, `version-audit`, `bump-version --check`.
+- Đo trong trình duyệt ở 1440/1024/768/390px: không còn phần tử nào chồng lên
+  chân trang; các nút đóng có biểu tượng thay vì nút trống.
+
 ## [9.5.0] — 2026-11-30
 
 **v9.5.0 — Trang giải đề KTCK1 Ngữ Văn 11 và sửa bố cục desktop.** Thêm trang

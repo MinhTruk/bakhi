@@ -83,6 +83,25 @@
     /* Áp dụng ngay — chạy đồng bộ trong <head> nên không ai thấy khung sai màu. */
     apply(read(), false);
 
+    /* Font biểu tượng dùng chung: mọi hộp thoại (Trợ lý AI, Báo lỗi, Trung tâm học
+       tập, nhạc, mục lục) vẽ nút đóng/thu nhỏ bằng <i class="fa-solid …">. Trang
+       không tự nạp Font Awesome sẽ mất sạch biểu tượng, chỉ còn nút trống, nên
+       nạp bù đúng một lần tại đây thay vì sửa từng trang. */
+    function ensureIconFont() {
+        try {
+            if (!D || !D.head) return;
+            if (D.querySelector('link[href*="font-awesome"]')) return;
+            var link = D.createElement('link');
+            link.rel = 'stylesheet';
+            link.href = 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css';
+            link.setAttribute('data-bk-icons', '1');
+            D.head.appendChild(link);
+        } catch (e) { }
+    }
+    /* Chờ head parse xong để trang tự khai báo Font Awesome không bị nạp hai lần. */
+    if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', ensureIconFont, { once: true });
+    else ensureIconFont();
+
     /* Chuyển trang void: giữ nền void cho tới khi bk-transition.js dựng xong
        lớp enter. Không đặt cờ này khi mở trang trực tiếp (intro là chủ sân). */
     (function navBoot() {
