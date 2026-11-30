@@ -55,9 +55,10 @@
 .bkai-dock-host {
     position: relative;
     width: min(560px, 100vw);
-    /* Cao đúng vùng nhìn thấy (visualViewport) để bàn phím ảo không che ô soạn. */
-    height: var(--bkai-vh, 100%);
-    max-height: var(--bkai-vh, 100%);
+    /* Cao đúng vùng nhìn thấy (visualViewport) để bàn phím ảo không che ô soạn.
+       Luôn kẹp theo 100dvh: biến --bkai-vh có thể còn giá trị cũ lớn hơn màn hình. */
+    height: min(var(--bkai-vh, 100dvh), 100dvh);
+    max-height: min(var(--bkai-vh, 100dvh), 100dvh);
     background: var(--bkai-bg);
     border-left: 1px solid var(--bkai-line);
     box-shadow: -18px 0 48px rgba(2, 6, 23, .45);
@@ -301,6 +302,15 @@ html.bkai-side-lock body { overflow: hidden; }
     font-weight: 600;
 }
 .bkai-mode:focus-visible { outline: 2px solid var(--bkai-accent); outline-offset: 1px; }
+
+/* Desktop: đủ chỗ cho 8 chế độ nên xuống dòng thay vì cắt chữ trong dải cuộn. */
+@media (min-width: 861px) {
+    .bkai-dock .bkai-modes {
+        flex-wrap: wrap;
+        overflow-x: visible;
+        row-gap: 6px;
+    }
+}
 
 /* -------------------------------------------------------------- hội thoại */
 .bkai-thread {

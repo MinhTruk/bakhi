@@ -51,10 +51,13 @@
     padding: .9rem 1rem .5rem;
 }
 
-.bkchat-title {
+/* Hai lớp để thắng quy tắc `body.bk-rebirth h1` (36px) của lớp giao diện chung. */
+.bkchat-side-head .bkchat-side-title {
     margin: 0;
-    font-size: 1.12rem;
+    font-size: 1.15rem;
     font-weight: 700;
+    letter-spacing: -.01em;
+    line-height: 1.25;
     color: var(--bkl-text);
 }
 
@@ -1200,10 +1203,24 @@ html.bk-frames-still .bkchat-avatar-frame-svg .bk-frame-crown {
 /* ------------------------------------------------------- Tinh chỉnh 6.1 */
 .bkchat-shell.is-side-collapsed .bkchat-back { color: var(--bkl-primary); }
 .bkchat-side { min-width: 0; }
-.bkchat-title { font-size: 1.04rem; }
+.bkchat-side-head .bkchat-side-title { font-size: 1.08rem; }
 .bkchat-side-head { padding: .75rem .8rem .4rem; }
 .bkchat-side-foot { padding: .5rem .65rem .65rem; }
 .bkchat-room { padding: .5rem; }
+
+/* Desktop: cỡ chữ đọc được (bong bóng 15,2px, tên 12,5px) — trước đây
+   13,7px/11,2px quá nhỏ khi khung chat rộng hơn 1000px. */
+@media (min-width: 1021px) {
+    .bkchat-bubble { font-size: .95rem; line-height: 1.55; }
+    .bkchat-msg-name { font-size: .78rem; }
+    .bkchat-room-name { font-size: .9rem; }
+    .bkchat-reaction { font-size: .76rem; }
+    .bkchat-reaction-count { font-size: .72rem; }
+    .bkchat-time { font-size: .7rem; }
+    .bkchat-me-name { font-size: .86rem; }
+    .bkchat-me-sub { font-size: .72rem; }
+    .bkchat-primary { font-size: .86rem; }
+}
 .bkchat-head { min-height: 56px; padding: .45rem .7rem; }
 .bkchat-messages { padding: .75rem .8rem 1rem; }
 .bkchat-composer { padding: .45rem .65rem .55rem; }

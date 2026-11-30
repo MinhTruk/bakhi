@@ -1027,7 +1027,7 @@ body.bk-rebirth :is(dialog, .bk-modal, .bkc-sheet, .bkai-modal) {
    ---------------------------------------------------------------------- */
 /* .bkadm-card cũng là <main> nhưng là thẻ đăng nhập tự canh giữa — không áp
    khung nội dung của trang thường lên nó. */
-body.bk-rebirth main:not(.bkadm-card) {
+body.bk-rebirth main:not(.bkadm-card):not(.ktc-main) {
     width: 100%;
     max-width: var(--rb-content-max);
     margin-inline: auto;
@@ -1954,7 +1954,9 @@ body.bk-reader-page main p { max-width: 72ch; }
 /* -------------------------------------------------------------------------
    20. TRỢ LÝ AI (T5): cột hội thoại ≤ 760px, câu trả lời dạng bài đọc
    ---------------------------------------------------------------------- */
-body.bk-rebirth .bkai-shell { grid-template-columns: 300px minmax(0, 1fr) !important; }
+body.bk-rebirth .bkai-page .bkai-shell { grid-template-columns: 300px minmax(0, 1fr) !important; }
+/* Bảng nổi chỉ có một cột: không giữ lại cột lịch sử 300px (lỗi 9.5.0 — nội dung bị dồn vào 300px). */
+body.bk-rebirth .bkai-dock .bkai-shell { grid-template-columns: minmax(0, 1fr) !important; }
 body.bk-rebirth .bkai-main { min-width: 0; }
 body.bk-rebirth .bkai-thread { padding-inline: clamp(12px, 3vw, 28px); }
 body.bk-rebirth .bkai-thread > * { width: 100%; max-width: 760px; margin-inline: auto; }
@@ -1991,7 +1993,8 @@ body.bk-rebirth .bkai-msg-body :is(pre, table) { max-width: 100%; overflow-x: au
 body.bk-rebirth .bkai-composer { position: sticky; bottom: 0; z-index: var(--rb-z-sticky); }
 body.bk-rebirth .bkai-head { position: sticky; top: 0; z-index: var(--rb-z-sticky); }
 @media (max-width: 1023px) {
-    body.bk-rebirth .bkai-shell { grid-template-columns: minmax(0, 1fr) !important; }
+    body.bk-rebirth .bkai-page .bkai-shell,
+    body.bk-rebirth .bkai-dock .bkai-shell { grid-template-columns: minmax(0, 1fr) !important; }
 }
 
 /* -------------------------------------------------------------------------

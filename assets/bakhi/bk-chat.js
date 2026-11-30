@@ -249,7 +249,8 @@
         side.setAttribute('aria-label', 'Danh sách cuộc trò chuyện');
 
         var sideHead = el('div', 'bkchat-side-head');
-        sideHead.appendChild(el('h1', 'bkchat-title', 'Đoạn chat'));
+        /* Lớp riêng cho tiêu đề trang: `.bkchat-title` là chip danh hiệu trong tin nhắn. */
+        sideHead.appendChild(el('h1', 'bkchat-side-title', 'Đoạn chat'));
         var archiveBtn = btn('bkchat-icon-btn', '', 'fa-box-archive');
         archiveBtn.id = 'bkChatArchiveToggle';
         archiveBtn.setAttribute('aria-label', 'Xem hội thoại đã lưu trữ');

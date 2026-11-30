@@ -2,6 +2,64 @@
 
 Mọi thay đổi đáng chú ý của Bá Khí. Định dạng dựa trên Keep a Changelog.
 
+## [9.5.0] — 2026-11-30
+
+**v9.5.0 — Trang giải đề KTCK1 Ngữ Văn 11 và sửa bố cục desktop.** Thêm trang
+học tập mới cho đề Kiểm tra cuối kì I môn Ngữ Văn 11 (2025–2026); sửa ba lỗi
+bố cục/cỡ chữ hiển thị sai trên màn hình lớn. Không đổi API Supabase, schema
+học sinh hay nội dung giáo dục hiện có.
+
+### Tính năng
+
+- **Trang `/ktck1/van/indexvan.html`:** hướng dẫn giải đủ 6 câu đọc hiểu, bài
+  văn nghị luận về lòng biết ơn, tài liệu tham khảo và gợi ý ôn tập; hero, mục
+  lục dính, tìm kiếm không dấu, thu gọn từng đáp án, ẩn/hiện tất cả, sao chép
+  đáp án, thanh tiến trình đọc, nút lên đầu trang, bố cục in và
+  `prefers-reduced-motion`.
+- **Mục “Đề bài gốc”:** nguyên văn đề kiểm tra (đầu đề, thời gian 90 phút,
+  đoạn trích *Mặt đường khát vọng*, 6 câu hỏi kèm điểm, đề Viết, dòng HẾT) để
+  đối chiếu với phần hướng dẫn giải, có nút sao chép riêng.
+- **Bật highlight `ktck1/van`** trong `defaultHighlights` của trang chủ để thẻ
+  Ngữ Văn ở mục KTCK1 mở sẵn.
+
+### Sửa lỗi
+
+- **Tiêu đề trang Chat bị biến thành viên thuốc khổng lồ:** `h1` dùng chung lớp
+  `.bkchat-title` với chip danh hiệu trong tin nhắn (viền + nền hồng, bo 999px,
+  chữ 36px). Tiêu đề nay là `.bkchat-side-title`, chip danh hiệu giữ nguyên.
+- **Bảng nổi Trợ lý AI bị dồn vào 300px trên desktop:** quy tắc
+  `body.bk-rebirth .bkai-shell` đặt cột đầu 300px cho cả trang lẫn bảng nổi,
+  khiến cột lịch sử đã ẩn vẫn chiếm chỗ và dải chế độ bị cắt chữ. Quy tắc nay
+  chỉ áp cho `.bkai-page`; bảng nổi luôn một cột, và dải chế độ xuống dòng ở
+  màn ≥861px thay vì cuộn ngang.
+- **Bảng nổi Trợ lý AI cao hơn màn hình:** biến `--bkai-vh` còn giá trị cũ
+  (1477px trên màn 900px) làm khung tràn dưới đáy và ô soạn dính sai chỗ;
+  chiều cao nay bị kẹp theo `100dvh`.
+- **Trang giải đề KTCK1 mất hero và cột nội dung bị bóp còn 250px:** lớp shell
+  coi `<header class="ktc-hero">` là chrome cũ nên ẩn nó, đồng thời chèn mục
+  “Trên trang” vào lưới hai cột làm `<main>` rơi sang cột hẹp. Hero nay có
+  `data-bk-keep`, mục chèn thêm được ẩn và cột nội dung được ghim (`grid-column: 2`).
+- **Cỡ chữ Chat quá nhỏ trên desktop:** bong bóng 13,7px và tên 11,2px được
+  nâng lên 15,2px / 12,5px (kèm tên phòng, thời gian, cảm xúc, nút chính) từ
+  1021px trở lên; giao diện điện thoại giữ nguyên.
+
+### Cải tiến
+
+- `tools/content-integrity-refresh` ghi lại baseline cho hai trang giao diện
+  (`index.html`, `ktck1/van/indexvan.html`); 131 tệp nội dung giáo dục khác
+  giữ nguyên hash.
+- Chỉ mục bài học sinh lại kèm tiêu đề mới của trang giải đề.
+
+### Kiểm thử
+
+- `node tools/content-integrity.js verify` — OK (131 tệp).
+- `node tools/build-search-index.js --check`, `node tools/bump-version.js --check` —
+  khớp phiên bản.
+- `node --check` cho `bk-chat.js`, `bk-ai-tutor.js`; `qa/smoke.js`,
+  `qa/cloud-smoke.js` — đạt.
+- Xem trực tiếp ở 1440×900: tiêu đề Chat, dải chế độ và chiều cao bảng nổi
+  Trợ lý AI, không tràn ngang.
+
 ## [9.4.0] — 2026-11-29
 
 **v9.4.0 — ALL ABOUT ME: Cosmic Chain 3D.** Trang /aboutme/ được dựng lại
