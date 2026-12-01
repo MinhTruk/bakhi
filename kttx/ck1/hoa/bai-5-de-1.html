@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<script src="../../../assets/bakhi/bk-theme-boot.js?v=9.6.0"></script>
+<link rel="manifest" href="../../../assets/bakhi/manifest.webmanifest" data-bk-pwa="1"><meta name="theme-color" content="#0f172a" data-bk-pwa="1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Đề 1 · Bài 5: Ammonia. Muối ammonium — Hóa học 11 | Bá Khí</title>
+<meta name="description" content="Đề luyện tập Hóa học 11 cho Bài 5: Ammonia và muối ammonium. Làm từng câu, kiểm tra đáp án và đọc lời giải chi tiết, tự chọn nhịp học.">
+<style>
+:root{
+  --bg:#0a0c11;--surface:#111520;--surface-2:#161b27;--surface-3:#1c2230;
+  --line:rgba(255,255,255,.08);--line-strong:rgba(255,255,255,.14);
+  --text:#e9edf4;--muted:#98a5b9;--faint:#6c798d;
+  --accent:#6ad9c1;--accent-soft:rgba(106,217,193,.11);--accent-line:rgba(106,217,193,.34);
+  --ok:#5fd39a;--ok-soft:rgba(95,211,154,.1);--ok-line:rgba(95,211,154,.36);
+  --bad:#e08a86;--bad-soft:rgba(224,138,134,.1);--bad-line:rgba(224,138,134,.34);
+  --ease:cubic-bezier(.22,1,.36,1);
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;min-height:100vh;background:
+    radial-gradient(900px 520px at 12% -12%,rgba(106,217,193,.09),transparent 62%),
+    radial-gradient(700px 420px at 100% 0%,rgba(120,155,255,.07),transparent 60%),
+    var(--bg);
+  color:var(--text);
+  font-family:ui-sans-serif,"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  font-size:15px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit}
+.wrap{width:100%;max-width:820px;margin:0 auto;padding:0 clamp(16px,4vw,28px)}
+.ex-top{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:22px 0 8px;flex-wrap:wrap}
+.back{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:13px;font-weight:600;color:var(--muted);border:1px solid var(--line);background:var(--surface);padding:8px 13px;border-radius:10px;transition:color .18s var(--ease),border-color .18s var(--ease),transform .16s var(--ease)}
+.back:hover{color:var(--text);border-color:var(--line-strong)}
+.back:active{transform:scale(.98)}
+.crumb{font-size:12px;letter-spacing:.06em;color:var(--faint);text-transform:uppercase}
+.ex-head{padding:18px 0 0}
+.lesson-line{margin:0 0 6px;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+h1{margin:0;font-family:var(--serif);font-weight:600;font-size:clamp(22px,3.6vw,30px);line-height:1.24;letter-spacing:-.01em}
+.lead{margin:10px 0 0;color:var(--muted);font-size:13.5px;max-width:62ch}
+.bar{position:relative;height:4px;margin:22px 0 10px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden}
+.bar-fill{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,rgba(106,217,193,.55),var(--accent));transition:width .32s var(--ease)}
+.meter{display:flex;justify-content:space-between;gap:12px;font-size:12px;color:var(--faint);font-variant-numeric:tabular-nums}
+.meter b{color:var(--muted);font-weight:600}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:16px 0 4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;min-width:30px;height:30px;display:grid;place-items:center;font:inherit;font-size:12px;font-variant-numeric:tabular-nums;color:var(--faint);background:var(--surface);border:1px solid var(--line);border-radius:8px;cursor:pointer;transition:color .16s var(--ease),border-color .16s var(--ease),background .16s var(--ease)}
+.chip:hover{color:var(--muted);border-color:var(--line-strong)}
+.chip.is-answered{color:var(--text);border-color:var(--accent-line);background:var(--accent-soft)}
+.chip.is-current{color:#04110e;background:var(--accent);border-color:var(--accent);font-weight:700}
+main{padding-bottom:120px}
+.stage{margin-top:18px}
+.q-card{border:1px solid var(--line);border-radius:20px;background:linear-gradient(180deg,var(--surface-2),var(--surface));box-shadow:0 24px 60px -40px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.035);padding:clamp(18px,3.4vw,28px)}
+.q-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.q-index{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.q-kind{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);border:1px solid var(--line);border-radius:999px;padding:3px 9px}
+.q-text{margin:0 0 20px;font-size:16.5px;line-height:1.55;white-space:pre-line;max-width:66ch}
+.q-text b{color:#fff}
+.opts{display:grid;gap:9px}
+.opt{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;font:inherit;font-size:14.5px;color:var(--text);background:var(--surface-3);border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;transition:border-color .16s var(--ease),background .16s var(--ease),transform .12s var(--ease)}
+.opt:hover{border-color:var(--line-strong);background:#202737}
+.opt:active{transform:scale(.995)}
+.opt-key{flex:0 0 auto;width:24px;height:24px;display:grid;place-items:center;border-radius:7px;font-size:12px;font-weight:700;color:var(--muted);background:rgba(255,255,255,.06);border:1px solid var(--line)}
+.opt.is-picked{border-color:var(--accent-line);background:var(--accent-soft)}
+.opt.is-picked .opt-key{color:#04110e;background:var(--accent);border-color:var(--accent)}
+.opt.is-right{border-color:var(--ok-line);background:var(--ok-soft)}
+.opt.is-right .opt-key{color:#04110e;background:var(--ok);border-color:var(--ok)}
+.opt.is-wrong{border-color:var(--bad-line);background:var(--bad-soft)}
+.opt.is-wrong .opt-key{color:#1a0b0b;background:var(--bad);border-color:var(--bad)}
+.opt[aria-disabled="true"]{cursor:default}
+.opt[aria-disabled="true"]:hover{background:var(--surface-3);border-color:var(--line)}
+.opt.is-picked[aria-disabled="true"]:hover{background:var(--accent-soft);border-color:var(--accent-line)}
+.opt.is-right[aria-disabled="true"]:hover{background:var(--ok-soft);border-color:var(--ok-line)}
+.opt.is-wrong[aria-disabled="true"]:hover{background:var(--bad-soft);border-color:var(--bad-line)}
+.acts{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:20px}
+.btn{font:inherit;font-size:13.5px;font-weight:600;border-radius:11px;padding:11px 18px;cursor:pointer;border:1px solid var(--line-strong);background:var(--surface-3);color:var(--text);transition:transform .14s var(--ease),background .18s var(--ease),border-color .18s var(--ease),opacity .18s var(--ease)}
+.btn:hover{background:#242c3c}
+.btn:active{transform:scale(.98)}
+.btn--primary{background:var(--accent);border-color:var(--accent);color:#04110e}
+.btn--primary:hover{background:#83e3ce;border-color:#83e3ce}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn[disabled]:active{transform:none}
+.hint{font-size:12.5px;color:var(--faint)}
+.solution{margin-top:18px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.025);padding:clamp(15px,3vw,22px);animation:rise .24s var(--ease) both}
+.solution[hidden]{display:none}
+.solution.is-ok{border-color:var(--ok-line);background:var(--ok-soft)}
+.solution.is-bad{border-color:var(--bad-line);background:var(--bad-soft)}
+.solution.is-neutral{border-color:var(--accent-line);background:var(--accent-soft)}
+.sol-head{display:flex;align-items:center;gap:9px;margin-bottom:12px;font-size:13px;font-weight:700;letter-spacing:.02em}
+.sol-badge{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 11px;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.sol-badge.ok{color:var(--ok);background:rgba(95,211,154,.16);border:1px solid var(--ok-line)}
+.sol-badge.bad{color:var(--bad);background:rgba(224,138,134,.16);border:1px solid var(--bad-line)}
+.sol-badge.neutral{color:var(--accent);background:rgba(106,217,193,.14);border:1px solid var(--accent-line)}
+.sol-key{margin:0 0 10px;font-size:14px;color:var(--text)}
+.sol-key b{color:#fff;letter-spacing:.02em}
+.sol-body{margin:0;font-size:14px;line-height:1.68;color:var(--muted);white-space:pre-line}
+.sol-body b{color:var(--text);font-weight:600}
+.sol-body + .sol-body{margin-top:10px}
+details.sol-more{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+details.sol-more summary{cursor:pointer;font-size:12.5px;font-weight:600;color:var(--accent);list-style:none}
+details.sol-more summary::-webkit-details-marker{display:none}
+details.sol-more summary::before{content:"+ ";font-weight:700}
+details.sol-more[open] summary::before{content:"– "}
+details.sol-more p{margin:8px 0 0;font-size:13.5px;color:var(--muted);line-height:1.65}
+.essay-note{margin:0 0 16px;font-size:13px;color:var(--faint);border-left:2px solid var(--accent-line);padding-left:12px}
+.guide[hidden]{display:none}
+.guide{margin-top:18px;display:grid;gap:14px;animation:rise .24s var(--ease) both}
+.guide-part{border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.025);padding:15px 17px}
+.guide-part h3{margin:0 0 7px;font-size:13.5px;font-weight:700;color:var(--accent);letter-spacing:.01em}
+.guide-part p{margin:0;font-size:14px;color:var(--muted);line-height:1.7;white-space:pre-line}
+.guide-part p + p{margin-top:8px}
+.guide-part .eq{display:block;margin:8px 0;padding:9px 12px;border-radius:9px;background:rgba(0,0,0,.28);border:1px solid var(--line);color:var(--text);font-size:14px;overflow-x:auto}
+.ex-nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(10,12,17,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--line)}
+.ex-nav-inner{width:100%;max-width:820px;margin:0 auto;padding:12px clamp(16px,4vw,28px);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.nav-btn{font:inherit;font-size:13.5px;font-weight:600;display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border-radius:11px;border:1px solid var(--line-strong);background:var(--surface-2);color:var(--text);cursor:pointer;transition:transform .14s var(--ease),border-color .18s var(--ease),opacity .18s var(--ease)}
+.nav-btn:hover{border-color:rgba(255,255,255,.24)}
+.nav-btn:active{transform:scale(.98)}
+.nav-btn[disabled]{opacity:.35;cursor:not-allowed;transform:none}
+.nav-btn--next{background:var(--surface-3)}
+.nav-count{font-size:12px;color:var(--faint);font-variant-numeric:tabular-nums}
+.foot{padding:26px 0 10px;color:var(--faint);font-size:12.5px;border-top:1px solid var(--line);margin-top:28px}
+.foot a{color:var(--muted)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (max-width:640px){
+  .q-text{font-size:15.5px}
+  .opt{font-size:14px;padding:12px}
+  .acts .btn{flex:1 1 auto}
+  .nav-count{display:none}
+  .ex-nav-inner{padding:10px clamp(14px,4vw,20px)}
+}
+@media (hover:hover) and (pointer:fine){
+  .q-card{transition:border-color .2s var(--ease)}
+  .q-card:hover{border-color:var(--line-strong)}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+<script src="../../../assets/bakhi/bk-bkt.js?v=9.6.0" data-bkt-head="1"></script>
+<!-- Bá Khí static favicon — assets/bakhi/favicon.svg -->
+<link rel="icon" type="image/svg+xml" href="../../../assets/bakhi/favicon.svg" sizes="any" data-bk-favicon="1">
+<link rel="icon" type="image/png" sizes="32x32" href="../../../assets/bakhi/favicon-32x32.png" data-bk-favicon="1">
+<link rel="icon" type="image/png" sizes="192x192" href="../../../assets/bakhi/favicon-192x192.png" data-bk-favicon="1">
+<link rel="icon" href="../../../assets/bakhi/favicon.ico" sizes="16x16 32x32 48x48" data-bk-favicon="1">
+<link rel="apple-touch-icon" sizes="180x180" href="../../../assets/bakhi/apple-touch-icon.png" data-bk-favicon="1">
+</head>
+<body>
+<div class="wrap">
+  <header class="ex-top">
+    <a class="back" href="indexhoa.html"><span aria-hidden="true">←</span> Danh sách đề</a>
+    <span class="crumb">Hóa học 11 · Ôn tập học kỳ I</span>
+  </header>
+
+  <div class="ex-head">
+    <p class="lesson-line">Bài 5</p>
+    <h1>Ammonia. Muối ammonium</h1>
+    <p class="lead">Đề 1 · 47 câu trắc nghiệm và tự luận. Làm từng câu, kiểm tra đáp án khi bạn đã sẵn sàng. Không giới hạn thời gian.</p>
+    <div class="bar" role="progressbar" aria-label="Tiến độ làm bài" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="bar"><span class="bar-fill" id="barFill"></span></div>
+    <div class="meter"><span id="qIndex">Câu 1/47</span><span><b id="answeredCount">0</b> đã làm</span></div>
+    <div class="chips" id="chips" role="tablist" aria-label="Danh sách câu hỏi"></div>
+  </div>
+
+  <main>
+    <div class="stage" id="stage"></div>
+    <p class="foot">Nguồn câu hỏi: tài liệu ôn tập Bài 5 (Ammonia và muối ammonium). <a href="indexhoa.html">Quay lại danh sách đề</a>.</p>
+  </main>
+</div>
+
+<nav class="ex-nav" aria-label="Điều hướng câu hỏi">
+  <div class="ex-nav-inner">
+    <button type="button" class="nav-btn" id="prevBtn"><span aria-hidden="true">←</span> Câu trước</button>
+    <span class="nav-count"><b id="navCount">1</b>/47</span>
+    <button type="button" class="nav-btn nav-btn--next" id="nextBtn">Câu sau <span aria-hidden="true">→</span></button>
+  </div>
+</nav>
+
+<!-- Bá Khí Learning Platform (chỉ thêm thẻ script, không sửa nội dung) -->
+<script src="../../../assets/bakhi/bk-core.js" defer></script>
+<script src="../../../assets/bakhi/bk-supabase.config.js?v=9.6.0" defer></script>
+<script src="../../../assets/bakhi/bk-cache.js?v=9.6.0" defer></script>
+<script src="../../../assets/bakhi/bk-cloud.js?v=9.6.0" data-bk-notify-only="1" defer></script>
+<script src="../../../assets/bakhi/bk-gamification.js?v=9.6.0" defer></script>
+
+<!-- assets/bakhi/shell — avatar tài khoản dùng chung -->
+<script src="../../../assets/bakhi/bk-version.js?v=9.6.0" defer></script>
+<script src="../../../assets/bakhi/bk-profile.js?v=9.6.0" defer></script>
+<script src="../../../assets/bakhi/bk-badges.js?v=9.6.0" defer></script>
+    <script src="../../../assets/bakhi/bk-roles.js?v=9.6.0" defer></script>
+<script src="../../../assets/bakhi/bk-shell.js?v=9.6.0" defer></script>
+<script src="../../../assets/bakhi/bk-report.js" defer></script>
+    <link rel="stylesheet" href="../../../assets/bakhi/bk-readme.css?v=9.6.0">
+    <script src="../../../assets/bakhi/bk-readme.js?v=9.6.0" defer></script>
+    <script src="../../../assets/bakhi/bk-motion.js?v=9.6.0" defer></script>
+    <link rel="stylesheet" href="../../../assets/bakhi/bk-cursor.css?v=9.6.0">
+    <script src="../../../assets/bakhi/bk-cursor.js?v=9.6.0" defer></script>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ===== Dữ liệu câu hỏi (tách khỏi phần render) ===== */
+  var QUESTIONS = [
+    {
+      type: 'mcq',
+      prompt: 'Công thức phân tử của ammonia là',
+      options: ['NH₂', 'NH₅', 'NH₃', 'NH₄'],
+      answer: 2,
+      solution: 'Ammonia gồm 1 nguyên tử nitrogen liên kết với 3 nguyên tử hydrogen, nên công thức phân tử là NH₃.'
+    },
+    {
+      type: 'mcq',
+      prompt: 'Trong ammonia, nitrogen có số oxi hóa là',
+      options: ['+3', '−3', '+4', '+5'],
+      answer: 1,
+      solution: 'Trong NH₃, hydrogen có số oxi hóa +1. Tổng số oxi hóa bằng 0 nên x + 3.(+1) = 0 → x = −3.'
+    },
+    {
+      type: 'mcq',
+      prompt: 'Ammonia là một nguyên liệu hóa học quan trọng. Phát biểu nào sau đây về tính chất của khí ammonia là sai?',
+      options: ['Không màu', 'Dễ hóa lỏng', 'Tan nhiều trong nước', 'Không mùi'],
+      answer: 3,
+      solution: 'Ammonia là khí không màu nhưng có mùi khai rất đặc trưng, nên phát biểu “không mùi” là sai. Khí NH₃ dễ hóa lỏng và tan rất nhiều trong nước.'
+    },
+    {
+      type: 'mcq',
+      prompt: 'Phát biểu không đúng là',
+      options: [
+        'Trong điều kiện thường, NH₃ là khí không màu, mùi khai.',
+        'Khí NH₃ nhẹ hơn không khí.',
+        'Phân tử NH₃ chứa các liên kết cộng hóa trị không phân cực.',
+        'Khí NH₃ tan nhiều trong nước.'
+      ],
+      answer: 2,
+      solution: 'Liên kết N–H là liên kết cộng hóa trị <b>có cực</b> vì nitrogen có độ âm điện lớn hơn hydrogen, cặp electron dùng chung lệch về phía N. Vì vậy phát biểu về liên kết không phân cực là sai.'
+    },
+    {
+      type: 'mcq',
+      prompt: 'Khí ammonia làm giấy quỳ tím ẩm',
+      options: ['Chuyển thành màu đỏ', 'Chuyển thành màu xanh', 'Không đổi màu', 'Mất màu'],
+      answer: 1,
+      solution: 'NH₃ tan trong nước tạo môi trường base yếu: NH₃ + H₂O ⇌ NH₄⁺ + OH⁻. Ion OH⁻ làm quỳ tím ẩm chuyển sang màu xanh.'
+    },
+    {
+      type: 'mcq',
+      prompt: 'Ammonia (NH₃) tan nhiều trong nước do',
+      options: [
+        'NH₃ nhẹ hơn không khí.',
+        'NH₃ là phân tử không phân cực.',
+        'Phân tử NH₃ phân cực, có khả năng tạo liên kết hydrogen với nước.',
+        'NH₃ tồn tại ở trạng thái khí.'
+      ],
+      answer: 2,
+      solution: 'Phân tử NH₃ phân cực và nguyên tử N còn cặp electron tự do nên tạo được liên kết hydrogen với các phân tử nước, nhờ đó NH₃ tan rất nhiều trong nước (khoảng 700 thể tích khí trong 1 thể tích nước ở điều kiện thường).'
+    },
+    {
+      type: 'mcq',
+      prompt: 'Phân tử ammonia có dạng hình học là',
+      options: ['Chóp tam giác', 'Chữ T', 'Chóp tứ giác', 'Tam giác đều'],
+      answer: 0,
+      solution: 'Nguyên tử N ở đỉnh, ba nguyên tử H tạo thành mặt đáy tam giác, còn một cặp electron tự do trên N. Phân tử NH₃ có dạng hình chóp tam giác.'
+    },
+    {
+      type: 'mcq',
+      prompt: 'Tiến hành thí nghiệm theo các bước sau:\nBước 1: Nạp đầy khí ammonia vào bình thủy tinh trong suốt, đậy bình bằng nút cao su có ống thủy tinh vuốt nhọn xuyên qua.\nBước 2: Nhúng đầu ống thủy tinh vào một chậu thủy tinh chứa nước có pha thêm dung dịch phenolphthalein.\nCho các phát biểu sau:\n(1) Ở bước 2, một lát sau nước trong chậu phun vào bình thành những tia có màu hồng.\n(2) Phenolphthalein chuyển sang màu hồng, chứng tỏ dung dịch thu được có tính acid.\n(3) Khí ammonia tan nhiều trong nước, làm giảm áp suất trong bình và nước bị hút vào bình.\n(4) Nếu thay khí NH₃ bằng khí HCl thì hiện tượng thu được ở bước hai xảy ra tương tự.\n(5) Thí nghiệm này chứng minh ammonia là một chất có tính khử mạnh.\nSố phát biểu đúng là',
+      options: ['3', '5', '2', '4'],
+      answer: 0,
+      solution: 'Đúng: (1), (3), (4). Sai: (2) và (5).\n(1) Đúng — NH₃ tan mạnh làm áp suất trong bình giảm, nước bị hút vào thành tia; dung dịch có tính base nên phenolphthalein hóa hồng.\n(2) Sai — phenolphthalein hóa hồng chứng tỏ môi trường base, không phải acid.\n(3) Đúng — đây chính là nguyên nhân nước phun vào bình.\n(4) Đúng về hiện tượng nước phun vào bình, vì HCl cũng tan rất nhiều trong nước; chỉ khác là dung dịch HCl không làm phenolphthalein hóa hồng.\n(5) Sai — thí nghiệm chứng minh tính tan và tính base, không liên quan tính khử.\nVậy có 3 phát biểu đúng.'
+    },
+    {
+      type: 'mcq',
+      prompt: 'Tính base của NH₃ do',
+      options: [
+        'Trên N còn cặp electron tự do.',
+        'Phân tử có 3 liên kết cộng hóa trị phân cực.',
+        'NH₃ tan được nhiều trong nước.',
+        'NH₃ tác dụng với nước tạo NH₄OH.'
+      ],
+      answer: 0,
+      solution: 'Nguyên tử nitrogen trong NH₃ còn một cặp electron tự do, có thể nhận proton (H⁺) từ acid hoặc từ nước. Đó là nguồn gốc tính base của ammonia.'
+    },
+    {
+      type: 'mcq',
+      prompt: 'Dung dịch ammonia trong nước có chứa thành phần chất tan là',
+      options: ['NH₄⁺, NH₃', 'NH₄⁺, NH₃, H⁺', 'NH₃, OH⁻', 'NH₄⁺, NH₃, OH⁻'],
+      answer: 3,
+      solution: 'Trong nước có cân bằng NH₃ + H₂O ⇌ NH₄⁺ + OH⁻ (chuyển dịch mạnh về bên trái). Vì vậy dung dịch chứa đồng thời NH₃ chưa phản ứng, NH₄⁺ và OH⁻.'
+    },
+    {
+      type: 'mcq',
+      prompt: 'Hiện tượng xảy ra khi cho giấy quỳ khô vào bình đựng khí ammonia là',
+      options: ['Giấy quỳ chuyển sang màu đỏ', 'Giấy quỳ chuyển sang màu xanh', 'Giấy quỳ mất màu', 'Giấy quỳ không chuyển màu'],
+      answer: 3,
+      solution: 'Quỳ chỉ đổi màu trong môi trường nước (dung dịch). Giấy quỳ khô không có nước nên NH₃ khô không tạo được OH⁻ và giấy quỳ không chuyển màu.'
+    },
+    {
+      type: 'mcq',
+      prompt: 'Tính chất hóa học của NH₃ là',
+      options: ['Tính base mạnh, tính khử', 'Tính base yếu, tính oxi hóa', 'Tính khử mạnh, tính base yếu', 'Tính base mạnh, tính oxi hóa'],
+      answer: 2,
+      solution: 'NH₃ có tính base yếu (dung dịch làm quỳ hóa xanh nhưng không mạnh như NaOH) và thể hiện tính khử khi tác dụng với các chất oxi hóa mạnh như O₂, Cl₂, CuO.'
+    },
+    {
+      type: 'mcq',
+      prompt: 'Cặp dung dịch nào dưới đây có thể tác dụng với dung dịch NH₃?',
+      options: ['HCl, NaCl', 'KNO₃, H₂SO₄', 'Fe(NO₃)₃, AlCl₃', 'Ba(NO₃)₂, HNO₃'],
+      answer: 2,
+      solution: 'Fe(NO₃)₃ và AlCl₃ đều tác dụng với NH₃: ion Fe³⁺, Al³⁺ tạo kết tủa hiđroxit (không tan trong NH₃ dư). Ở các phương án khác, NaCl, KNO₃, Ba(NO₃)₂ không phản ứng với NH₃.'
+    },
+    {
+      type: 'mcq',
+      prompt: 'Cho từ từ dung dịch NH₃ đến dư vào dung dịch chứa chất nào sau đây thu được kết tủa?',
+      options: ['AlCl₃', 'H₂SO₄', 'HCl', 'NaCl'],
+      answer: 0,
+      solution: 'NH₃ + H₂O tạo OH⁻, kết tủa Al(OH)₃ hình thành: AlCl₃ + 3NH₃ + 3H₂O → Al(OH)₃↓ + 3NH₄Cl. Al(OH)₃ không tan trong NH₃ dư nên kết tủa vẫn còn. Các chất còn lại chỉ tạo dung dịch hoặc không phản ứng.'
+    },
+    {
+      type: 'mcq',
+      prompt: 'Trong phản ứng 4NH₃ + 5O₂ → 4NO + 6H₂O, NH₃ đóng vai trò là',
+      options: ['Chất khử', 'Acid', 'Chất oxi hóa', 'Base'],
+      answer: 0,
+      solution: 'Số oxi hóa của N tăng từ −3 (trong NH₃) lên +2 (trong NO), tức NH₃ nhường electron. Chất nhường electron là chất khử.'
+    },
+    {
+      type: 'mcq',
+      prompt: 'Trong phản ứng tổng hợp NH₃ từ N₂ và H₂, người ta sử dụng chất xúc tác là',
+      options: ['Aluminium', 'Iron', 'Platinum', 'Nickel'],
+      answer: 1,
+      solution: 'Quy trình Haber–Bosch dùng xúc tác bột sắt (Fe), có thêm Al₂O₃ và K₂O làm chất trợ xúc tác.'
+    },
+    {
+      type: 'mcq',
+      prompt: 'Lấy 2 đũa thủy tinh, một đũa nhúng vào bình đựng dung dịch HCl đặc và một đũa nhúng vào bình đựng dung dịch NH₃ đặc. Sau đó đưa 2 đũa lại gần nhau thì thấy xuất hiện',
+      options: ['Khói màu trắng', 'Khói màu tím', 'Khói màu nâu', 'Khói màu vàng'],
+      answer: 0,
+      solution: 'NH₃ (khí) + HCl (khí) → NH₄Cl, muối tạo thành ở dạng hạt rất nhỏ lơ lửng nên xuất hiện “khói” trắng.'
+    },
+    {
+      type: 'mcq',
+      prompt: 'Phương trình hóa học nào sau đây sai?',
+      options: [
+        'NH₄NO₃ → 2NH₃ + HNO₃.',
+        'NH₄Cl → NH₃ + HCl.',
+        '(NH₄)₂CO₃ → 2NH₃ + CO₂ + H₂O.',
+        'NH₄HCO₃ → NH₃ + CO₂ + H₂O.'
+      ],
+      answer: 0,
+      solution: 'NH₄NO₃ nhiệt phân không cho NH₃ và HNO₃ mà cho N₂O và hơi nước: NH₄NO₃ → N₂O + 2H₂O. Ba phương trình còn lại đều đúng.'
+    },
+    {
+      type: 'mcq',
+      prompt: 'Dãy gồm các chất đều phản ứng được với NH₃ là',
+      options: [
+        'HCl (dd hoặc khí), O₂ (t°), AlCl₃ (dd).',
+        'H₂SO₄ (dd), H₂S, NaOH (dd).',
+        'HCl (dd), FeCl₃ (dd), Na₂CO₃ (dd).',
+        'HNO₃ (dd), H₂SO₄ (dd), Na₂O.'
+      ],
+      answer: 0,
+      solution: 'NH₃ phản ứng với acid (HCl), với O₂ khi đun nóng (tính khử) và với muối của kim loại tạo kết tủa hiđroxit (AlCl₃). NaOH không phản ứng với NH₃, Na₂CO₃ cũng không.'
+    },
+    {
+      type: 'mcq',
+      prompt: 'Có thể dùng chất nào sau đây để làm khô khí ammonia?',
+      options: ['Dung dịch H₂SO₄ đặc', 'P₂O₅ khan', 'MgO khan', 'CaO khan'],
+      answer: 3,
+      solution: 'Không dùng chất có tính acid (H₂SO₄, P₂O₅) vì chúng hấp thụ NH₃ thành muối ammonium. CaO khan là oxide base, không phản ứng với NH₃ nên dùng được để làm khô.'
+    },
+    {
+      type: 'mcq',
+      prompt: 'Các phản ứng NH₃ + HCl → NH₄Cl; NH₃ + HNO₃ → NH₄NO₃; 2NH₃ + H₂SO₄ → (NH₄)₂SO₄ thể hiện tính chất hóa học nào của ammonia?',
+      options: ['Tính khử mạnh', 'Tính acid', 'Tính oxi hóa', 'Tính base'],
+      answer: 3,
+      solution: 'NH₃ nhận proton (H⁺) của acid để tạo muối ammonium — đó là tính base. Không có sự thay đổi số oxi hóa nên không phải tính khử hay tính oxi hóa.'
+    },
+    {
+      type: 'mcq',
+      prompt: 'Ammonia đóng vai trò chất khử khi tác dụng với chất nào sau đây?',
+      options: ['H₂O', 'HCl', 'H₃PO₄', 'O₂ (Pt, t°)'],
+      answer: 3,
+      solution: 'Chỉ khi tác dụng với O₂ (có Pt, đun nóng) thì N trong NH₃ mới tăng số oxi hóa từ −3 lên +2 trong NO, tức NH₃ bị oxi hóa và đóng vai trò chất khử. Với H₂O, HCl, H₃PO₄ thì NH₃ chỉ thể hiện tính base.'
+    },
+    {
+      type: 'mcq',
+      prompt: 'Khi so sánh phân tử ammonia với ion ammonium, nhận định nào sau đây là đúng?',
+      options: [
+        'Đều chứa liên kết ion.',
+        'Đều có tính acid yếu trong nước.',
+        'Đều có tính base yếu trong nước.',
+        'Đều chứa nguyên tử N có số oxi hóa là −3.'
+      ],
+      answer: 3,
+      solution: 'Trong cả NH₃ và NH₄⁺, nitrogen đều có số oxi hóa −3 (H là +1). NH₃ có tính base, NH₄⁺ có tính acid yếu; cả hai đều chỉ chứa liên kết cộng hóa trị.'
+    },
+    {
+      type: 'mcq',
+      prompt: 'Cho 2,8 gam N₂ tác dụng 0,8 gam H₂. Biết hiệu suất phản ứng đạt 20%, thể tích của NH₃ thu được sau phản ứng (đkc) có giá trị gần nhất là',
+      options: ['1,24 lít', '0,992 lít', '0,744 lít', '1,487 lít'],
+      answer: 1,
+      solution: 'n(N₂) = 2,8/28 = 0,1 mol; n(H₂) = 0,8/2 = 0,4 mol.\nTheo tỉ lệ 1 : 3, cần 0,3 mol H₂ cho 0,1 mol N₂ → H₂ dư, N₂ phản ứng hết.\nN₂ + 3H₂ ⇌ 2NH₃ → n(NH₃) lí thuyết = 0,2 mol.\nThực tế: 0,2 × 20% = 0,04 mol → V = 0,04 × 24,79 ≈ 0,992 lít.'
+    },
+    {
+      type: 'mcq',
+      prompt: 'Cho 11,2 gam N₂ tác dụng 3 gam H₂, thu được 42,143 lít hỗn hợp khí (đkc). Hiệu suất của phản ứng là',
+      options: ['20%', '30%', '40%', '25%'],
+      answer: 3,
+      solution: 'n(N₂) = 0,4 mol; n(H₂) = 1,5 mol → H₂ dư, N₂ là chất giới hạn.\nHỗn hợp ban đầu: 1,9 mol. Hỗn hợp sau: 42,143/24,79 = 1,7 mol.\nCứ 1 mol N₂ phản ứng thì số mol khí giảm 2 mol (4 → 2). Giảm 0,2 mol → n(N₂) phản ứng = 0,1 mol.\nH = 0,1/0,4 = 25%.'
+    },
+    {
+      type: 'mcq',
+      prompt: 'Cho 6,72 lít N₂ tác dụng với 11,2 lít H₂, thu được 14,874 lít hỗn hợp khí. Hiệu suất của phản ứng là (các thể tích khí đo ở đkc)',
+      options: ['30%', '40%', '50%', '60%'],
+      answer: 1,
+      solution: 'n(N₂) = 6,72/24,79 ≈ 0,2711 mol; n(H₂) = 11,2/24,79 ≈ 0,4518 mol.\nH₂ là chất giới hạn (0,4518/3 ≈ 0,1506 < 0,2711).\nHỗn hợp sau: 14,874/24,79 = 0,6 mol; ban đầu 0,7229 mol → giảm 0,1229 mol → n(N₂) phản ứng ≈ 0,0614 mol.\nH = 0,0614/0,1506 ≈ 40,8% → gần nhất 40%.'
+    },
+    {
+      type: 'mcq',
+      prompt: 'Chất nào dưới đây là muối ammonium?',
+      options: ['NaNO₃', 'NH₄Cl', 'NH₃', 'NO'],
+      answer: 1,
+      solution: 'Muối ammonium là hợp chất chứa ion NH₄⁺. NH₄Cl gồm NH₄⁺ và Cl⁻ nên là muối ammonium.'
+    },
+    {
+      type: 'mcq',
+      prompt: 'Để nhận ra sự có mặt của ion ammonium có thể dùng hóa chất nào dưới đây?',
+      options: ['HCl', 'H₂SO₄', 'NaNO₃', 'NaOH'],
+      answer: 3,
+      solution: 'Dùng dung dịch kiềm (NaOH) và đun nóng: NH₄⁺ + OH⁻ → NH₃↑ + H₂O. Khí NH₃ có mùi khai và làm xanh quỳ tím ẩm. HCl, H₂SO₄, NaNO₃ không cho hiện tượng này.'
+    },
+    {
+      type: 'mcq',
+      prompt: 'Cho từ từ dung dịch NH₄Cl vào dung dịch NaOH, đun nóng nhẹ. Hiện tượng xảy ra là',
+      options: ['Có kết tủa trắng', 'Không có hiện tượng', 'Có khí mùi khai bay lên và kết tủa trắng', 'Có khí mùi khai bay lên'],
+      answer: 3,
+      solution: 'NH₄Cl + NaOH → NaCl + NH₃↑ + H₂O. Sản phẩm đều tan nên chỉ có khí NH₃ (mùi khai) thoát ra, không tạo kết tủa.'
+    },
+    {
+      type: 'mcq',
+      prompt: 'Phát biểu nào không đúng?',
+      options: [
+        'Hầu hết các muối ammonium đều dễ tan trong nước.',
+        'Hầu hết các muối ammonium khi tan trong nước đều điện li hoàn toàn thành ion.',
+        'Dưới tác dụng của nhiệt, muối ammonium phân hủy luôn tạo sản phẩm là ammonia và acid.',
+        'Để nhận biết sự có mặt của ion ammonium, có thể dùng dung dịch NaOH và quỳ tím ẩm.'
+      ],
+      answer: 2,
+      solution: 'Không phải mọi muối ammonium đều cho NH₃ và acid khi nhiệt phân. Ví dụ NH₄NO₃ → N₂O + 2H₂O, (NH₄)₂CO₃ → 2NH₃ + CO₂ + H₂O. Ba phát biểu còn lại đều đúng.'
+    },
+    {
+      type: 'mcq',
+      prompt: 'Khi nói về muối ammonium, phát biểu không đúng là',
+      options: [
+        'Muối ammonium dễ tan trong nước.',
+        'Muối ammonium trong nước là chất điện li mạnh.',
+        'Muối ammonium kém bền với nhiệt.',
+        'Dung dịch muối ammonium có tính base.'
+      ],
+      answer: 3,
+      solution: 'Ion NH₄⁺ là acid yếu (NH₄⁺ ⇌ NH₃ + H⁺) nên dung dịch muối ammonium có môi trường acid, không phải base.'
+    },
+    {
+      type: 'mcq',
+      prompt: 'Chất nào dưới đây nhiệt phân không thu được khí NH₃?',
+      options: ['NH₄Cl', 'NH₄HCO₃', '(NH₄)₂CO₃', 'NH₄NO₃'],
+      answer: 3,
+      solution: 'NH₄NO₃ → N₂O + 2H₂O, không sinh ra NH₃. Ba chất còn lại khi nhiệt phân đều giải phóng NH₃.'
+    },
+    {
+      type: 'mcq',
+      prompt: 'Khi cho dung dịch NaOH vào dung dịch NH₄Cl, đun nóng thì thấy thoát ra',
+      options: [
+        'Một chất khí màu lục nhạt.',
+        'Một chất khí không màu, mùi khai, làm xanh giấy quỳ tím ẩm.',
+        'Một chất khí màu nâu đỏ, làm xanh giấy quỳ tím ẩm.',
+        'Chất khí không màu, không mùi.'
+      ],
+      answer: 1,
+      solution: 'NH₄Cl + NaOH → NaCl + NH₃↑ + H₂O. Khí NH₃ không màu, có mùi khai, làm xanh quỳ tím ẩm.'
+    },
+    {
+      type: 'mcq',
+      prompt: 'Nhiệt phân hoàn toàn m gam NH₄NO₃, thu được 4,958 lít khí (đkc). Giá trị của m là',
+      options: ['8', '12', '16', '18'],
+      answer: 2,
+      solution: 'NH₄NO₃ → N₂O + 2H₂O. Khí thu được là N₂O: n = 4,958/24,79 = 0,2 mol.\nTheo phương trình n(NH₄NO₃) = 0,2 mol → m = 0,2 × 80 = 16 gam.'
+    },
+    {
+      type: 'mcq',
+      prompt: 'Nhiệt phân hoàn toàn hỗn hợp muối NH₄HCO₃ và (NH₄)₂CO₃, thu được hỗn hợp khí và hơi trong đó CO₂ chiếm 30% về thể tích. Tỉ lệ số mol tương ứng của NH₄HCO₃ và (NH₄)₂CO₃ là',
+      options: ['3 : 1', '1 : 2', '2 : 1', '1 : 1'],
+      answer: 2,
+      solution: 'Gọi a, b là số mol NH₄HCO₃ và (NH₄)₂CO₃.\nNH₄HCO₃ → NH₃ + CO₂ + H₂O (3 mol khí và hơi); (NH₄)₂CO₃ → 2NH₃ + CO₂ + H₂O (4 mol).\nCO₂: a + b; tổng khí và hơi: 3a + 4b.\nTheo đề: (a + b)/(3a + 4b) = 0,3 → a + b = 0,9a + 1,2b → 0,1a = 0,2b → a : b = 2 : 1.'
+    },
+    {
+      type: 'mcq',
+      prompt: 'Có thể nhận biết muối ammonium bằng cách cho muối tác dụng với dung dịch kiềm, thấy thoát ra một chất khí. Chất khí đó là',
+      options: ['NH₃', 'H₂', 'NO₂', 'NO'],
+      answer: 0,
+      solution: 'Ion NH₄⁺ tác dụng với OH⁻ khi đun nóng giải phóng khí NH₃: NH₄⁺ + OH⁻ → NH₃↑ + H₂O.'
+    },
+    {
+      type: 'essay',
+      prompt: 'Trong công nghiệp, ammonia được sản xuất dựa vào phản ứng thuận nghịch giữa nitrogen và hydrogen trong thiết bị kín.\na) Khi phản ứng đạt trạng thái cân bằng thì trong thiết bị sẽ có các khí nào?\nb) Hãy tìm hiểu về nhiệt độ hóa lỏng của mỗi khí có trong thiết bị. Từ đó cho biết, nếu giữ nguyên áp suất và làm lạnh thiết bị thì khí nào sẽ hóa lỏng đầu tiên.',
+      guide: [
+        {
+          title: 'a) Các khí có trong thiết bị khi đạt cân bằng',
+          body: 'Phản ứng N₂(g) + 3H₂(g) ⇌ 2NH₃(g) là phản ứng thuận nghịch, nên khi đạt cân bằng trong thiết bị có đồng thời: N₂, H₂ (thường còn dư vì hiệu suất mỗi lượt chỉ khoảng 25–30%) và NH₃. Ngoài ra có thể có một lượng nhỏ tạp khí của nguyên liệu, nhưng về mặt lí thuyết chỉ cần kể ba khí trên.'
+        },
+        {
+          title: 'b) So sánh nhiệt độ hóa lỏng và kết luận',
+          body: 'Nhiệt độ sôi (tức nhiệt độ hóa lỏng ở áp suất thường) xấp xỉ: NH₃ −33,3 °C; N₂ −195,8 °C; H₂ −252,9 °C.\nKhí có nhiệt độ hóa lỏng cao nhất sẽ hóa lỏng trước khi làm lạnh. Vì vậy khi giữ nguyên áp suất và hạ nhiệt độ, NH₃ hóa lỏng đầu tiên, sau đó mới đến N₂ và cuối cùng là H₂.\nĐây cũng chính là cơ sở để tách NH₃ ra khỏi hỗn hợp sau phản ứng: chỉ cần hóa lỏng NH₃, còn N₂ và H₂ được tái sử dụng.'
+        },
+        {
+          title: 'Lưu ý khi trình bày',
+          body: 'Cần nêu rõ phản ứng thuận nghịch nên chất phản ứng luôn còn lại; so sánh nhiệt độ hóa lỏng theo đúng thứ tự và giải thích nguyên nhân bằng độ mạnh tương tác giữa các phân tử (NH₃ phân cực, tạo liên kết hydrogen nên dễ hóa lỏng nhất).'
+        }
+      ]
+    },
+    {
+      type: 'essay',
+      prompt: 'Trong quá trình Haber–Bosch, ammonia được sản xuất theo phương trình: N₂(g) + 3H₂(g) ⇌ 2NH₃(g), ΔᵣH°₂₉₈ = −92 kJ.\na) Sử dụng nguyên lí Le Chatelier cho biết hiệu suất tổng hợp ammonia sẽ thay đổi như thế nào khi tăng áp suất của hệ cân bằng này ở nhiệt độ không đổi.\nb) Nêu lí do tại sao trong ngành công nghiệp sử dụng áp suất 200 bar mặc dù hiệu suất tổng hợp ammonia cao hơn ở áp suất cao hơn.',
+      guide: [
+        {
+          title: 'a) Ảnh hưởng của áp suất',
+          body: 'Vế trái có 1 + 3 = 4 mol khí, vế phải có 2 mol khí. Tăng áp suất làm cân bằng chuyển dịch theo chiều giảm số mol khí, tức chiều thuận.\nKết luận: ở nhiệt độ không đổi, tăng áp suất làm hiệu suất tổng hợp NH₃ tăng.'
+        },
+        {
+          title: 'b) Vì sao công nghiệp dùng khoảng 200 bar',
+          body: 'Áp suất càng cao hiệu suất càng lớn, nhưng áp suất cao đòi hỏi thiết bị thành dày, vật liệu chịu áp tốt, máy nén công suất lớn và tiêu tốn nhiều năng lượng; nguy cơ rò rỉ, cháy nổ cũng tăng, chi phí vận hành và bảo dưỡng tăng mạnh.\nÁp suất khoảng 200 bar là mức dung hòa: hiệu suất đủ cao để sản xuất kinh tế mà thiết bị, năng lượng và an toàn vẫn trong giới hạn hợp lí. Đây là bài toán tối ưu kinh tế – kĩ thuật, không chỉ tối ưu hiệu suất.'
+        }
+      ]
+    },
+    {
+      type: 'essay',
+      prompt: 'Trong công nghiệp, ammonia được tổng hợp từ nitrogen và hydrogen theo phản ứng N₂(g) + 3H₂(g) ⇌ 2NH₃(g).\na) Biết nhiệt tạo thành của N₂(g), H₂(g) và NH₃(g) lần lượt là 0 kJ/mol, 0 kJ/mol và −45,9 kJ/mol. Tính ΔᵣH°₂₉₈ của phản ứng.\nb) Theo lí thuyết, để hiệu suất tổng hợp NH₃ tăng, cần thực hiện phản ứng ở điều kiện nhiệt độ, áp suất như thế nào? Vì sao?\nc) Thực tế, để sản xuất NH₃ người ta chọn nhiệt độ khoảng 450–500 °C, áp suất từ 200 bar và dùng xúc tác bột Fe trộn thêm Al₂O₃, K₂O. Giải thích lí do chọn những điều kiện trên.',
+      guide: [
+        {
+          title: 'a) Tính biến thiên enthalpy',
+          body: 'ΔᵣH°₂₉₈ = ΣΔfH°(sản phẩm) − ΣΔfH°(chất phản ứng)\n= 2 × (−45,9) − (0 + 3 × 0) = −91,8 kJ.',
+          eq: 'N₂(g) + 3H₂(g) → 2NH₃(g)    ΔᵣH°₂₉₈ = −91,8 kJ'
+        },
+        {
+          title: 'b) Điều kiện lí thuyết để tăng hiệu suất',
+          body: 'Phản ứng tỏa nhiệt (ΔH < 0) nên giảm nhiệt độ làm cân bằng chuyển dịch theo chiều thuận.\nVế trái 4 mol khí, vế phải 2 mol khí nên tăng áp suất cũng làm cân bằng chuyển dịch theo chiều thuận.\nTheo lí thuyết: nhiệt độ thấp và áp suất cao cho hiệu suất cao.'
+        },
+        {
+          title: 'c) Vì sao thực tế chọn 450–500 °C, 200 bar, xúc tác Fe',
+          body: 'Nhiệt độ: hạ quá thấp thì tốc độ phản ứng rất chậm, thời gian đạt cân bằng quá lâu. Khoảng 450–500 °C là mức dung hòa giữa hiệu suất và tốc độ, đồng thời phù hợp với độ bền hoạt tính của xúc tác sắt.\nÁp suất: tăng áp suất có lợi cho hiệu suất nhưng thiết bị và năng lượng nén tốn kém; 200 bar là mức kinh tế – kĩ thuật hợp lí.\nXúc tác: bột Fe làm tăng tốc độ phản ứng, giúp đạt cân bằng nhanh hơn; Al₂O₃ và K₂O là chất trợ xúc tác, giúp xúc tác bền và hoạt động tốt hơn. Xúc tác không làm thay đổi vị trí cân bằng, tức không làm tăng hiệu suất.'
+        }
+      ]
+    },
+    {
+      type: 'mcq',
+      prompt: 'Xét phản ứng thuận nghịch: N₂(g) + 3H₂(g) ⇌ 2NH₃(g). Trong một bình có thể tích 3 lít, tại 400 °C hỗn hợp tại thời điểm cân bằng có 0,0420 mol N₂, 0,516 mol H₂ và 0,0357 mol NH₃. Giá trị hằng số cân bằng Kc là',
+      options: ['0,202', '1,99', '16,0', '4,94'],
+      answer: 1,
+      solution: 'Nồng độ tại cân bằng: [N₂] = 0,0420/3 = 0,0140 M; [H₂] = 0,516/3 = 0,172 M; [NH₃] = 0,0357/3 = 0,0119 M.\nKc = [NH₃]²/([N₂].[H₂]³) = (0,0119)²/(0,0140 × 0,172³) ≈ 1,42.10⁻⁴ / 7,12.10⁻⁵ ≈ 1,99.'
+    },
+    {
+      type: 'mcq',
+      prompt: 'Cho phản ứng N₂(g) + 3H₂(g) ⇌ 2NH₃(g). Nếu ở trạng thái cân bằng nồng độ của NH₃ là 0,30 mol/L, nồng độ của N₂ là 0,5 mol/L và nồng độ của H₂ là 0,25 mol/L thì hằng số cân bằng của phản ứng là bao nhiêu?',
+      options: ['2,400', '0,416', '1,520', '0,086'],
+      answer: null,
+      solution: 'Kc = [NH₃]²/([N₂].[H₂]³) = (0,30)²/(0,5 × 0,25³) = 0,09/0,0078125 ≈ 11,5.\nVới số liệu đã cho, không có phương án nào trong đề khớp (0,086 chỉ là nghịch đảo của 11,5). Nhiều khả năng một số liệu đã bị sai lệch khi trích xuất đề gốc, nên hãy đối chiếu lại với bản chụp trước khi ghi đáp án. Cách làm chuẩn vẫn là: viết biểu thức Kc theo đúng hệ số phương trình rồi thay nồng độ.'
+    },
+    {
+      type: 'mcq',
+      prompt: 'Trong quá trình sản xuất ammonia, ammonia liên tục được hóa lỏng và loại bỏ khỏi bình phản ứng nhằm mục đích gì?',
+      options: [
+        'Để ammonia không bị bay hơi.',
+        'Làm giảm nồng độ của sản phẩm, từ đó tăng hiệu suất tổng hợp ammonia.',
+        'Để tránh lượng ammonia sản xuất ra nhiều gây tràn tại bình phản ứng.',
+        'Tránh ammonia để lâu bị hòa tan bởi không khí.'
+      ],
+      answer: 1,
+      solution: 'Giảm nồng độ NH₃ làm cân bằng chuyển dịch theo chiều thuận (chiều tạo NH₃), nhờ đó hiệu suất tổng hợp tăng. Đồng thời N₂, H₂ chưa phản ứng được tái sử dụng.'
+    },
+    {
+      type: 'mcq',
+      prompt: 'Khi tăng áp suất chung của phản ứng N₂(g) + 3H₂(g) ⇌ 2NH₃(g), cân bằng sẽ',
+      options: ['Không chuyển dịch', 'Chuyển dịch theo chiều nghịch', 'Chuyển dịch theo chiều thuận', 'Không xác định được'],
+      answer: 2,
+      solution: 'Tăng áp suất, cân bằng chuyển dịch theo chiều làm giảm số mol khí: 4 mol → 2 mol, tức chiều thuận.'
+    },
+    {
+      type: 'mcq',
+      prompt: 'Phản ứng N₂(g) + 3H₂(g) ⇌ 2NH₃(g) có ΔᵣH°₂₉₈ < 0. Cho một số yếu tố: (1) tăng áp suất, (2) tăng nhiệt độ, (3) tăng nồng độ N₂ và H₂, (4) tăng nồng độ NH₃. Số yếu tố làm tăng hiệu suất của phản ứng trên là',
+      options: ['1', '2', '3', '4'],
+      answer: 1,
+      solution: 'Có 2 yếu tố: (1) và (3).\n(1) Tăng áp suất → cân bằng chuyển dịch chiều thuận → tăng hiệu suất.\n(2) Phản ứng tỏa nhiệt nên tăng nhiệt độ làm cân bằng chuyển dịch chiều nghịch → giảm hiệu suất.\n(3) Tăng nồng độ chất phản ứng → chuyển dịch chiều thuận → tăng hiệu suất.\n(4) Tăng nồng độ sản phẩm → chuyển dịch chiều nghịch → giảm hiệu suất.'
+    },
+    {
+      type: 'mcq',
+      prompt: 'Cho phản ứng N₂(g) + 3H₂(g) ⇌ 2NH₃(g), ΔᵣH°₂₉₈ = −92 kJ. Hai biện pháp đều làm cân bằng chuyển dịch theo chiều thuận là',
+      options: [
+        'Tăng nhiệt độ và giảm áp suất.',
+        'Giảm nhiệt độ và giảm áp suất.',
+        'Giảm nhiệt độ và tăng áp suất.',
+        'Tăng nhiệt độ và tăng áp suất.'
+      ],
+      answer: 2,
+      solution: 'Phản ứng tỏa nhiệt nên giảm nhiệt độ làm cân bằng chuyển dịch chiều thuận. Phản ứng làm giảm số mol khí nên tăng áp suất cũng làm chuyển dịch chiều thuận. Vậy chọn giảm nhiệt độ và tăng áp suất.'
+    },
+    {
+      type: 'mcq',
+      prompt: 'Fe có thể được dùng làm chất xúc tác trong phản ứng điều chế NH₃ từ N₂ và H₂. Nhận xét nào sau đây là đúng khi nói về vai trò của Fe?',
+      options: [
+        'Làm tăng nồng độ các chất trong phản ứng.',
+        'Làm cân bằng chuyển dịch theo chiều thuận.',
+        'Làm tăng tốc độ phản ứng.',
+        'Làm tăng hiệu suất phản ứng.'
+      ],
+      answer: 2,
+      solution: 'Xúc tác làm giảm năng lượng hoạt hóa nên tăng tốc độ phản ứng, giúp hệ nhanh đạt cân bằng. Xúc tác không làm thay đổi vị trí cân bằng, do đó không làm tăng hiệu suất.'
+    },
+    {
+      type: 'mcq',
+      prompt: 'Cho cân bằng hóa học N₂(g) + 3H₂(g) ⇌ 2NH₃(g). Phản ứng thuận là phản ứng tỏa nhiệt. Cân bằng hóa học không bị chuyển dịch khi',
+      options: [
+        'Thay đổi áp suất của hệ.',
+        'Thay đổi nồng độ N₂.',
+        'Thay đổi nhiệt độ.',
+        'Thêm chất xúc tác Fe.'
+      ],
+      answer: 3,
+      solution: 'Chất xúc tác chỉ làm tăng tốc độ đạt cân bằng, không làm chuyển dịch cân bằng. Ba yếu tố còn lại đều làm cân bằng chuyển dịch theo nguyên lí Le Chatelier.'
+    }
+  ];
+
+  /* ===== Trạng thái làm bài ===== */
+  var picked = [];      // chỉ số phương án đã chọn
+  var checked = [];     // đã kiểm tra đáp án
+  var guideOpen = [];   // đề tự luận đã mở gợi ý
+  var current = 0;
+  var TOTAL = QUESTIONS.length;
+
+  var stage = document.getElementById('stage');
+  var barFill = document.getElementById('barFill');
+  var bar = document.getElementById('bar');
+  var qIndex = document.getElementById('qIndex');
+  var answeredCount = document.getElementById('answeredCount');
+  var navCount = document.getElementById('navCount');
+  var chips = document.getElementById('chips');
+  var prevBtn = document.getElementById('prevBtn');
+  var nextBtn = document.getElementById('nextBtn');
+
+  function el(tag, cls, html) {
+    var node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (html != null) node.innerHTML = html;
+    return node;
+  }
+
+  function isDone(i) {
+    return QUESTIONS[i].type === 'essay' ? !!guideOpen[i] : picked[i] != null;
+  }
+
+  function syncChrome() {
+    var done = 0;
+    for (var i = 0; i < TOTAL; i++) if (isDone(i)) done++;
+
+    qIndex.textContent = 'Câu ' + (current + 1) + '/' + TOTAL;
+    navCount.textContent = String(current + 1);
+    answeredCount.textContent = String(done);
+    var pct = Math.round((done / TOTAL) * 100);
+    barFill.style.width = pct + '%';
+    bar.setAttribute('aria-valuenow', String(pct));
+
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current === TOTAL - 1;
+
+    Array.prototype.forEach.call(chips.children, function (chip, i) {
+      chip.classList.toggle('is-answered', isDone(i));
+      chip.classList.toggle('is-current', i === current);
+      chip.setAttribute('aria-selected', i === current ? 'true' : 'false');
+    });
+  }
+
+  function buildChips() {
+    chips.innerHTML = '';
+    for (var i = 0; i < TOTAL; i++) {
+      var chip = el('button', 'chip', String(i + 1));
+      chip.type = 'button';
+      chip.setAttribute('role', 'tab');
+      chip.setAttribute('aria-label', 'Câu ' + (i + 1) + (QUESTIONS[i].type === 'essay' ? ' (tự luận)' : ''));
+      chip.dataset.index = String(i);
+      chips.appendChild(chip);
+    }
+    chips.addEventListener('click', function (ev) {
+      var target = ev.target.closest('.chip');
+      if (!target) return;
+      current = Number(target.dataset.index);
+      render();
+    });
+  }
+
+  function solutionBox(kind, badgeText, answerLine, bodyHtml, moreHtml) {
+    var box = el('div', 'solution is-' + kind);
+    var head = el('div', 'sol-head');
+    head.appendChild(el('span', 'sol-badge ' + kind, badgeText));
+    box.appendChild(head);
+    if (answerLine) box.appendChild(el('p', 'sol-key', answerLine));
+    box.appendChild(el('p', 'sol-body', bodyHtml));
+    if (moreHtml) {
+      var det = el('details', 'sol-more');
+      det.appendChild(el('summary', null, 'Vì sao các phương án khác sai?'));
+      det.appendChild(el('p', null, moreHtml));
+      box.appendChild(det);
+    }
+    return box;
+  }
+
+  function renderMcq(q, i) {
+    var card = el('section', 'q-card');
+    card.setAttribute('aria-labelledby', 'q-heading');
+
+    var meta = el('div', 'q-meta');
+    var idx = el('span', 'q-index');
+    idx.id = 'q-heading';
+    idx.textContent = 'Câu ' + (i + 1);
+    meta.appendChild(idx);
+    meta.appendChild(el('span', 'q-kind', 'Trắc nghiệm'));
+    card.appendChild(meta);
+
+    var text = el('p', 'q-text');
+    text.textContent = q.prompt;
+    card.appendChild(text);
+
+    var group = el('div', 'opts');
+    group.setAttribute('role', 'radiogroup');
+    group.setAttribute('aria-label', 'Chọn một đáp án');
+
+    q.options.forEach(function (optText, k) {
+      var letter = String.fromCharCode(65 + k);
+      var btn = el('button', 'opt');
+      btn.type = 'button';
+      btn.dataset.key = String(k);
+      btn.setAttribute('role', 'radio');
+      btn.appendChild(el('span', 'opt-key', letter));
+      btn.appendChild(el('span', null, optText));
+
+      if (picked[i] === k) btn.classList.add('is-picked');
+      btn.setAttribute('aria-checked', picked[i] === k ? 'true' : 'false');
+
+      if (checked[i]) {
+        btn.setAttribute('aria-disabled', 'true');
+        btn.tabIndex = -1;
+        if (q.answer === k) btn.classList.add('is-right');
+        else if (picked[i] === k) btn.classList.add('is-wrong');
+      }
+
+      btn.addEventListener('click', function () {
+        if (checked[i]) return;
+        picked[i] = k;
+        render();
+      });
+
+      group.appendChild(btn);
+    });
+    card.appendChild(group);
+
+    var acts = el('div', 'acts');
+    var check = el('button', 'btn btn--primary', 'Kiểm tra đáp án');
+    check.type = 'button';
+    check.disabled = picked[i] == null || !!checked[i];
+    check.addEventListener('click', function () {
+      checked[i] = true;
+      render();
+      var sol = document.querySelector('.solution');
+      if (sol) sol.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    });
+    acts.appendChild(check);
+
+    if (checked[i]) {
+      acts.appendChild(el('span', 'hint', 'Đáp án đã mở — bạn có thể xem lại lời giải bất cứ lúc nào.'));
+    } else {
+      acts.appendChild(el('span', 'hint', picked[i] == null ? 'Chọn một phương án để kiểm tra.' : 'Đã chọn phương án ' + String.fromCharCode(65 + picked[i]) + '.'));
+    }
+    card.appendChild(acts);
+
+    if (checked[i]) {
+      var correct = q.answer;
+      var isRight = correct != null && picked[i] === correct;
+      var kind = correct == null ? 'neutral' : (isRight ? 'ok' : 'bad');
+      var badge = correct == null ? 'Cần đối chiếu' : (isRight ? 'Chính xác' : 'Chưa đúng');
+      var answerLine = correct == null
+        ? '<b>Đáp án:</b> không có phương án nào khớp số liệu đã cho.'
+        : '<b>Đáp án đúng:</b> ' + String.fromCharCode(65 + correct) + '. ' + q.options[correct]
+          + (isRight ? '' : ' — bạn chọn ' + String.fromCharCode(65 + picked[i]) + '.');
+      card.appendChild(solutionBox(kind, badge, answerLine, q.solution, null));
+    }
+
+    return card;
+  }
+
+  function renderEssay(q, i) {
+    var card = el('section', 'q-card');
+
+    var meta = el('div', 'q-meta');
+    var idx = el('span', 'q-index');
+    idx.textContent = 'Câu ' + (i + 1);
+    meta.appendChild(idx);
+    meta.appendChild(el('span', 'q-kind', 'Tự luận'));
+    card.appendChild(meta);
+
+    var text = el('p', 'q-text');
+    text.textContent = q.prompt;
+    card.appendChild(text);
+
+    card.appendChild(el('p', 'essay-note', 'Câu tự luận không có đáp án duy nhất. Gợi ý dưới đây nêu các ý chính, cách lập luận và phương trình cần có — bạn tự trình bày theo cách hiểu của mình.'));
+
+    var acts = el('div', 'acts');
+    var toggle = el('button', 'btn btn--primary');
+    toggle.type = 'button';
+    toggle.textContent = guideOpen[i] ? 'Ẩn gợi ý trả lời' : 'Xem gợi ý trả lời';
+    toggle.setAttribute('aria-expanded', guideOpen[i] ? 'true' : 'false');
+    toggle.addEventListener('click', function () {
+      guideOpen[i] = !guideOpen[i];
+      render();
+    });
+    acts.appendChild(toggle);
+    card.appendChild(acts);
+
+    if (guideOpen[i]) {
+      var guide = el('div', 'guide');
+      q.guide.forEach(function (part) {
+        var block = el('div', 'guide-part');
+        block.appendChild(el('h3', null, part.title));
+        block.appendChild(el('p', null, part.body));
+        if (part.eq) block.appendChild(el('code', 'eq', part.eq));
+        guide.appendChild(block);
+      });
+      card.appendChild(guide);
+    }
+
+    return card;
+  }
+
+  function render() {
+    var q = QUESTIONS[current];
+    stage.innerHTML = '';
+    stage.appendChild(q.type === 'essay' ? renderEssay(q, current) : renderMcq(q, current));
+    syncChrome();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  prevBtn.addEventListener('click', function () {
+    if (current > 0) { current--; render(); }
+  });
+  nextBtn.addEventListener('click', function () {
+    if (current < TOTAL - 1) { current++; render(); }
+  });
+  document.addEventListener('keydown', function (ev) {
+    var tag = (ev.target.tagName || '').toLowerCase();
+    if (tag === 'input' || tag === 'textarea' || tag === 'select' || ev.target.isContentEditable) return;
+    if (ev.key === 'ArrowRight' && !nextBtn.disabled) { current++; render(); }
+    else if (ev.key === 'ArrowLeft' && !prevBtn.disabled) { current--; render(); }
+  });
+
+  buildChips();
+  render();
+})();
+</script>
+</body>
+</html>

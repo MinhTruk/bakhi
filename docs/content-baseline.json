@@ -787,13 +787,13 @@
       }
     },
     "kttx/ck1/hoa/indexhoa.html": {
-      "hash": "1f1dd66871351b599e07cf75548b6dc6e35da4daffbf5b4b7de36a60ec295fdd",
-      "bytes": 6139,
+      "hash": "dac99b99079415aedfbe7a20cdc82b89532a8c81e3e87d16d8aa78709ef71a52",
+      "bytes": 19291,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
         "explanation": 0,
-        "questionField": 0,
+        "questionField": 15,
         "optionsArray": 0,
         "essayBank": 0,
         "mcqBank": 0,
@@ -2007,6 +2007,13 @@
       "reason": "Trang giao diện không chứa nội dung giáo dục: viết lại có chủ đích hoặc bổ sung vào baseline. Không có tệp môn/bài học nào thay đổi.",
       "files": [
         "ktck1/van/indexvan.html"
+      ]
+    },
+    {
+      "at": "2026-12-01T10:54:35.072Z",
+      "reason": "Trang giao diện không chứa nội dung giáo dục: viết lại có chủ đích hoặc bổ sung vào baseline. Không có tệp môn/bài học nào thay đổi.",
+      "files": [
+        "kttx/ck1/hoa/indexhoa.html"
       ]
     }
   ]
