@@ -76,7 +76,8 @@
             reduceMotion: !!raw.reduceMotion,
             strongFocus: !!raw.strongFocus,
             underlineLinks: !!raw.underlineLinks,
-            cursor: raw.cursor === 'native' ? 'native' : 'custom'
+            /* Mặc định con trỏ hệ điều hành; chỉ 'custom' khi người học chọn. */
+            cursor: raw.cursor === 'custom' ? 'custom' : 'native'
         };
     }
     function applyA11y() {

@@ -2,6 +2,31 @@
 
 Mọi thay đổi đáng chú ý của Bá Khí. Định dạng dựa trên Keep a Changelog.
 
+## [9.6.1] — 2026-12-01
+
+**v9.6.1 — Con trỏ hệ điều hành là mặc định, con trỏ Bá Khí nhẹ chuyển động hơn.**
+Không đổi API Supabase, schema hay nội dung giáo dục.
+
+### Cải tiến
+
+- **Mặc định trả lại con trỏ hệ điều hành:** `bakhiA11y.v1.cursor` chưa đặt nay
+  được hiểu là `native` (trước đây là `custom`), cả trong `bk-shell.js` lẫn
+  `bk-cursor.js`, nên trang không dựng DOM con trỏ, không gắn listener, không
+  chạy rAF. Chọn “Bá Khí” trong Cài đặt mới bật lại.
+- **Giảm chuyển động con trỏ Bá Khí khi đã bật:** bám sát con trỏ thật thay vì
+  đuổi theo kiểu lò xo mềm (`k` .22 → .8, `damp` .72 → .2), phóng to/thu nhỏ
+  nhanh hơn (bước .2 → .5) và quán tính cuộn chỉ còn 40% nên vòng tròn không
+  nhảy theo trang.
+- **Cài đặt → Con trỏ chuột:** “Hệ điều hành” đứng trước và là lựa chọn mặc
+  định; trạng thái `aria-pressed` đọc từ `data-cursor` của từng nút thay vì
+  dựa vào thứ tự.
+
+### Kiểm thử
+
+- `node tools/content-integrity.js verify`, `node --check` cho `bk-cursor.js`,
+  `bk-shell.js`, `bk-settings.js`; `qa/v855-ui.js`, `qa/shell-smoke.js`,
+  `qa/smoke.js`, `qa/version-audit.js`, `bump-version --check`.
+
 ## [9.6.0] — 2026-11-30
 
 **v9.6.0 — Sửa chữ tiếng Việt bị giãn dấu, biểu tượng đóng/thu nhỏ biến mất và chân trang chồng chữ.**

@@ -513,20 +513,21 @@
         cursorSeg.setAttribute('role', 'group');
         cursorSeg.setAttribute('aria-label', 'Kiểu con trỏ chuột');
         var cursorButtons = [];
-        [['custom', 'Bá Khí'], ['native', 'Hệ điều hành']].forEach(function (row) {
+        [['native', 'Hệ điều hành'], ['custom', 'Bá Khí']].forEach(function (row) {
             var b = el('button', null, row[1]);
             b.type = 'button';
+            b.setAttribute('data-cursor', row[0]);
             b.setAttribute('aria-pressed', a.cursor === row[0] ? 'true' : 'false');
             b.addEventListener('click', function () {
                 if (global.BKShell) global.BKShell.setA11y({ cursor: row[0] });
-                cursorButtons.forEach(function (btn, i) {
-                    btn.setAttribute('aria-pressed', (i === 0 ? 'custom' : 'native') === row[0] ? 'true' : 'false');
+                cursorButtons.forEach(function (btn) {
+                    btn.setAttribute('aria-pressed', btn.getAttribute('data-cursor') === row[0] ? 'true' : 'false');
                 });
             });
             cursorButtons.push(b);
             cursorSeg.appendChild(b);
         });
-        panel.appendChild(settingRow('Con trỏ chuột', 'Giữ con trỏ Bá Khí hoặc trả lại con trỏ mặc định của hệ điều hành. Lựa chọn này độc lập với giảm chuyển động.', cursorSeg));
+        panel.appendChild(settingRow('Con trỏ chuột', 'Mặc định dùng con trỏ của hệ điều hành; chọn “Bá Khí” nếu muốn vòng tròn tuỳ biến (đã giảm chuyển động). Lựa chọn này độc lập với giảm chuyển động.', cursorSeg));
 
         panel.appendChild(settingRow('Viền focus rõ', 'Hiện viền đậm khi dùng bàn phím.', switchControl(a.strongFocus, function (v) {
             global.BKShell && global.BKShell.setA11y({ strongFocus: v });

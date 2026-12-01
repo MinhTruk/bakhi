@@ -6,9 +6,11 @@
    · trạng thái: normal / hover / text / grab / grabbing / resize / move /
      disabled / loading / pressed / scrolling / hidden
    · phát hiện vùng bấm bằng uỷ nhiệm pointerover + computed cursor
-   · đọc lựa chọn trong Cài đặt (bakhiA11y.v1 → cursor: 'custom' | 'native'):
-     đổi sang 'native' thì gỡ toàn bộ DOM, listener, rAF và trả con trỏ hệ
-     điều hành; đổi lại 'custom' thì dựng lại.
+   · MẶC ĐỊNH là con trỏ hệ điều hành: chỉ dựng khi người học chọn rõ
+     'custom' trong Cài đặt (bakhiA11y.v1 → cursor). Chọn 'native' thì gỡ toàn
+     bộ DOM, listener, rAF và trả con trỏ hệ điều hành.
+   · chuyển động đã giảm: bám sát con trỏ thật, ít đàn hồi, không đuổi theo
+     quán tính cuộn (xem khối `frame()`).
    · chỉ gắn khi (hover: hover) and (pointer: fine); không gắn trên cảm ứng
    · giảm chuyển động: con trỏ vẫn dùng được nhưng bám tức thời, không đuổi
 
@@ -57,8 +59,9 @@
         } catch (e) { return {}; }
     }
 
+    /* Chỉ bật con trỏ tuỳ biến khi người học chọn rõ trong Cài đặt. */
     function pref() {
-        return a11y().cursor === 'native' ? 'native' : 'custom';
+        return a11y().cursor === 'custom' ? 'custom' : 'native';
     }
 
     function reduced() {
@@ -159,8 +162,10 @@
         S.raf = 0;
         var t = now();
         var calm = reduced();
-        var k = calm ? 1 : SPR.follow;
-        var damp = calm ? 0 : SPR.damp;
+        /* Giảm chuyển động: bám sát con trỏ thật (k cao, gần như không đàn hồi)
+           thay vì đuổi theo kiểu lò xo mềm. */
+        var k = calm ? 1 : .8;
+        var damp = calm ? 0 : .2;
         var targetY = S.y + S.impulse;
 
         var r = M.settle ? M.settle(S.rx, S.x, S.rvx, k, damp) : { value: S.x, velocity: 0 };
@@ -168,7 +173,7 @@
         r = M.settle ? M.settle(S.ry, targetY, S.rvy, k, damp) : { value: targetY, velocity: 0 };
         S.ry = r.value; S.rvy = r.velocity;
 
-        var step = calm ? 1 : .2;
+        var step = calm ? 1 : .5;
         S.sx += (S.tsx - S.sx) * step;
         S.sy += (S.tsy - S.sy) * step;
         S.ds += (S.tds - S.ds) * step;
@@ -260,7 +265,8 @@
             var y = global.pageYOffset || D.documentElement.scrollTop || 0;
             var dy = y - S.lastScroll;
             S.lastScroll = y;
-            if (!reduced()) S.impulse = clamp(S.impulse + dy * SPR.scroll, -SPR.scrollMax, SPR.scrollMax);
+            /* Quán tính cuộn chỉ còn ~40% để con trỏ không nhảy theo trang. */
+            if (!reduced()) S.impulse = clamp(S.impulse + dy * SPR.scroll * .4, -SPR.scrollMax * .4, SPR.scrollMax * .4);
             markScroll();
             kick();
         }, { passive: true });
