@@ -45,8 +45,8 @@
       }
     },
     "index.html": {
-      "hash": "4daf13a7004007fbff382bcbd7af7668da3d75ba1f14452b2a1b7014d3555202",
-      "bytes": 175632,
+      "hash": "04f833ba456ead87eba8e4802dfbe993c6fc0770deca754c468acf4758dc1291",
+      "bytes": 175631,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -2014,6 +2014,13 @@
       "reason": "Trang giao diện không chứa nội dung giáo dục: viết lại có chủ đích hoặc bổ sung vào baseline. Không có tệp môn/bài học nào thay đổi.",
       "files": [
         "kttx/ck1/hoa/indexhoa.html"
+      ]
+    },
+    {
+      "at": "2026-12-01T11:33:46.935Z",
+      "reason": "Trang giao diện không chứa nội dung giáo dục: viết lại có chủ đích hoặc bổ sung vào baseline. Không có tệp môn/bài học nào thay đổi.",
+      "files": [
+        "index.html"
       ]
     }
   ]

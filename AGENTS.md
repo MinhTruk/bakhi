@@ -220,6 +220,9 @@ Trên Windows, dùng một thư mục tạm như `%TEMP%\bktest` và đặt `$en
 
 - Mọi thay đổi hành vi phải có mục trong `CHANGELOG.md`, theo nhóm
   **Tính năng / Sửa lỗi / Cải tiến**, ghi ngày và số phiên bản mới.
+- **Thêm môn học/đề mới thì KHÔNG ghi changelog.** Tạo hay mở khoá thư mục nội dung
+  (`kttx/…`, `ktgk*`, `ktck*`) và trang đề là nội dung giáo dục, không phải thay đổi hành vi;
+  `CHANGELOG.md` chỉ dành cho thay đổi tính năng/giao diện/lỗi của lớp nâng cấp.
 - Sau khi push `CHANGELOG.md` lên `main`, workflow `.github/workflows/changelog-sync.yml`
   tự đồng bộ lên Supabase. Không sửa tay bảng `changelog` cho nội dung đã có trong tệp;
   không tạo announcement trùng. Kiểm tra trạng thái ở tab **Giám sát** của dashboard.
