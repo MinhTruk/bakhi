@@ -15,6 +15,9 @@ const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
 const SKIP = new Set(['studio/index.html']);
+/* aboutme/ là trang canvas 3D độc lập: không nạp dock học tập hay bộ UX dùng
+   chung (avatar/README nằm ở trang khác), tránh mỗi lần chạy lại sinh thẻ thừa. */
+const STANDALONE = new Set(['aboutme/index.html']);
 
 function walk(dir, out = []) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -178,6 +181,7 @@ function ensureIntro(file, html) {
    và con trỏ có đủ trạng thái. Các dòng thẻ chứa assets/bakhi/ nên
    content-integrity bỏ qua; idempotent và có ?v=. */
 function ensureUx(file, html) {
+  if (STANDALONE.has(path.relative(ROOT, file).split(path.sep).join('/'))) return html;
   const version = appVersion();
   const bust = version ? '?v=' + version : '';
   const rel = path.relative(ROOT, file).split(path.sep).join('/');
@@ -276,6 +280,39 @@ function ensureThemeBoot(file, html) {
   return html + sep + tag + '\n';
 }
 
+/* Trang làm bài (9.6.2): MỘT bố cục cho mọi đề trắc nghiệm/đúng-sai/tự luận.
+   Nạp bk-exam.css (idempotent, có ?v=). Bỏ qua index của môn và các trang chỉ
+   đọc (lý thuyết, ma trận, phiếu học tập) — xem docs/EXAM_PAGES.md. */
+const EXAM_ROOTS = /^(kttx|ktgk1|ktgk2|ktck1|ktck2)\//;
+const NON_EXAM = new Set([
+  'kttx/gk1/sinh/tuduy.html',
+  'kttx/gk1/van/van_118.html',
+  'kttx/gk1/van/van_119.html',
+  'kttx/gk1/van/pht_tranggiang.html',
+  'ktgk1/van/matran.html',
+  'ktgk1/van/van.html',
+  'ktgk1/ly/congthuc.html'
+]);
+function ensureExam(file, html) {
+  const rel = path.relative(ROOT, file).split(path.sep).join('/');
+  if (!EXAM_ROOTS.test(rel) || NON_EXAM.has(rel)) return html;
+  if (/(^|\/)index[^/]*\.html$/i.test(rel)) return html;
+  const version = appVersion();
+  const bust = version ? '?v=' + version : '';
+  if (html.includes('assets/bakhi/bk-exam.css')) {
+    const next = html.replace(/(assets\/bakhi\/bk-exam\.css)(\?v=[^"']*)?/g, '$1' + bust);
+    if (next !== html) fs.writeFileSync(file, next);
+    return next;
+  }
+  const depth = rel.split('/').length - 1;
+  const prefix = depth === 0 ? '' : '../'.repeat(depth);
+  const sep = html.endsWith('\n') ? '' : '\n';
+  const out = html + sep +
+    `    <link rel="stylesheet" href="${prefix}assets/bakhi/bk-exam.css${bust}">\n`;
+  fs.writeFileSync(file, out);
+  return out;
+}
+
 function inject(file) {
   const rel = path.relative(ROOT, file).split(path.sep).join('/');
   let html = fs.readFileSync(file, 'utf8');
@@ -323,7 +360,9 @@ function inject(file) {
   }
   /* Con trỏ + README dùng chung trên mọi route. */
   html = ensureUx(file, html);
-  if (SKIP.has(rel)) return 'skip';
+  /* Trang làm bài: nạp sau cùng để CSS chung áp sau CSS riêng của trang. */
+  html = ensureExam(file, html);
+  if (SKIP.has(rel) || STANDALONE.has(rel)) return 'skip';
   if (html.includes('assets/bakhi/bk-core.js')) return 'already';
 
   const depth = rel.split('/').length - 1;

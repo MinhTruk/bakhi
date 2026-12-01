@@ -233,6 +233,18 @@ Trên Windows, dùng một thư mục tạm như `%TEMP%\bktest` và đặt `$en
 - Trước khi push: chạy `content-integrity verify`, `node --check` cho các tệp JS đã sửa,
   hai smoke test, và mở thử trang chủ + một trang bài học + Studio + dashboard.
 
+### 4.5. Trang làm bài
+
+- Mọi trang làm bài (`kttx/`, `ktgk1/`, `ktgk2/`, `ktck1/`, `ktck2/`) dùng chung
+  bố cục `assets/bakhi/bk-exam.css`; `tools/integrate-pages.js` tự chèn qua
+  `ensureExam()` (bỏ qua `index*.html` và danh sách `NON_EXAM`). Không dựng bố
+  cục thứ hai cho từng đề.
+- Bốn cơ chế bắt buộc: **cơ chế từng câu**, **xáo trộn**, **chấm bài**,
+  **ghi vào Trung tâm học tập** (`bakhiLearn.v1`). Chi tiết và checklist:
+  [docs/EXAM_PAGES.md](docs/EXAM_PAGES.md).
+- Trang mẫu để tạo đề mới: `kttx/ck1/hoa/bai-5-de-1.html`.
+- Không timer, không giới hạn thời gian, không tự nộp bài (§1.2).
+
 ## 5. Những việc không được làm
 
 - Sửa/xoá dòng nội dung trong các tệp HTML môn học (trừ thẻ script do tool chèn).

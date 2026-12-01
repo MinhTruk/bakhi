@@ -1,0 +1,67 @@
+# Trang làm bài — hợp đồng chung
+
+Mọi tệp làm bài trong `kttx/`, `ktgk1/`, `ktgk2/`, `ktck1/`, `ktck2/` phải có
+cùng một bố cục và cùng bốn cơ chế dưới đây. Đây là điều kiện để một trang được
+coi là "file làm bài"; trang chỉ đọc lý thuyết, ma trận đề hoặc phiếu học tập
+không thuộc nhóm này.
+
+## 1. Bố cục duy nhất
+
+- CSS chung: `assets/bakhi/bk-exam.css` (bề rộng 960px, header dính, thẻ
+  surface + viền, nút 40px, ô nhập, chân trang, màu nhấn `--bk-brand`).
+- `tools/integrate-pages.js` tự chèn thẻ cho mọi trang trong các thư mục trên,
+  trừ `index*.html` và danh sách trang đọc trong `NON_EXAM` của tool. Thêm tệp
+  mới không cần sửa HTML thủ công; chỉ chạy lại tool.
+- Trang mẫu chuẩn (bố cục từng câu, có chip điều hướng và thanh tiến độ):
+  `kttx/ck1/hoa/bai-5-de-1.html`. Trang mới nên bắt đầu từ tệp này.
+- Không viết bảng màu riêng. Dùng token `--bk-*`; màu nhấn của đề là
+  `var(--bk-brand)`, mực trên nền nhấn là `var(--bk-accent-ink)`.
+
+## 2. Bốn cơ chế bắt buộc
+
+### 2.1. Cơ chế từng câu
+
+- Hiển thị một câu mỗi bước; chuyển câu không làm mất đáp án đã chọn.
+- Chỉ chấm khi người học bấm **Kiểm tra đáp án** / **Nộp bài**; không tự chấm
+  khi vừa chọn.
+- Sau khi kiểm tra, khoá lựa chọn của câu đó và hiện đáp án đúng + lời giải.
+- Tự luận hiện **Xem gợi ý trả lời** thay vì chấm điểm tuyệt đối.
+- Không có đồng hồ đếm ngược, không giới hạn thời gian, không tự nộp bài
+  (AGENTS §1.2).
+
+### 2.2. Xáo trộn
+
+- Xáo trộn được cả thứ tự câu và thứ tự phương án.
+- Đáp án đúng phải đi theo phương án sau khi xáo trộn; so sánh với giá trị gốc,
+  không so với chỉ số hiển thị.
+- Bật/tắt xáo trộn giữ nguyên câu trả lời đã làm. Làm đề mới thì hỏi xác nhận
+  trước khi xoá.
+- Thứ tự đã xáo trộn phải lưu lại để tải lại trang không nhảy câu.
+
+### 2.3. Chấm bài
+
+- Trắc nghiệm: đúng/sai theo đáp án gốc; câu nhiều ý tính theo từng ý.
+- Tự luận: so khớp từ khoá/chữ số hoặc hiện hướng dẫn trả lời; không bịa điểm.
+- Kết quả hiện số câu đúng, tổng điểm (nếu đề có thang điểm) và danh sách câu
+  sai kèm lời giải.
+- Câu không đủ dữ kiện để chấm (đáp án lệch, đề sai) phải đánh dấu
+  **Cần đối chiếu**, không đoán đáp án.
+
+### 2.4. Trung tâm học tập
+
+- Ghi câu sai vào sổ tay câu sai qua `BKLearning` / `BKLearn`
+  (`bakhiLearn.v1` → `review`), không tạo kho dữ liệu thứ hai.
+- Ghi tiến độ làm bài để Trung tâm học tập và trang chủ hiển thị; mọi dữ liệu
+  người dùng đi qua `BK.store`.
+- Không gửi `student_id` từ trình duyệt; dữ liệu máy chủ chỉ qua Edge Function.
+
+## 3. Thêm một đề mới
+
+1. Sao chép `kttx/ck1/hoa/bai-5-de-1.html`, thay `QUESTIONS` và phần đầu trang
+   (`lesson-line`, `h1`, `lead`, liên kết quay lại danh sách đề).
+2. Không sửa câu hỏi/đáp án/lời giải của đề đã có.
+3. Chạy `node tools/integrate-pages.js` để nhận `bk-exam.css` và các lớp chung.
+4. Chạy `node tools/build-search-index.js` và
+   `node tools/content-integrity.js verify`.
+5. Mở trang trong trình duyệt: kiểm tra từng câu, xáo trộn, chấm bài, tải lại
+   trang giữa chừng và bề rộng 375px không tràn ngang.

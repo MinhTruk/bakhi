@@ -1,0 +1,275 @@
+/* =========================================================================
+   Bá Khí — bk-exam.css (9.6.2)
+   MỘT bố cục cho mọi trang làm bài (trắc nghiệm, đúng/sai, tự luận).
+
+   Vì sao có tệp này: mỗi trang làm bài được viết ở một thời điểm khác nhau
+   (Tailwind CDN với tím/xanh lá/hồng/emerald, trang tự dựng CSS riêng), nên
+   cùng một hành động lại có bề rộng, thẻ, nút và màu nhấn khác nhau. Lớp này
+   chỉ đổi GIAO DIỆN: khung trang, thẻ, nút, ô nhập, chân trang. Không sửa
+   câu hỏi, đáp án, lời giải hay cấu trúc nội dung giáo dục.
+
+   Quy tắc:
+   - Màu lấy từ token --bk-* (bk-tokens.css). Không viết hex mới cho bề mặt.
+   - Chỉ áp cho trang làm bài; tools/integrate-pages.js là nơi chèn thẻ.
+   - Không animate layout (width/height/top/left); chỉ transform + opacity.
+   ========================================================================= */
+
+:root {
+    --bkx-max: 960px;
+    --bkx-pad: clamp(14px, 2.4vw, 24px);
+    --bkx-radius: 18px;
+    --bkx-accent: var(--bk-brand, #ffb6c1);
+    --bkx-accent-ink: var(--bk-accent-ink, #2b0f16);
+    --bkx-line: var(--bk-line, rgb(196 181 253 / .2));
+    --bkx-line-strong: var(--bk-line-strong, rgb(196 181 253 / .3));
+    --bkx-ease: cubic-bezier(.23, 1, .32, 1);
+
+    /* Trang tự dựng (bai-5-de-1.html) đặt --accent riêng; kéo về cùng màu nhấn
+       để cả bộ đề nhìn như một sản phẩm. */
+    --accent: var(--bkx-accent);
+    --accent-soft: rgb(255 182 193 / .12);
+    --accent-line: rgb(255 182 193 / .34);
+}
+
+html {
+    background-color: var(--bk-bg, #050507);
+}
+
+body {
+    background:
+        radial-gradient(900px 520px at 12% -12%, rgb(255 182 193 / .07), transparent 62%),
+        var(--bk-bg, #050507) !important;
+    color: var(--bk-text, #ffe4eb) !important;
+    font-family: ui-sans-serif, "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif !important;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+/* ------------------------------- Khung trang ---------------------------- */
+
+body > header {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: rgb(10 10 18 / .88) !important;
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--bkx-line) !important;
+    color: var(--bk-text, #ffe4eb) !important;
+}
+
+body > header > div {
+    max-width: var(--bkx-max);
+    margin-inline: auto;
+    padding: 12px var(--bkx-pad);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+body > header h1 {
+    color: inherit !important;
+    font-size: clamp(15px, 1.6vw, 17px) !important;
+    line-height: 1.3;
+    letter-spacing: -.01em;
+    margin: 0;
+}
+
+body > header h2 {
+    margin: 0;
+}
+
+body > header p {
+    color: var(--bk-text-3, #ad8b99) !important;
+}
+
+main {
+    display: block !important;
+    width: 100%;
+    max-width: var(--bkx-max) !important;
+    margin-inline: auto !important;
+    padding: var(--bkx-pad) var(--bkx-pad) 104px !important;
+}
+
+/* --------------------------------- Thẻ ---------------------------------- */
+
+main section,
+main .rounded-2xl {
+    background: var(--bk-surface, #0a0a12) !important;
+    border: 1px solid var(--bkx-line) !important;
+    border-radius: var(--bkx-radius) !important;
+    box-shadow: var(--bk-elev-1, 0 10px 24px -16px rgba(2, 6, 23, .8)) !important;
+    color: var(--bk-text, #ffe4eb);
+}
+
+main section {
+    padding: clamp(16px, 2.6vw, 26px) !important;
+}
+
+/* Tiêu đề và nhịp chữ trong bài */
+main h1,
+main h2,
+main h3,
+main h4 {
+    color: var(--bk-text, #ffe4eb);
+    letter-spacing: -.01em;
+    line-height: 1.32;
+}
+
+main p,
+main li,
+main label {
+    line-height: 1.62;
+}
+
+main a {
+    color: var(--bk-accent-text, #ffd0d8);
+}
+
+/* -------------------------------- Nút ----------------------------------- */
+
+main button,
+body > header button,
+body > header a[class*="bg-"],
+main .btn {
+    font-family: inherit;
+    border-radius: 11px;
+    min-height: 40px;
+    padding: 9px 16px;
+    font-size: 13.5px;
+    font-weight: 600;
+    border: 1px solid var(--bkx-line-strong);
+    background: var(--bk-surface-3, #171724);
+    color: var(--bk-text, #ffe4eb);
+    cursor: pointer;
+    transition:
+        transform .14s var(--bkx-ease),
+        background-color .16s var(--bkx-ease),
+        border-color .16s var(--bkx-ease),
+        color .16s var(--bkx-ease);
+}
+
+main button:active,
+main .btn:active,
+body > header button:active {
+    transform: scale(.98);
+}
+
+main button:disabled,
+main .btn[disabled] {
+    opacity: .45;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Nút chính của mọi đề (hồng, tím, xanh, hổ phách, gradient) về cùng một màu
+   nhấn. Chỉ khớp mức 600 của các bảng màu cũ, không đụng nền chọn đáp án. */
+main button[class*="bg-rose-6"],
+main button[class*="bg-indigo-6"],
+main button[class*="bg-emerald-6"],
+main button[class*="bg-purple-6"],
+main button[class*="bg-amber-6"],
+main button[class*="bg-blue-6"],
+main button[class*="bg-brand-6"],
+main button[class*="bg-gradient-to"],
+body > header button[class*="bg-emerald-6"],
+body > header button[class*="bg-indigo-6"],
+body > header button[class*="bg-rose-6"],
+body > header a[class*="bg-emerald-6"],
+body > header a[class*="bg-indigo-6"],
+body > header a[class*="bg-rose-6"],
+body > header a[class*="bg-purple-6"],
+body > header a[class*="bg-gradient-to"],
+main a[class*="bg-gradient-to"],
+main .btn--primary {
+    background: var(--bkx-accent) !important;
+    background-image: none !important;
+    border-color: var(--bkx-accent) !important;
+    color: var(--bkx-accent-ink) !important;
+}
+
+/* Thanh tiến độ của các trang cũ */
+main #progress-bar,
+main .bar-fill {
+    background: var(--bkx-accent) !important;
+}
+
+/* ------------------------------- Ô nhập -------------------------------- */
+
+main input:not([type="radio"]):not([type="checkbox"]):not([type="range"]),
+main textarea,
+main select {
+    background: var(--bk-input, #08080f) !important;
+    color: var(--bk-text, #ffe4eb) !important;
+    border: 1px solid var(--bkx-line) !important;
+    border-radius: 12px !important;
+    font-family: inherit;
+}
+
+main input:focus,
+main textarea:focus,
+main select:focus {
+    outline: none !important;
+    border-color: var(--bkx-accent) !important;
+    box-shadow: 0 0 0 3px rgb(255 182 193 / .16);
+}
+
+:where(main, body > header) :focus-visible {
+    outline: 2px solid var(--bkx-accent);
+    outline-offset: 2px;
+}
+
+/* ------------------------------- Chân trang ----------------------------- */
+
+body > footer {
+    border-top: 1px solid var(--bkx-line) !important;
+    color: var(--bk-text-3, #ad8b99) !important;
+    padding: 22px var(--bkx-pad) !important;
+    text-align: center;
+    font-size: 12.5px;
+    line-height: 1.6;
+}
+
+/* Trang tự dựng dùng .wrap/.ex-nav hẹp hơn: đưa về cùng một bề rộng. */
+.wrap,
+.ex-nav-inner {
+    max-width: var(--bkx-max);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    main button:hover,
+    body > header button:hover {
+        background: var(--bk-hover, #1b1b2b);
+        border-color: var(--bk-line-strong, rgb(196 181 253 / .3));
+    }
+}
+
+@media (max-width: 640px) {
+    body > header > div {
+        padding: 10px var(--bkx-pad);
+    }
+
+    main {
+        padding-bottom: 120px !important;
+    }
+
+    main section {
+        padding: 16px !important;
+    }
+
+    main button,
+    body > header button {
+        min-height: 42px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    main button,
+    body > header button,
+    main .btn {
+        transition: none;
+    }
+}

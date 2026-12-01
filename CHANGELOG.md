@@ -2,6 +2,45 @@
 
 Mọi thay đổi đáng chú ý của Bá Khí. Định dạng dựa trên Keep a Changelog.
 
+## [9.6.2] — 2026-12-01
+
+**v9.6.2 — Mọi trang làm bài dùng chung một bố cục; tính năng bắt buộc của trang làm bài được ghi thành tài liệu.**
+Không đổi API Supabase, schema hay nội dung giáo dục.
+
+### Sửa lỗi
+
+- **Chân trang bị chèn vào lưới nhiều cột:** lớp shell chèn footer ngay sau
+  `<main>`, nên ở trang có `<main>` nằm trong lưới/flex nhiều cột (trang giải
+  đề, trang công thức) footer thành ô thứ ba, bị bóp hẹp và đè lên cột bên.
+  `bk-rebirth.js` nay chỉ chèn cạnh `<main>` khi nó là con trực tiếp của
+  `body`; còn lại đưa footer ra cuối `body` để luôn rộng toàn trang.
+
+### Cải tiến
+
+- **Một bố cục cho mọi trang làm bài:** thêm `assets/bakhi/bk-exam.css` áp cho
+  các đề trong `kttx/`, `ktgk1/`, `ktgk2/`, `ktck1/`, `ktck2/`: cùng bề rộng
+  960px, header dính, thẻ surface có viền, nút cao 40px, ô nhập, chân trang và
+  màu nhấn `--bk-brand` thay cho tím/hồng/xanh lá/hổ phách riêng từng đề.
+- **Tự chèn, không sửa nội dung:** `tools/integrate-pages.js` thêm `ensureExam()`
+  (idempotent, có `?v=`), bỏ qua `index*.html` và các trang chỉ đọc trong
+  `NON_EXAM`, nên tệp câu hỏi và đáp án không bị đụng tới.
+- **Giảm chuyển động:** nút chỉ đổi màu/viền và nhấn `scale(.98)`; tắt transition
+  khi `prefers-reduced-motion`.
+
+### Tài liệu
+
+- **`docs/EXAM_PAGES.md`:** hợp đồng chung của trang làm bài — bố cục duy nhất,
+  cơ chế từng câu, xáo trộn (giữ liên kết đáp án), chấm bài, ghi vào Trung tâm
+  học tập, quy trình thêm đề mới và trang mẫu `kttx/ck1/hoa/bai-5-de-1.html`.
+- **AGENTS §4.5:** quy tắc bắt buộc cho mọi trang làm bài, trỏ về tài liệu trên.
+
+### Kiểm thử
+
+- `node tools/content-integrity.js verify` (hash bỏ dòng `assets/bakhi/` nên
+  nội dung giáo dục không đổi), `node tools/qa/v855-ui.js`,
+  `node tools/qa/version-audit.js`, `node tools/bump-version.js --check`,
+  `node tools/build-search-index.js --check`, `node tools/qa/smoke.js`.
+
 ## [9.6.1] — 2026-12-01
 
 **v9.6.1 — Con trỏ hệ điều hành là mặc định, con trỏ Bá Khí nhẹ chuyển động hơn.**

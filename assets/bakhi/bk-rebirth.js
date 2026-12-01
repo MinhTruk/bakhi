@@ -1014,7 +1014,11 @@
 
         if (main && !workspace) {
             S.footer = buildFooter();
-            if (main.parentNode) main.parentNode.insertBefore(S.footer, main.nextSibling);
+            /* Nhiều trang bọc <main> trong lưới/flex nhiều cột (trang giải đề, trang
+               công thức). Chèn cạnh <main> thì footer thành ô lưới thứ ba, bị bóp
+               hẹp và đè lên cột bên. Chỉ chèn cạnh <main> khi nó là con trực tiếp
+               của body; còn lại đưa footer ra cuối body để luôn rộng toàn trang. */
+            if (main.parentNode === D.body) main.parentNode.insertBefore(S.footer, main.nextSibling);
             else D.body.appendChild(S.footer);
         }
 

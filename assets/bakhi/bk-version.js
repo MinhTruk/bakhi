@@ -12,7 +12,7 @@
 
     var V = {
         /* Phiên bản phát hành (khớp mục mới nhất trong CHANGELOG.md). */
-        app: '9.6.1',
+        app: '9.6.2',
         channel: 'stable',
         releasedAt: '2026-12-01',
         /* Thông tin thương hiệu dùng chung cho header/footer/profile. */

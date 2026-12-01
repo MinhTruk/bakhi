@@ -12,3 +12,6 @@ artifacts/
 
 # Rust build output (backend riêng)
 rust-backend/target/
+
+# Phụ thuộc Node của công cụ (tools/agentmail)
+node_modules/

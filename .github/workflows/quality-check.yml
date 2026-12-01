@@ -117,7 +117,7 @@ jobs:
         run: |
           set -euo pipefail
           for t in v855-ui v856-ui v862-observability v871-runtime v873-cache \
-                   v874-pipeline; do
+                   v874-pipeline exam-pages; do
             echo "::group::$t"
             node "tools/qa/$t.js"
             echo "::endgroup::"

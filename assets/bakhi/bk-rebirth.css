@@ -589,6 +589,9 @@ body.bk-rebirth:has(> main.soon) {
     min-height: 100dvh;
     overflow-x: hidden;
     overflow-y: auto;
+    /* Luật gốc đặt place-items:center, tức align-items:center, nên mọi con bị co
+       lại đúng bề rộng nội dung. Kéo giãn để footer pháp lý rộng hết trang. */
+    align-items: stretch;
 }
 body.bk-rebirth:has(> main.soon) > main.soon { margin: auto; width: 100%; max-width: 560px; }
 body.bk-rebirth:has(> main.soon) > .bk-footer { flex: 0 0 auto; }
