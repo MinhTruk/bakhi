@@ -56,7 +56,7 @@
         {"u":"ktgk2/tin/indextin.html","t":"Tin Học · Kiểm tra giữa kì 2 — Coming soon | Bá Khí","n":"Tin Học","s":"tin","e":"KTGK · Giữa kỳ 2","k":"tin Tin Học KTGK · Giữa kỳ 2 indextin"},
         {"u":"ktgk2/toan/indextoan.html","t":"Toán Học · Kiểm tra giữa kì 2 — Coming soon | Bá Khí","n":"Toán Học","s":"toan","e":"KTGK · Giữa kỳ 2","k":"toan Toán KTGK · Giữa kỳ 2 indextoan"},
         {"u":"ktgk2/van/indexvan.html","t":"Ngữ Văn · Kiểm tra giữa kì 2 — Coming soon | Bá Khí","n":"Ngữ Văn","s":"van","e":"KTGK · Giữa kỳ 2","k":"van Ngữ Văn KTGK · Giữa kỳ 2 indexvan"},
-        {"u":"kttx/ck1/anh/indexanh.html","t":"Tiếng Anh · KTTX · Cuối kì 1 — Coming soon | Bá Khí","n":"Tiếng Anh","s":"anh","e":"KTTX · CK1","k":"anh Tiếng Anh KTTX · CK1 indexanh"},
+        {"u":"kttx/ck1/anh/indexanh.html","t":"Tiếng Anh · KTTX · Cuối kì 1 — Gerund & To-infinitive | Bá Khí","n":"TIẾNG ANH CK1 — GERUND & TO-INFINITIVE","s":"anh","e":"KTTX · CK1","k":"anh Tiếng Anh KTTX · CK1 indexanh"},
         {"u":"kttx/ck1/gddp/indexgddp.html","t":"GDĐP · KTTX · Cuối kì 1 — Coming soon | Bá Khí","n":"GDĐP","s":"gddp","e":"KTTX · CK1","k":"gddp GDĐP KTTX · CK1 indexgddp"},
         {"u":"kttx/ck1/gdqp/indexqp.html","t":"GDQP · KTTX · Cuối kì 1 — Coming soon | Bá Khí","n":"GDQP","s":"gdqp","e":"KTTX · CK1","k":"gdqp GDQP KTTX · CK1 indexqp"},
         {"u":"kttx/ck1/hoa/bai-5-de-1.html","t":"Đề 1 · Bài 5: Ammonia. Muối ammonium — Hóa học 11 | Bá Khí","n":"Ammonia. Muối ammonium","s":"hoa","e":"KTTX · CK1","k":"hoa Hoá Học KTTX · CK1 bai-5-de-1"},

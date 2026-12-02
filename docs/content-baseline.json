@@ -745,14 +745,14 @@
       }
     },
     "kttx/ck1/anh/indexanh.html": {
-      "hash": "0f5a6527dd0639a419c59d38b70e835b777c1f7bb67fc60806ab845abda56593",
-      "bytes": 6141,
+      "hash": "8afb5185dc719b82002d64f48f90c883c231a1380483ded8862b650b3566e3d8",
+      "bytes": 43465,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
-        "explanation": 0,
+        "explanation": 55,
         "questionField": 0,
-        "optionsArray": 0,
+        "optionsArray": 30,
         "essayBank": 0,
         "mcqBank": 0,
         "tfBank": 0
@@ -1831,6 +1831,20 @@
         "explanation": 0,
         "questionField": 0,
         "optionsArray": 0,
+        "essayBank": 0,
+        "mcqBank": 0,
+        "tfBank": 0
+      }
+    },
+    "kttx/ck1/hoa/bai-5-de-1.html": {
+      "hash": "6b7499d6ed88a6e3d634d01939b33a25f89bf3b53ba16d1f31dc534f10f9266c",
+      "bytes": 55473,
+      "stats": {
+        "correctAnswer": 0,
+        "correctField": 0,
+        "explanation": 44,
+        "questionField": 8,
+        "optionsArray": 44,
         "essayBank": 0,
         "mcqBank": 0,
         "tfBank": 0
