@@ -6,35 +6,132 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Tiếng Anh · KTTX · Cuối kì 1 — Coming soon | Bá Khí</title>
+<title>Tiếng Anh · KTTX · Cuối kì 1 — Gerund & To-infinitive | Bá Khí</title>
 <style>
-:root{--bg:#070b18;--text:#e8ecff;--muted:#9aa6c8;--a:#818cf8;--b:#c084fc;--line:rgba(148,163,184,.16)}
-*{box-sizing:border-box}html,body{height:100%}
-body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;background:radial-gradient(1200px 700px at 18% -10%,#1b2350 0%,transparent 55%),radial-gradient(900px 600px at 100% 100%,#2a1550 0%,transparent 55%),var(--bg);color:var(--text);display:grid;place-items:center;padding:24px;overflow:hidden}
-body::before{content:"";position:fixed;inset:0;background-image:linear-gradient(rgba(148,163,184,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,.05) 1px,transparent 1px);background-size:48px 48px;-webkit-mask-image:radial-gradient(circle at 50% 45%,#000 0%,transparent 72%);mask-image:radial-gradient(circle at 50% 45%,#000 0%,transparent 72%);pointer-events:none}
-.soon{position:relative;width:min(560px,100%);text-align:center;padding:clamp(28px,5vw,48px) clamp(20px,4vw,40px);border:1px solid var(--line);border-radius:28px;background:linear-gradient(180deg,rgba(30,38,70,.82),rgba(12,17,34,.88));box-shadow:0 30px 80px -30px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.06);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-.logo-wrap{position:relative;width:84px;height:84px;margin:0 auto 18px}
-.logo-ring{position:absolute;inset:-7px;border-radius:26px;background:conic-gradient(from 0deg,transparent 0 18%,var(--a) 30%,var(--b) 55%,transparent 70%);filter:blur(1px);animation:spin 3.6s linear infinite;opacity:.85}
-.logo{position:relative;width:84px;height:84px;border-radius:24px;display:grid;place-items:center;background:linear-gradient(145deg,#6366f1,#a855f7);box-shadow:0 16px 40px -12px rgba(129,140,248,.75);font-weight:800;font-size:30px;letter-spacing:.5px;color:#fff}
-.logo::after{content:"";position:absolute;inset:0;border-radius:24px;background:linear-gradient(160deg,rgba(255,255,255,.35),transparent 45%);opacity:.5}
-.brand{margin:0 0 4px;font-size:12px;font-weight:700;letter-spacing:.38em;color:#c7d2fe;text-transform:uppercase}
-h1{margin:10px 0 8px;font-size:clamp(26px,5vw,36px);letter-spacing:-.02em}
-.cat{display:inline-block;margin:0;padding:6px 12px;border-radius:999px;border:1px solid rgba(129,140,248,.35);background:rgba(99,102,241,.14);color:#c7d2fe;font-size:12px;font-weight:600}
-.dots{display:flex;justify-content:center;gap:7px;margin:26px 0 12px}
-.dots span{width:8px;height:8px;border-radius:50%;background:linear-gradient(180deg,#a5b4fc,#8b5cf6);animation:bounce 1.2s ease-in-out infinite}
-.dots span:nth-child(2){animation-delay:.15s}.dots span:nth-child(3){animation-delay:.3s}
-.msg{margin:0;font-size:clamp(20px,4vw,26px);font-weight:700;background:linear-gradient(90deg,#e0e7ff,#a5b4fc,#e9d5ff,#e0e7ff);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite}
-.sub{margin:10px auto 26px;max-width:38ch;color:var(--muted);font-size:13.5px;line-height:1.65}
-.home{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:12px;text-decoration:none;font-size:13px;font-weight:600;color:#eef2ff;background:linear-gradient(135deg,#4f46e5,#7c3aed);box-shadow:0 12px 24px -12px rgba(99,102,241,.9);transition:transform .2s,box-shadow .2s}
-.home:hover{transform:translateY(-1px);box-shadow:0 16px 30px -12px rgba(99,102,241,1)}
-.home:focus-visible{outline:2px solid #a5b4fc;outline-offset:3px}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes bounce{0%,80%,100%{transform:translateY(0);opacity:.55}40%{transform:translateY(-6px);opacity:1}}
-@keyframes shine{to{background-position:-220% 0}}
-@media (prefers-reduced-motion:reduce){.logo-ring,.dots span,.msg{animation:none}.msg{color:#dbeafe;background:none;-webkit-text-fill-color:#dbeafe}}
+:root{
+  --bg:#0a0c11;--surface:#111520;--surface-2:#161b27;--surface-3:#1c2230;
+  --line:rgba(255,255,255,.08);--line-strong:rgba(255,255,255,.15);
+  --text:#e9edf4;--muted:#98a5b9;--faint:#6c798d;
+  --accent:#6ad9c1;--accent-soft:rgba(106,217,193,.11);--accent-line:rgba(106,217,193,.34);
+  --ok:#5fd39a;--ok-soft:rgba(95,211,154,.1);--ok-line:rgba(95,211,154,.36);
+  --bad:#e08a86;--bad-soft:rgba(224,138,134,.1);--bad-line:rgba(224,138,134,.34);
+  --neutral:#7dd3fc;--neutral-soft:rgba(125,211,252,.1);--neutral-line:rgba(125,211,252,.34);
+  --ease:cubic-bezier(.22,1,.36,1);
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;background:radial-gradient(900px 520px at 12% -12%,rgba(106,217,193,.09),transparent 62%),radial-gradient(700px 420px at 100% 0%,rgba(120,155,255,.07),transparent 60%),var(--bg);color:var(--text);font-family:ui-sans-serif,"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{width:100%;max-width:860px;margin:0 auto;padding:0 clamp(16px,4vw,28px)}
+.ex-top{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:22px 0 8px;flex-wrap:wrap}
+.back{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:13px;font-weight:600;color:var(--muted);border:1px solid var(--line);background:var(--surface);padding:8px 13px;border-radius:10px;transition:color .18s var(--ease),border-color .18s var(--ease),transform .16s var(--ease)}
+.back:hover{color:var(--text);border-color:var(--line-strong)}
+.back:active{transform:scale(.98)}
+.crumb{font-size:12px;letter-spacing:.06em;color:var(--faint);text-transform:uppercase}
+.ex-head{padding:18px 0 0}
+.lesson-line{margin:0 0 6px;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+h1{margin:0;font-family:var(--serif);font-weight:600;font-size:clamp(22px,3.6vw,30px);line-height:1.24;letter-spacing:-.01em}
+.lead{margin:10px 0 0;color:var(--muted);font-size:13.5px;max-width:70ch}
+.bar{position:relative;height:4px;margin:22px 0 10px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden}
+.bar-fill{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,rgba(106,217,193,.55),var(--accent));transition:width .32s var(--ease)}
+.meter{display:flex;justify-content:space-between;gap:12px;font-size:12px;color:var(--faint);font-variant-numeric:tabular-nums;flex-wrap:wrap}
+.meter b{color:var(--muted);font-weight:600}
+
+.tabs{display:flex;gap:6px;margin:18px 0 6px;flex-wrap:wrap}
+.tab{font:inherit;font-size:13px;font-weight:600;padding:9px 14px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer;transition:color .16s var(--ease),border-color .16s var(--ease),background .16s var(--ease)}
+.tab:hover{color:var(--text);border-color:var(--line-strong)}
+.tab.is-on{color:#04110e;background:var(--accent);border-color:var(--accent)}
+
+.chips{display:flex;gap:6px;overflow-x:auto;padding:12px 0 4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;min-width:30px;height:30px;display:grid;place-items:center;font:inherit;font-size:12px;font-variant-numeric:tabular-nums;color:var(--faint);background:var(--surface);border:1px solid var(--line);border-radius:8px;cursor:pointer;transition:color .16s var(--ease),border-color .16s var(--ease),background .16s var(--ease)}
+.chip:hover{color:var(--muted);border-color:var(--line-strong)}
+.chip.is-answered{color:var(--text);border-color:var(--accent-line);background:var(--accent-soft)}
+.chip.is-correct{color:var(--ok);border-color:var(--ok-line);background:var(--ok-soft)}
+.chip.is-wrong{color:var(--bad);border-color:var(--bad-line);background:var(--bad-soft)}
+.chip.is-current{color:#04110e;background:var(--accent);border-color:var(--accent);font-weight:700}
+
+main{padding-bottom:120px}
+.stage{margin-top:14px}
+.q-card{border:1px solid var(--line);border-radius:20px;background:linear-gradient(180deg,var(--surface-2),var(--surface));box-shadow:0 24px 60px -40px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.035);padding:clamp(18px,3.4vw,28px)}
+.q-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.q-index{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.q-kind{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);border:1px solid var(--line);border-radius:999px;padding:3px 9px}
+.q-text{margin:0 0 20px;font-size:16.5px;line-height:1.55;white-space:pre-line;max-width:72ch}
+.q-text b{color:#fff}
+.opts{display:grid;gap:9px}
+.opt{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;font:inherit;font-size:14.5px;color:var(--text);background:var(--surface-3);border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;transition:border-color .16s var(--ease),background .16s var(--ease),transform .12s var(--ease)}
+.opt:hover{border-color:var(--line-strong);background:#202737}
+.opt:active{transform:scale(.995)}
+.opt-key{flex:0 0 auto;width:24px;height:24px;display:grid;place-items:center;border-radius:7px;font-size:12px;font-weight:700;color:var(--muted);background:rgba(255,255,255,.06);border:1px solid var(--line)}
+.opt.is-picked{border-color:var(--accent-line);background:var(--accent-soft)}
+.opt.is-picked .opt-key{color:#04110e;background:var(--accent);border-color:var(--accent)}
+.opt.is-right{border-color:var(--ok-line);background:var(--ok-soft)}
+.opt.is-right .opt-key{color:#04110e;background:var(--ok);border-color:var(--ok)}
+.opt.is-wrong{border-color:var(--bad-line);background:var(--bad-soft)}
+.opt.is-wrong .opt-key{color:#1a0b0b;background:var(--bad);border-color:var(--bad)}
+.opt[aria-disabled="true"]{cursor:default}
+.opt[aria-disabled="true"]:hover{background:var(--surface-3);border-color:var(--line)}
+.seg{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:9px;border:1px solid var(--line);background:var(--surface-3);cursor:pointer;font:inherit;font-size:14px;color:var(--text);transition:border-color .16s var(--ease),background .16s var(--ease)}
+.seg:hover{border-color:var(--line-strong);background:#202737}
+.seg.is-picked{border-color:var(--accent-line);background:var(--accent-soft)}
+.seg.is-right{border-color:var(--ok-line);background:var(--ok-soft)}
+.seg.is-wrong{border-color:var(--bad-line);background:var(--bad-soft)}
+.seg[aria-disabled="true"]{cursor:default}
+.segments{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.acts{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn{font:inherit;font-size:13.5px;font-weight:600;border-radius:11px;padding:11px 18px;cursor:pointer;border:1px solid var(--line-strong);background:var(--surface-3);color:var(--text);transition:transform .14s var(--ease),background .18s var(--ease),border-color .18s var(--ease),opacity .18s var(--ease)}
+.btn:hover{background:#242c3c}
+.btn:active{transform:scale(.98)}
+.btn--primary{background:var(--accent);border-color:var(--accent);color:#04110e}
+.btn--primary:hover{background:#83e3ce;border-color:#83e3ce}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn[disabled]:active{transform:none}
+.hint{font-size:12.5px;color:var(--faint)}
+.solution{margin-top:16px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.025);padding:clamp(15px,3vw,22px);animation:rise .24s var(--ease) both}
+.solution[hidden]{display:none}
+.solution.is-ok{border-color:var(--ok-line);background:var(--ok-soft)}
+.solution.is-bad{border-color:var(--bad-line);background:var(--bad-soft)}
+.solution.is-neutral{border-color:var(--neutral-line);background:var(--neutral-soft)}
+.sol-head{display:flex;align-items:center;gap:9px;margin-bottom:12px;font-size:13px;font-weight:700;letter-spacing:.02em}
+.sol-badge{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 11px;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.sol-badge.ok{color:var(--ok);background:rgba(95,211,154,.16);border:1px solid var(--ok-line)}
+.sol-badge.bad{color:var(--bad);background:rgba(224,138,134,.16);border:1px solid var(--bad-line)}
+.sol-badge.neutral{color:var(--neutral);background:rgba(125,211,252,.14);border:1px solid var(--neutral-line)}
+.sol-key{margin:0 0 10px;font-size:14px;color:var(--text)}
+.sol-key b{color:#fff;letter-spacing:.02em}
+.sol-body{margin:0;font-size:14px;line-height:1.68;color:var(--muted);white-space:pre-line}
+.sol-body b{color:var(--text);font-weight:600}
+.sol-body + .sol-body{margin-top:10px}
+.input{width:100%;font:inherit;font-size:14.5px;color:var(--text);background:var(--surface-3);border:1px solid var(--line);border-radius:12px;padding:12px 14px;resize:vertical;min-height:44px}
+.input:focus{outline:none;border-color:var(--accent-line)}
+textarea.input{min-height:80px}
+.field{margin:12px 0}
+.field label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:6px}
+.ex-nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(10,12,17,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--line)}
+.ex-nav-inner{width:100%;max-width:860px;margin:0 auto;padding:12px clamp(16px,4vw,28px);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.nav-btn{font:inherit;font-size:13.5px;font-weight:600;display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border-radius:11px;border:1px solid var(--line-strong);background:var(--surface-2);color:var(--text);cursor:pointer;transition:transform .14s var(--ease),border-color .18s var(--ease),opacity .18s var(--ease)}
+.nav-btn:hover{border-color:rgba(255,255,255,.24)}
+.nav-btn:active{transform:scale(.98)}
+.nav-btn[disabled]{opacity:.35;cursor:not-allowed;transform:none}
+.nav-count{font-size:12px;color:var(--faint);font-variant-numeric:tabular-nums}
+.foot{padding:26px 0 10px;color:var(--faint);font-size:12.5px;border-top:1px solid var(--line);margin-top:28px}
+.foot a{color:var(--muted)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (max-width:640px){
+  .q-text{font-size:15.5px}
+  .opt{font-size:14px;padding:12px}
+  .acts .btn{flex:1 1 auto}
+  .nav-count{display:none}
+  .ex-nav-inner{padding:10px clamp(14px,4vw,20px)}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
 </style>
 <script src="../../../assets/bakhi/bk-bkt.js?v=9.6.2" data-bkt-head="1"></script>
-<!-- Bá Khí static favicon — assets/bakhi/favicon.svg -->
 <link rel="icon" type="image/svg+xml" href="../../../assets/bakhi/favicon.svg" sizes="any" data-bk-favicon="1">
 <link rel="icon" type="image/png" sizes="32x32" href="../../../assets/bakhi/favicon-32x32.png" data-bk-favicon="1">
 <link rel="icon" type="image/png" sizes="192x192" href="../../../assets/bakhi/favicon-192x192.png" data-bk-favicon="1">
@@ -42,29 +139,59 @@ h1{margin:10px 0 8px;font-size:clamp(26px,5vw,36px);letter-spacing:-.02em}
 <link rel="apple-touch-icon" sizes="180x180" href="../../../assets/bakhi/apple-touch-icon.png" data-bk-favicon="1">
 </head>
 <body>
-<main class="soon">
-  <div class="logo-wrap"><div class="logo-ring"></div><div class="logo">BK</div></div>
-  <p class="brand">Bá Khí</p>
-  <h1>Tiếng Anh</h1>
-  <p class="cat">KTTX · Cuối kì 1</p>
-  <div class="dots" aria-hidden="true"><span></span><span></span><span></span></div>
-  <p class="msg">Coming soon...</p>
-  <p class="sub">Trang này đang được hoàn thiện. Nội dung sẽ sớm xuất hiện — bạn quay lại sau nhé.</p>
-  <a class="home" href="../../../index.html">← Về trang chủ</a>
-</main>
+<div class="wrap">
+  <header class="ex-top">
+    <a class="back" href="../../../index.html"><span aria-hidden="true">←</span> Trang chủ</a>
+    <span class="crumb">Tiếng Anh · KTTX · CK1</span>
+  </header>
 
-<!-- Bá Khí Learning Platform (chỉ thêm thẻ script, không sửa nội dung) -->
+  <div class="ex-head">
+    <p class="lesson-line">Gerund & To-infinitive</p>
+    <h1>TIẾNG ANH CK1 — GERUND & TO-INFINITIVE</h1>
+    <p class="lead">Luyện tập V-ing, To-V, tìm lỗi sai và viết lại câu. Phản hồi ngay từng câu, không giới hạn thời gian.</p>
+    <div class="bar" role="progressbar" aria-label="Tiến độ làm bài" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="bar"><span class="bar-fill" id="barFill"></span></div>
+    <div class="meter">
+      <span id="qIndex">Câu 1/55</span>
+      <span><b id="answeredCount">0</b>/55 đã làm</span>
+      <span><b id="correctCount">0</b> đúng</span>
+    </div>
+    <div class="tabs" id="tabs">
+      <button class="tab is-on" data-part="0">Trắc nghiệm (30)</button>
+      <button class="tab" data-part="1">Tìm lỗi sai (10)</button>
+      <button class="tab" data-part="2">Viết lại câu (15)</button>
+    </div>
+    <div class="chips" id="chips" role="tablist" aria-label="Danh sách câu hỏi"></div>
+  </div>
+
+  <main>
+    <div class="stage" id="stage"></div>
+    <div class="acts" style="margin-top:18px">
+      <button class="btn" id="summaryBtn">Xem tổng kết</button>
+      <button class="btn" id="reviewBtn">Ôn câu sai</button>
+      <button class="btn" id="resetBtn">Làm lại bài</button>
+    </div>
+    <p class="foot">Nguồn: Bộ bài tập ôn tập Gerund (V-ing) & To-infinitive. <a href="../../../index.html">Về trang chủ Bá Khí</a>.</p>
+  </main>
+</div>
+
+<nav class="ex-nav" aria-label="Điều hướng câu hỏi">
+  <div class="ex-nav-inner">
+    <button type="button" class="nav-btn" id="prevBtn"><span aria-hidden="true">←</span> Câu trước</button>
+    <span class="nav-count"><b id="navCount">1</b>/<span id="navTotal">30</span></span>
+    <button type="button" class="nav-btn nav-btn--next" id="nextBtn">Câu sau <span aria-hidden="true">→</span></button>
+  </div>
+</nav>
+
+<!-- Bá Khí Learning Platform -->
 <script src="../../../assets/bakhi/bk-core.js" defer></script>
 <script src="../../../assets/bakhi/bk-supabase.config.js?v=9.6.2" defer></script>
 <script src="../../../assets/bakhi/bk-cache.js?v=9.6.2" defer></script>
 <script src="../../../assets/bakhi/bk-cloud.js?v=9.6.2" data-bk-notify-only="1" defer></script>
 <script src="../../../assets/bakhi/bk-gamification.js?v=9.6.2" defer></script>
-
-<!-- assets/bakhi/shell — avatar tài khoản dùng chung -->
 <script src="../../../assets/bakhi/bk-version.js?v=9.6.2" defer></script>
 <script src="../../../assets/bakhi/bk-profile.js?v=9.6.2" defer></script>
 <script src="../../../assets/bakhi/bk-badges.js?v=9.6.2" defer></script>
-    <script src="../../../assets/bakhi/bk-roles.js?v=9.6.2" defer></script>
+<script src="../../../assets/bakhi/bk-roles.js?v=9.6.2" defer></script>
 <script src="../../../assets/bakhi/bk-shell.js?v=9.6.2" defer></script>
 <script src="../../../assets/bakhi/bk-report.js" defer></script>
     <link rel="stylesheet" href="../../../assets/bakhi/bk-readme.css?v=9.6.2">
@@ -72,10 +199,446 @@ h1{margin:10px 0 8px;font-size:clamp(26px,5vw,36px);letter-spacing:-.02em}
     <script src="../../../assets/bakhi/bk-motion.js?v=9.6.2" defer></script>
     <link rel="stylesheet" href="../../../assets/bakhi/bk-cursor.css?v=9.6.2">
     <script src="../../../assets/bakhi/bk-cursor.js?v=9.6.2" defer></script>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ===== Dữ liệu câu hỏi ===== */
+  var MCQ = [
+    {id:'m1',prompt:'She finished _____ the book last night.',options:['read','to read','reading','reads'],answer:2,rule:'Finish + V-ing',explanation:'Finish + V-ing.'},
+    {id:'m2',prompt:'Her dream is _____ English.',options:['teach','to teaching','teaching','taught'],answer:2,rule:'V-ing làm bổ ngữ sau be',explanation:'V-ing có thể làm bổ ngữ sau động từ be.'},
+    {id:'m3',prompt:'I enjoy _____ books before bed.',options:['read','to read','reading','reads'],answer:2,rule:'Enjoy + V-ing',explanation:'Enjoy + V-ing.'},
+    {id:'m4',prompt:'Do you mind _____ the window?',options:['open','opening','to open','opened'],answer:1,rule:'Mind + V-ing',explanation:'Mind + V-ing.'},
+    {id:'m5',prompt:'He gave up _____ last year.',options:['smoke','to smoke','smoking','smoked'],answer:2,rule:'Give up + V-ing',explanation:'Give up + V-ing.'},
+    {id:'m6',prompt:'They postponed _____ the meeting until Friday.',options:['hold','to hold','holding','held'],answer:2,rule:'Postpone + V-ing',explanation:'Postpone + V-ing.'},
+    {id:'m7',prompt:'She denied _____ the money.',options:['take','taking','to take','took'],answer:1,rule:'Deny + V-ing',explanation:'Deny + V-ing.'},
+    {id:'m8',prompt:'We should avoid _____ plastic bags.',options:['use','to use','using','used'],answer:2,rule:'Avoid + V-ing',explanation:'Avoid + V-ing.'},
+    {id:'m9',prompt:'I am interested _____ learning about other cultures.',options:['at','in','for','with'],answer:1,rule:'Interested in + V-ing',explanation:'Interested in + V-ing; in là giới từ.'},
+    {id:'m10',prompt:'My cousin is good _____ puzzles.',options:['in solving','at solving','at solve','to solve'],answer:1,rule:'Be good at + V-ing',explanation:'Be good at + V-ing.'},
+    {id:'m11',prompt:'Lan is keen _____ new languages.',options:['on learning','in learn','at learning','to learning'],answer:0,rule:'Be keen on + V-ing',explanation:'Be keen on + V-ing.'},
+    {id:'m12',prompt:"I'm looking forward to _____ from you.",options:['hear','hearing','to hear','heard'],answer:1,rule:'Look forward to + V-ing',explanation:'Look forward to + V-ing; to ở đây là giới từ.'},
+    {id:'m13',prompt:'He apologised for _____ late.',options:['be','to be','being','been'],answer:2,rule:'Apologise for + V-ing',explanation:'Apologise for + V-ing.'},
+    {id:'m14',prompt:'The coach succeeded in _____ the team.',options:['motivate','motivating','to motivate','motivated'],answer:1,rule:'Succeed in + V-ing',explanation:'Succeed in + V-ing.'},
+    {id:'m15',prompt:'Please do it instead of _____ about it.',options:['complain','to complain','complaining','complained'],answer:2,rule:'Instead of + V-ing',explanation:'Instead of + V-ing.'},
+    {id:'m16',prompt:'She left without _____ goodbye.',options:['say','saying','to say','said'],answer:1,rule:'Without + V-ing',explanation:'Without + V-ing.'},
+    {id:'m17',prompt:'_____ every day helps you improve.',options:['Practise','Practising','To practising','Practised'],answer:1,rule:'V-ing làm chủ ngữ',explanation:'V-ing làm chủ ngữ.'},
+    {id:'m18',prompt:'He is busy _____ for the school event.',options:['prepare','to prepare','preparing','prepared'],answer:2,rule:'Be busy + V-ing',explanation:'Be busy + V-ing.'},
+    {id:'m19',prompt:'The rain prevented us from _____ outside.',options:['play','to play','playing','played'],answer:2,rule:'Prevent somebody from + V-ing',explanation:'Prevent somebody from + V-ing.'},
+    {id:'m20',prompt:'Can you imagine _____ on another planet?',options:['live','to live','living','lived'],answer:2,rule:'Imagine + V-ing',explanation:'Imagine + V-ing.'},
+    {id:'m21',prompt:"What does 'Stop talking' mean?",options:['Stop in order to talk','Finish talking','Try to talk','Remember talking'],answer:1,rule:'Stop + V-ing',explanation:'Stop + V-ing = dừng việc đang làm.'},
+    {id:'m22',prompt:"What does 'Stop to talk' mean?",options:['Stop talking permanently','Stop another activity in order to talk','Continue talking','Avoid talking'],answer:1,rule:'Stop + to V',explanation:'Stop + to V = dừng việc khác để làm một việc.'},
+    {id:'m23',prompt:"'Remember locking the door' means _____.",options:['remember that you locked it','remember to lock it later','forget to lock it','stop locking it'],answer:0,rule:'Remember + V-ing',explanation:'Remember + V-ing = nhớ đã làm việc gì.'},
+    {id:'m24',prompt:"'Remember to lock the door' means _____.",options:['recall doing it','try locking it','not forget to do it','stop locking it'],answer:2,rule:'Remember + to V',explanation:'Remember + to V = nhớ phải làm việc gì.'},
+    {id:'m25',prompt:"'Try using a dictionary' means _____.",options:['make an effort to use it','experiment with using it','stop using it','remember using it'],answer:1,rule:'Try + V-ing',explanation:'Try + V-ing = thử làm để xem kết quả.'},
+    {id:'m26',prompt:"'Try to use a dictionary' means _____.",options:['experiment with it','make an effort to use it','enjoy using it','give up using it'],answer:1,rule:'Try + to V',explanation:'Try + to V = cố gắng làm việc gì.'},
+    {id:'m27',prompt:'They decided _____ out after class.',options:['go','going','to go','went'],answer:2,rule:'Decide + to V',explanation:'Decide + to V.'},
+    {id:'m28',prompt:'We hope _____ the project before Friday.',options:['finish','finishing','to finish','finished'],answer:2,rule:'Hope + to V',explanation:'Hope + to V.'},
+    {id:'m29',prompt:'I promise _____ you with the presentation.',options:['help','helping','to help','helped'],answer:2,rule:'Promise + to V',explanation:'Promise + to V.'},
+    {id:'m30',prompt:'He refused _____ the invitation.',options:['accept','accepting','to accept','accepted'],answer:2,rule:'Refuse + to V',explanation:'Refuse + to V.'}
+  ];
+
+  var MISTAKE = [
+    {id:'k1',segments:['My sister enjoys','to watch','documentaries','at weekends.'],wrong:1,correction:'watching',rule:'Enjoy + V-ing',explanation:'Enjoy + V-ing.'},
+    {id:'k2',segments:['We are interested','on','studying English','together.'],wrong:1,correction:'in',rule:'Interested in + V-ing',explanation:'Interested in + V-ing; in là giới từ.'},
+    {id:'k3',segments:['He left','without','to saying','goodbye.'],wrong:2,correction:'saying',rule:'Without + V-ing',explanation:'Without + V-ing; bỏ to.'},
+    {id:'k4',segments:['They decided','joining','the volunteer club','yesterday.'],wrong:1,correction:'to join',rule:'Decide + to V',explanation:'Decide + to V.'},
+    {id:'k5',segments:['I look forward','to meet','your classmates','tomorrow.'],wrong:1,correction:'to meeting',rule:'Look forward to + V-ing',explanation:'Look forward to + V-ing; to là giới từ.'},
+    {id:'k6',segments:['She is good','in','solving problems','quickly.'],wrong:1,correction:'at',rule:'Be good at + V-ing',explanation:'Be good at + V-ing.'},
+    {id:'k7',segments:['Please remember','locking','the door','before you leave.'],wrong:1,correction:'to lock',rule:'Remember + to V',explanation:'Remember to V = nhớ phải làm trước khi rời đi.'},
+    {id:'k8',segments:['He stopped','to smoke','two years ago','for his health.'],wrong:1,correction:'smoking',rule:'Stop + V-ing',explanation:'Stop + V-ing = từ bỏ/dừng một thói quen.'},
+    {id:'k9',segments:['The teacher suggested','to work','in pairs','for this activity.'],wrong:1,correction:'working',rule:'Suggest + V-ing',explanation:'Suggest + V-ing.'},
+    {id:'k10',segments:['Travelling','are','a useful way','to learn about culture.'],wrong:1,correction:'is',rule:'Gerund làm chủ ngữ số ít',explanation:'Gerund làm chủ ngữ được xem là số ít.'}
+  ];
+
+  var REWRITE = [
+    {id:'r1',original:'It is exciting for students to learn new things.',hint:'(Learning...)',accepted:['Learning new things is exciting.','Learning new things is exciting'],rule:'It is + adj + to V ↔ V-ing + be + adj',explanation:'Learning new things is exciting.'},
+    {id:'r2',original:'It is no use arguing with him.',hint:'(Arguing...)',accepted:['Arguing with him is useless.','Arguing with him is useless'],rule:'It is no use + V-ing ↔ V-ing + be + useless',explanation:'Arguing with him is useless.'},
+    {id:'r3',original:'I find it difficult to solve this puzzle.',hint:'(I find...)',accepted:['I find solving this puzzle difficult.','I find solving this puzzle difficult'],rule:'S + find it difficult + to V ↔ S + find + V-ing + difficult',explanation:'I find solving this puzzle difficult.'},
+    {id:'r4',original:'She enjoys cooking at home.',hint:'(fond)',accepted:['She is fond of cooking at home.','She is fond of cooking at home'],rule:'S + enjoy + V-ing ↔ S + be fond of + V-ing',explanation:'She is fond of cooking at home.'},
+    {id:'r5',original:'I look forward to seeing you again.',hint:'(can\'t wait)',accepted:["I can't wait to see you again.","I can't wait to see you again"],rule:'S + look forward to + V-ing ↔ S + can\'t wait + to V',explanation:"I can't wait to see you again."},
+    {id:'r6',original:'Nam spends 30 minutes walking to school.',hint:'(takes)',accepted:['It takes Nam 30 minutes to walk to school.','It takes Nam 30 minutes to walk to school'],rule:'S + spend + time + V-ing ↔ It takes + O + time + to V',explanation:'It takes Nam 30 minutes to walk to school.'},
+    {id:'r7',original:'My mother is busy preparing dinner.',hint:'(occupied)',accepted:['My mother is occupied with preparing dinner.','My mother is occupied with preparing dinner'],rule:'S + be busy + V-ing ↔ S + be occupied with + V-ing',explanation:'My mother is occupied with preparing dinner.'},
+    {id:'r8',original:"I couldn't help laughing at the joke.",hint:'(stop)',accepted:["I couldn't stop myself from laughing at the joke.","I couldn't stop myself from laughing at the joke","I couldn't stop laughing at the joke."],rule:"S + can't help + V-ing ↔ S + can't stop + oneself + from + V-ing",explanation:"I couldn't stop myself from laughing at the joke."},
+    {id:'r9',original:'The teacher suggested studying in pairs.',hint:'(should)',accepted:['The teacher suggested that we should study in pairs.','The teacher suggested that we should study in pairs'],rule:'S + suggest + V-ing ↔ S + suggest that + S + should + V',explanation:'The teacher suggested that we should study in pairs.'},
+    {id:'r10',original:"Why don't we visit the museum this weekend?",hint:'(about)',accepted:['How about visiting the museum this weekend?','How about visiting the museum this weekend'],rule:"Why don't we + V...? ↔ How/What about + V-ing?",explanation:'How about visiting the museum this weekend?'},
+    {id:'r11',original:'We have difficulty understanding this rule.',hint:'(find)',accepted:['We find it difficult to understand this rule.','We find it difficult to understand this rule'],rule:'S + have difficulty (in) + V-ing ↔ S + find it difficult + to V',explanation:'We find it difficult to understand this rule.'},
+    {id:'r12',original:'They prevented the children from entering the room.',hint:'(kept)',accepted:['They kept the children from entering the room.','They kept the children from entering the room'],rule:'S + prevent/stop + O + from + V-ing ↔ S + keep + O + from + V-ing',explanation:'They kept the children from entering the room.'},
+    {id:'r13',original:'She is interested in learning Japanese.',hint:'(keen)',accepted:['She is keen on learning Japanese.','She is keen on learning Japanese'],rule:'S + be interested in + V-ing ↔ S + be keen on + V-ing',explanation:'She is keen on learning Japanese.'},
+    {id:'r14',original:'He left and did not say goodbye.',hint:'(without)',accepted:['He left without saying goodbye.','He left without saying goodbye'],rule:'S + leave + without + V-ing',explanation:'He left without saying goodbye.'},
+    {id:'r15',original:'How about going camping this weekend?',hint:'(Why)',accepted:["Why don't we go camping this weekend?","Why don't we go camping this weekend"],rule:"How/What about + V-ing? ↔ Why don't we + V...?",explanation:"Why don't we go camping this weekend?"}
+  ];
+
+  var PARTS = [
+    {name:'Trắc nghiệm',list:MCQ,label:'MCQ'},
+    {name:'Tìm lỗi sai',list:MISTAKE,label:'Mistake'},
+    {name:'Viết lại câu',list:REWRITE,label:'Rewrite'}
+  ];
+
+  var STORAGE_KEY = 'bakhiLearn.en.ck1.gerund.v1';
+  var VERSION = '1.0';
+
+  function normalize(s){return String(s||'').trim().replace(/\s+/g,' ').replace(/[.!?]+$/,'').toLowerCase();}
+
+  var state = {part:0,index:0,answers:{},reviewMode:false,reviewList:[]};
+
+  function loadState(){
+    try{
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if(!raw) return;
+      var d = JSON.parse(raw);
+      if(d && d.version === VERSION && d.answers){state.answers = d.answers;}
+    }catch(e){}
+  }
+  function saveState(){
+    try{localStorage.setItem(STORAGE_KEY, JSON.stringify({version:VERSION,answers:state.answers,updated:Date.now()}));}catch(e){}
+  }
+
+  function allQuestions(){return PARTS[0].list.concat(PARTS[1].list).concat(PARTS[2].list);}
+  function currentList(){return state.reviewMode ? state.reviewList : PARTS[state.part].list;}
+  function currentQ(){var l=currentList();return l[state.index];}
+
+  function isAnswered(q){
+    var a = state.answers[q.id];
+    if(!a) return false;
+    if(q.type==='mcq' || (MCQ.indexOf(q)>=0)) return a.picked!==undefined && a.picked!==null;
+    // mistake
+    if(MISTAKE.indexOf(q)>=0) return !!a.checked;
+    // rewrite
+    return !!a.checked;
+  }
+
+  // tag type
+  MCQ.forEach(function(q){q.type='mcq';});
+  MISTAKE.forEach(function(q){q.type='mistake';});
+  REWRITE.forEach(function(q){q.type='rewrite';});
+
+  function markType(q){ /* already */ }
+
+  function statusOf(q){
+    var a = state.answers[q.id];
+    if(!a || !a.checked) return a && a.picked!==undefined ? 'answered' : 'todo';
+    if(a.correct===true) return 'correct';
+    if(a.correct===false) return 'wrong';
+    return 'neutral';
+  }
+
+  var tabs = document.getElementById('tabs');
+  var chipsEl = document.getElementById('chips');
+  var stage = document.getElementById('stage');
+  var prevBtn = document.getElementById('prevBtn');
+  var nextBtn = document.getElementById('nextBtn');
+  var navCount = document.getElementById('navCount');
+  var navTotal = document.getElementById('navTotal');
+  var qIndex = document.getElementById('qIndex');
+  var answeredCount = document.getElementById('answeredCount');
+  var correctCount = document.getElementById('correctCount');
+  var barFill = document.getElementById('barFill');
+  var bar = document.getElementById('bar');
+
+  function renderTabs(){
+    tabs.querySelectorAll('.tab').forEach(function(b){
+      var p = +b.dataset.part;
+      b.classList.toggle('is-on', !state.reviewMode && p===state.part);
+    });
+  }
+
+  function renderChips(){
+    chipsEl.innerHTML='';
+    var list = currentList();
+    list.forEach(function(q,i){
+      var c = document.createElement('button');
+      c.className='chip';
+      c.textContent = i+1;
+      var st = statusOf(q);
+      if(i===state.index) c.classList.add('is-current');
+      if(st==='correct') c.classList.add('is-correct');
+      else if(st==='wrong') c.classList.add('is-wrong');
+      else if(st==='answered' || st==='neutral') c.classList.add('is-answered');
+      c.addEventListener('click',function(){state.index=i;render();});
+      chipsEl.appendChild(c);
+    });
+  }
+
+  function progress(){
+    var all = allQuestions();
+    var done = all.filter(function(q){return isAnswered(q);}).length;
+    var corr = all.filter(function(q){var a=state.answers[q.id];return a && a.correct===true;}).length;
+    answeredCount.textContent = done;
+    correctCount.textContent = corr;
+    var pct = Math.round(done/all.length*100);
+    barFill.style.width = pct+'%';
+    bar.setAttribute('aria-valuenow',pct);
+    qIndex.textContent = 'Câu '+(state.index+1)+'/'+currentList().length;
+    navCount.textContent = state.index+1;
+    navTotal.textContent = currentList().length;
+  }
+
+  function solutionBox(q,a){
+    var div = document.createElement('div');
+    div.className='solution';
+    var ok = a.correct===true;
+    var neutral = a.correct===null || a.correct===undefined;
+    div.classList.add(ok?'is-ok':(neutral?'is-neutral':'is-bad'));
+    var head = document.createElement('div');
+    head.className='sol-head';
+    var badge = document.createElement('span');
+    badge.className='sol-badge '+(ok?'ok':(neutral?'neutral':'bad'));
+    badge.textContent = ok?'Đúng':(neutral?'Cần đối chiếu':'Chưa đúng');
+    head.appendChild(badge);
+    var rule = document.createElement('span');
+    rule.textContent = q.rule||'';
+    head.appendChild(rule);
+    div.appendChild(head);
+    if(q.type==='mcq'){
+      var key = document.createElement('p');
+      key.className='sol-key';
+      key.innerHTML = 'Đáp án đúng: <b>'+String.fromCharCode(65+q.answer)+'. '+escapeHtml(q.options[q.answer])+'</b>';
+      div.appendChild(key);
+    } else if(q.type==='mistake'){
+      var key2 = document.createElement('p');
+      key2.className='sol-key';
+      key2.innerHTML = 'Cụm sai: <b>'+String.fromCharCode(65+q.wrong)+'</b>; sửa thành: <b>'+escapeHtml(q.correction)+'</b>';
+      div.appendChild(key2);
+    } else {
+      var key3 = document.createElement('p');
+      key3.className='sol-key';
+      key3.innerHTML = 'Câu tham khảo: <b>'+escapeHtml(q.accepted[0])+'</b>';
+      div.appendChild(key3);
+    }
+    var body = document.createElement('p');
+    body.className='sol-body';
+    body.textContent = q.explanation||'';
+    div.appendChild(body);
+    return div;
+  }
+
+  function escapeHtml(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+  function renderMCQ(q){
+    var card = document.createElement('div');
+    card.className='q-card';
+    var meta = document.createElement('div');meta.className='q-meta';
+    meta.appendChild(tag('span','q-index','Câu '+(state.index+1)));
+    meta.appendChild(tag('span','q-kind','Trắc nghiệm'));
+    card.appendChild(meta);
+    var t = document.createElement('p');t.className='q-text';t.textContent=q.prompt;card.appendChild(t);
+    var opts = document.createElement('div');opts.className='opts';
+    var a = state.answers[q.id]||{};
+    q.options.forEach(function(opt,i){
+      var btn = document.createElement('button');
+      btn.className='opt';
+      btn.type='button';
+      if(a.picked===i) btn.classList.add('is-picked');
+      if(a.checked){
+        if(i===q.answer) btn.classList.add('is-right');
+        if(a.picked===i && a.picked!==q.answer) btn.classList.add('is-wrong');
+        btn.setAttribute('aria-disabled','true');
+      }
+      var key = document.createElement('span');key.className='opt-key';key.textContent=String.fromCharCode(65+i);
+      var txt = document.createElement('span');txt.textContent=opt;
+      btn.appendChild(key);btn.appendChild(txt);
+      if(!a.checked){
+        btn.addEventListener('click',function(){
+          a = state.answers[q.id] = {picked:i,checked:true};
+          a.correct = (i===q.answer);
+          saveState();
+          render();
+        });
+      }
+      opts.appendChild(btn);
+    });
+    card.appendChild(opts);
+    if(a.checked){
+      card.appendChild(solutionBox(q,a));
+    }
+    return card;
+  }
+
+  function tag(tagName,cls,text){var n=document.createElement(tagName);n.className=cls;n.textContent=text;return n;}
+
+  function renderMistake(q){
+    var card = document.createElement('div');
+    card.className='q-card';
+    var meta = document.createElement('div');meta.className='q-meta';
+    meta.appendChild(tag('span','q-index','Câu '+(state.index+1)));
+    meta.appendChild(tag('span','q-kind','Tìm lỗi sai'));
+    card.appendChild(meta);
+    var t = document.createElement('p');t.className='q-text';t.textContent='Chọn cụm sai A/B/C/D, sau đó nhập cụm sửa đúng.';card.appendChild(t);
+    var segs = document.createElement('div');segs.className='segments';
+    var a = state.answers[q.id]||{};
+    q.segments.forEach(function(seg,i){
+      var b = document.createElement('button');
+      b.className='seg';
+      b.type='button';
+      b.textContent = String.fromCharCode(65+i)+'. '+seg;
+      if(a.selected===i) b.classList.add('is-picked');
+      if(a.checkedSeg){
+        if(i===q.wrong) b.classList.add('is-right');
+        if(a.selected===i && a.selected!==q.wrong) b.classList.add('is-wrong');
+        b.setAttribute('aria-disabled','true');
+      }
+      if(!a.checkedSeg){
+        b.addEventListener('click',function(){
+          var aa = state.answers[q.id] = state.answers[q.id]||{};
+          aa.selected = i;
+          aa.checkedSeg = true;
+          aa.correctSeg = (i===q.wrong);
+          saveState();
+          render();
+        });
+      }
+      segs.appendChild(b);
+    });
+    card.appendChild(segs);
+
+    if(a.checkedSeg){
+      var fb = document.createElement('p');
+      fb.className='hint';
+      fb.textContent = a.correctSeg ? 'Đúng vị trí cụm sai. Nhập cụm sửa đúng bên dưới.' : 'Chưa đúng vị trí. Bạn có thể chọn lại (bấm làm lại câu để reset).';
+      fb.style.color = a.correctSeg ? 'var(--ok)' : 'var(--bad)';
+      card.appendChild(fb);
+    }
+
+    if(a.correctSeg){
+      var field = document.createElement('div');field.className='field';
+      var lab = document.createElement('label');lab.textContent='Cụm thay thế';field.appendChild(lab);
+      var inp = document.createElement('input');inp.className='input';inp.type='text';inp.value=a.correctionText||'';
+      inp.placeholder='Nhập cụm sửa đúng...';
+      inp.addEventListener('change',checkMistakeCorrection);
+      inp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();checkMistakeCorrection.call(inp);}});
+      field.appendChild(inp);
+      card.appendChild(field);
+    }
+
+    if(a.checked){
+      card.appendChild(solutionBox(q,a));
+    }
+    return card;
+
+    function checkMistakeCorrection(){
+      var aa = state.answers[q.id];
+      var val = this.value;
+      aa.correctionText = val;
+      var ok = normalize(val)===normalize(q.correction);
+      aa.correctCorrection = ok;
+      aa.checked = true;
+      aa.correct = (aa.correctSeg && ok);
+      saveState();
+      render();
+    }
+  }
+
+  function renderRewrite(q){
+    var card = document.createElement('div');
+    card.className='q-card';
+    var meta = document.createElement('div');meta.className='q-meta';
+    meta.appendChild(tag('span','q-index','Câu '+(state.index+1)));
+    meta.appendChild(tag('span','q-kind','Viết lại câu'));
+    card.appendChild(meta);
+    var orig = document.createElement('p');orig.className='q-text';orig.textContent=q.original;card.appendChild(orig);
+    var hint = document.createElement('p');hint.className='hint';hint.textContent='Gợi ý: '+q.hint;card.appendChild(hint);
+    var a = state.answers[q.id]||{};
+    var field = document.createElement('div');field.className='field';
+    var lab = document.createElement('label');lab.textContent='Câu viết lại';field.appendChild(lab);
+    var ta = document.createElement('textarea');ta.className='input';ta.value=a.text||'';
+    ta.placeholder='Nhập câu viết lại...';
+    var checkFn = function(){
+      var aa = state.answers[q.id] = state.answers[q.id]||{};
+      aa.text = ta.value;
+      var n = normalize(ta.value);
+      var ok = q.accepted.some(function(x){return normalize(x)===n;});
+      aa.checked = true;
+      aa.correct = ok;
+      aa.neutral = !ok;
+      saveState();
+      render();
+    };
+    ta.addEventListener('blur',checkFn);
+    ta.addEventListener('keydown',function(e){if(e.key==='Enter' && (e.ctrlKey||e.metaKey)){e.preventDefault();checkFn();}});
+    field.appendChild(ta);
+    card.appendChild(field);
+    var acts = document.createElement('div');acts.className='acts';
+    var showBtn = document.createElement('button');showBtn.className='btn';showBtn.textContent='Hiện đáp án tham khảo';
+    showBtn.addEventListener('click',function(){
+      var aa = state.answers[q.id] = state.answers[q.id]||{};
+      if(!aa.checked){aa.checked=true;aa.correct=null;aa.neutral=true;saveState();}
+      render();
+    });
+    acts.appendChild(showBtn);
+    card.appendChild(acts);
+    if(a.checked){
+      var box = solutionBox(q,a);
+      // adjust correct flag for neutral
+      if(a.correct===null) box.classList.remove('is-bad'); box.classList.add('is-neutral');
+      var badge = box.querySelector('.sol-badge');
+      if(badge){badge.className='sol-badge neutral';badge.textContent='Cần đối chiếu';}
+      card.appendChild(box);
+    }
+    return card;
+  }
+
+  function render(){
+    renderTabs();
+    var q = currentQ();
+    stage.innerHTML='';
+    if(!q){
+      stage.appendChild(tag('p','hint','Không có câu hỏi.'));
+    } else if(q.type==='mcq') stage.appendChild(renderMCQ(q));
+    else if(q.type==='mistake') stage.appendChild(renderMistake(q));
+    else stage.appendChild(renderRewrite(q));
+    renderChips();
+    progress();
+    prevBtn.disabled = state.index===0;
+    nextBtn.disabled = state.index===currentList().length-1;
+  }
+
+  prevBtn.addEventListener('click',function(){if(state.index>0){state.index--;render();}});
+  nextBtn.addEventListener('click',function(){if(state.index<currentList().length-1){state.index++;render();}});
+
+  tabs.querySelectorAll('.tab').forEach(function(b){
+    b.addEventListener('click',function(){
+      state.reviewMode=false;
+      state.part=+b.dataset.part;
+      state.index=0;
+      render();
+    });
+  });
+
+  document.getElementById('summaryBtn').addEventListener('click',showSummary);
+  document.getElementById('reviewBtn').addEventListener('click',startReview);
+  document.getElementById('resetBtn').addEventListener('click',function(){
+    if(!confirm('Xóa toàn bộ tiến độ hiện tại?')) return;
+    state.answers={};state.reviewMode=false;state.part=0;state.index=0;
+    saveState();render();
+  });
+
+  function showSummary(){
+    var all = allQuestions();
+    var done = all.filter(isAnswered).length;
+    var corr = all.filter(function(q){var a=state.answers[q.id];return a&&a.correct===true;}).length;
+    var wrong = all.filter(function(q){var a=state.answers[q.id];return a && a.checked && a.correct===false;});
+    var msg = 'Hoàn thành: '+done+'/'+all.length+'\nĐúng: '+corr+'\nCần xem lại: '+wrong.length+'\n\nDanh sách câu sai/chưa chắc:\n'+wrong.map(function(q){return '- '+q.id.toUpperCase();}).join('\n');
+    alert(msg);
+  }
+
+  function startReview(){
+    var wrong = allQuestions().filter(function(q){var a=state.answers[q.id];return a && a.checked && a.correct!==true;});
+    if(wrong.length===0){alert('Chưa có câu sai/chưa chắc.');return;}
+    state.reviewMode=true;
+    state.reviewList=wrong;
+    state.index=0;
+    render();
+  }
+
+  loadState();
+  render();
+})();
+</script>
 </body>
 </html>
+    <link rel="stylesheet" href="../../../assets/bakhi/bk-tokens.css?v=9.6.2">
     <link rel="stylesheet" href="../../../assets/bakhi/bk-themes.css?v=9.6.2">
 <script src="../../../assets/bakhi/bk-themes.js?v=9.6.2" defer></script>
     <link rel="stylesheet" href="../../../assets/bakhi/bk-ai-tutor.css?v=9.6.2">
-<script src="../../../assets/bakhi/bk-ai-tutor.js?v=9.6.2" defer></script>
-    <link rel="stylesheet" href="../../../assets/bakhi/bk-tokens.css?v=9.6.2"><!-- assets/bakhi/bk-rebirth — Quiet Graphite --><link rel="stylesheet" href="../../../assets/bakhi/bk-rebirth.css?v=9.6.2" data-bk-rebirth="css"><script src="../../../assets/bakhi/bk-rebirth.js?v=9.6.2" defer data-bk-rebirth="js"></script>
+<script src="../../../assets/bakhi/bk-ai-tutor.js?v=9.6.2" defer></script><!-- assets/bakhi/bk-rebirth — Quiet Graphite --><link rel="stylesheet" href="../../../assets/bakhi/bk-rebirth.css?v=9.6.2" data-bk-rebirth="css"><script src="../../../assets/bakhi/bk-rebirth.js?v=9.6.2" defer data-bk-rebirth="js"></script>
