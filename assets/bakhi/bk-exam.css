@@ -48,7 +48,7 @@ body {
 
 /* ------------------------------- Khung trang ---------------------------- */
 
-body > header {
+body > header:not(.bk-chrome) {
     position: sticky;
     top: 0;
     z-index: 30;
@@ -59,7 +59,7 @@ body > header {
     color: var(--bk-text, #ffe4eb) !important;
 }
 
-body > header > div {
+body > header:not(.bk-chrome) > div {
     max-width: var(--bkx-max);
     margin-inline: auto;
     padding: 12px var(--bkx-pad);
@@ -70,7 +70,7 @@ body > header > div {
     flex-wrap: wrap;
 }
 
-body > header h1 {
+body > header:not(.bk-chrome) h1 {
     color: inherit !important;
     font-size: clamp(15px, 1.6vw, 17px) !important;
     line-height: 1.3;
@@ -78,11 +78,11 @@ body > header h1 {
     margin: 0;
 }
 
-body > header h2 {
+body > header:not(.bk-chrome) h2 {
     margin: 0;
 }
 
-body > header p {
+body > header:not(.bk-chrome) p {
     color: var(--bk-text-3, #ad8b99) !important;
 }
 
@@ -132,8 +132,8 @@ main a {
 /* -------------------------------- Nút ----------------------------------- */
 
 main button,
-body > header button,
-body > header a[class*="bg-"],
+body > header:not(.bk-chrome) button,
+body > header:not(.bk-chrome) a[class*="bg-"],
 main .btn {
     font-family: inherit;
     border-radius: 11px;
@@ -154,7 +154,7 @@ main .btn {
 
 main button:active,
 main .btn:active,
-body > header button:active {
+body > header:not(.bk-chrome) button:active {
     transform: scale(.98);
 }
 
@@ -175,14 +175,14 @@ main button[class*="bg-amber-6"],
 main button[class*="bg-blue-6"],
 main button[class*="bg-brand-6"],
 main button[class*="bg-gradient-to"],
-body > header button[class*="bg-emerald-6"],
-body > header button[class*="bg-indigo-6"],
-body > header button[class*="bg-rose-6"],
-body > header a[class*="bg-emerald-6"],
-body > header a[class*="bg-indigo-6"],
-body > header a[class*="bg-rose-6"],
-body > header a[class*="bg-purple-6"],
-body > header a[class*="bg-gradient-to"],
+body > header:not(.bk-chrome) button[class*="bg-emerald-6"],
+body > header:not(.bk-chrome) button[class*="bg-indigo-6"],
+body > header:not(.bk-chrome) button[class*="bg-rose-6"],
+body > header:not(.bk-chrome) a[class*="bg-emerald-6"],
+body > header:not(.bk-chrome) a[class*="bg-indigo-6"],
+body > header:not(.bk-chrome) a[class*="bg-rose-6"],
+body > header:not(.bk-chrome) a[class*="bg-purple-6"],
+body > header:not(.bk-chrome) a[class*="bg-gradient-to"],
 main a[class*="bg-gradient-to"],
 main .btn--primary {
     background: var(--bkx-accent) !important;
@@ -217,7 +217,7 @@ main select:focus {
     box-shadow: 0 0 0 3px rgb(255 182 193 / .16);
 }
 
-:where(main, body > header) :focus-visible {
+:where(main, body > header:not(.bk-chrome)) :focus-visible {
     outline: 2px solid var(--bkx-accent);
     outline-offset: 2px;
 }
@@ -241,14 +241,14 @@ body > footer {
 
 @media (hover: hover) and (pointer: fine) {
     main button:hover,
-    body > header button:hover {
+    body > header:not(.bk-chrome) button:hover {
         background: var(--bk-hover, #1b1b2b);
         border-color: var(--bk-line-strong, rgb(196 181 253 / .3));
     }
 }
 
 @media (max-width: 640px) {
-    body > header > div {
+    body > header:not(.bk-chrome) > div {
         padding: 10px var(--bkx-pad);
     }
 
@@ -261,14 +261,14 @@ body > footer {
     }
 
     main button,
-    body > header button {
+    body > header:not(.bk-chrome) button {
         min-height: 42px;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
     main button,
-    body > header button,
+    body > header:not(.bk-chrome) button,
     main .btn {
         transition: none;
     }
