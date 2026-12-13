@@ -2,6 +2,32 @@
 
 Mọi thay đổi đáng chú ý của Bá Khí. Định dạng dựa trên Keep a Changelog.
 
+## [9.6.3] — 2026-12-13
+
+**v9.6.3 — Trang không còn mất tiêu đề H1; trạng thái đã đọc/đã xoá thông báo giữ nguyên khi chuyển trang hoặc tải lại.**
+Không đổi API Supabase, schema hay nội dung giáo dục.
+
+### Sửa lỗi
+
+- **Mất tiêu đề trang (H1) trên các trang danh sách:** `hideLegacyChrome()` trong
+  `bk-rebirth.js` coi mọi `<header>` là thanh điều hướng cũ nên ẩn cả hero tiêu đề.
+  Nay chỉ ẩn thanh điều hướng: giữ `<header>` khi có `<h1>`, không có `nav`,
+  không phải link về trang chủ và không sticky/fixed. Ba trang được giữ hero:
+  `kttx/ck1/hoa/indexhoa.html`, `ktck1/van/indexvan.html`, `kttx/gk1/sinh/tuduy.html`.
+- **Thông báo đã đọc không giữ khi tải lại (chưa gắn hồ sơ):** `markRead()` và
+  `markAllRead()` trong `bk-cloud.js` chỉ ghi vào `bakhiNotifyReads.v1` ở chế độ
+  chỉ thông báo, nên ở trang chủ chưa gắn hồ sơ học sinh trạng thái đã đọc bị mất.
+  Nay hai hàm lưu cục bộ trong mọi trường hợp chưa gắn hồ sơ; trạng thái đã xoá
+  vẫn dùng `bakhiNotifyDismissed.v1` như trước.
+
+### Cải tiến
+
+- **Đồng bộ giữa các tab:** thêm listener `storage` cho `bakhiNotifyReads.v1`
+  cạnh listener của `bakhiNotifyDismissed.v1`, nên tab đang mở cập nhật chuông
+  và bảng thông báo ngay khi tab khác đánh dấu đã đọc.
+- **Ba trang cổng đề dùng `?v=` hiện hành:** `ktck1/{hoa,tin,van}/de-thi/index.html`
+  còn trỏ `bk-version`, `bk-profile`, `bk-badges`, `bk-roles`, `bk-shell` ở `?v=7.1.0`.
+
 ## [9.6.2] — 2026-12-01
 
 **v9.6.2 — Mọi trang làm bài dùng chung một bố cục; tính năng bắt buộc của trang làm bài được ghi thành tài liệu.**

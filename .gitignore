@@ -15,3 +15,6 @@ rust-backend/target/
 
 # Phụ thuộc Node của công cụ (tools/agentmail)
 node_modules/
+
+# Anh chup man hinh do agent tao khi kiem tra giao dien (khong phai ma nguon)
+docs/redesign/screens/

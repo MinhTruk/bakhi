@@ -1,0 +1,18 @@
+{
+  "name": "bakhi-agentmail",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Hộp thư riêng của agent cho dự án Bá Khí: tạo inbox, gửi thư, nhận trả lời qua webhook có xác thực chữ ký.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test agent.test.mjs",
+    "inbox": "node --env-file-if-exists=../../.env agent.mjs inbox",
+    "send": "node --env-file-if-exists=../../.env agent.mjs send",
+    "reply": "node --env-file-if-exists=../../.env agent.mjs reply",
+    "webhook": "node --env-file-if-exists=../../.env agent.mjs webhook"
+  },
+  "dependencies": {
+    "agentmail": "0.5.54",
+    "svix": "2.11.1"
+  }
+}
