@@ -1,0 +1,3 @@
+-- Bản ghi lịch sử: migration này đã được áp trực tiếp lên project production
+-- (2026-11-29 01:05 UTC) trước khi có tệp trong repo. Nội dung SQL rỗng để
+-- `supabase db push` so khớp được hai bên; không chạy lại thay đổi nào.
