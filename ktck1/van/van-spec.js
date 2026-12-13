@@ -14,6 +14,8 @@ window.BK_SPEC.van = {
   questions: 7,
   prompts: 7,
   lead: 'Ma trận và bản đặc tả đề kiểm tra cuối học kỳ I môn Ngữ văn 11. Đề gồm hai phần: Đọc hiểu văn bản nghị luận (60%) và Viết văn bản nghị luận xã hội (40%).',
+  guideHref: 'indexvan.html',
+  guideLabel: '← Hướng dẫn giải KTCK1 2025–2026 (trang cũ)',
   stats: [
     { label: 'Thời gian', value: '90 phút' },
     { label: 'Tổng điểm', value: '10' },

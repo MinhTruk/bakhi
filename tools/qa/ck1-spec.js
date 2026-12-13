@@ -68,6 +68,21 @@ for (const [page, key, dataFile, subject] of PAGES) {
   const call = w.BKAITutor.calls[0];
   ok(!!call && String(call.ctx.subject).includes(subject), 'Hỏi AI gửi đúng môn');
   ok(!!call && call.ctx.lesson.includes('KTCK1'), 'Hỏi AI gửi đúng ngữ cảnh kỳ thi');
+  if (key === 'van') {
+    const guide = qsa('.bks-guide a');
+    ok(guide.length === 1 && guide[0].getAttribute('href') === 'indexvan.html', 'Văn có lối sang trang hướng dẫn giải cũ');
+  } else {
+    ok(qsa('.bks-guide').length === 0, 'môn không có trang cũ thì không thêm lối thừa');
+  }
+}
+
+// Thẻ Ngữ Văn ở thư mục KTCK1 trỏ trang ma trận, không trỏ trang hướng dẫn giải cũ
+{
+  console.log('lối vào Văn ở trang chủ');
+  const home = read('index.html');
+  ok(/['"]ktck1\/van['"]\s*:\s*['"]indexmatran\.html['"]/.test(home), 'cardRoutes ghi ktck1/van → indexmatran.html');
+  ok(/cardRoutes\[configKey\]\s*\|\|/.test(home), 'thẻ môn dùng cardRoutes để chọn tệp');
+  ok(/href="\$\{basePath\}\/\$\{sub\.id\}\/\$\{targetFile\}"/.test(home), 'href của thẻ dùng tệp đã chọn');
 }
 
 // Bộ lọc mức độ: chọn "Nhận biết" ở trang Văn

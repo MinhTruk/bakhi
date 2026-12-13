@@ -61,6 +61,9 @@
       el('p', { class: 'bks-eyebrow', text: 'KTCK1 · Ma trận & bản đặc tả' }),
       el('h1', { class: 'bks-title' }, [cfg.subject + ' ', el('em', { text: cfg.grade })]),
       el('p', { class: 'bks-lead', text: cfg.lead || '' }),
+      cfg.guideHref ? el('p', { class: 'bks-guide' }, [
+        el('a', { href: cfg.guideHref, text: cfg.guideLabel || 'Trang hướng dẫn' })
+      ]) : null,
       meta
     ]);
   }

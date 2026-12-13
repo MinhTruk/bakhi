@@ -45,8 +45,8 @@
       }
     },
     "index.html": {
-      "hash": "22e10754f6c44715074087b6bad790591b13ff09c809f5ac05a9a0ed57c3c382",
-      "bytes": 176169,
+      "hash": "615a8f72b4c9617e2a365b863d3b5e8664140ca6a4706f1540977fff9d72fc9e",
+      "bytes": 176634,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -2108,6 +2108,13 @@
         "ktck1/hoa/indexhoa.html",
         "ktck1/tin/indextin.html",
         "ktck1/van/indexmatran.html (mới)"
+      ]
+    },
+    {
+      "at": "2026-12-13T16:25:42.839Z",
+      "reason": "Trang giao diện không chứa nội dung giáo dục: viết lại có chủ đích hoặc bổ sung vào baseline. Không có tệp môn/bài học nào thay đổi.",
+      "files": [
+        "index.html"
       ]
     }
   ]

@@ -742,6 +742,12 @@
             { path: 'ktck2', examType: 'KTCK', semester: 'CK2', key: 'ktck2' }
         ];
 
+        // Thẻ môn nào mở trang khác với tên mặc định (index<viết tắt>.html).
+        // Văn: trang ma trận KTCK1 nằm ở indexmatran.html; nội dung cũ vẫn giữ nguyên.
+        const cardRoutes = {
+            'ktck1/van': 'indexmatran.html'
+        };
+
         // =========================================================================
         // CẤU HÌNH HIGHLIGHT TRUE / FALSE THEO ĐỊNH DANH YÊU CẦU:
         // - kttx/[kỳ]/[môn]
@@ -926,8 +932,10 @@
                     const configKey = `${examKey}/${sub.id}`;
                     const isHighlighted = highlightsMap[configKey] === true;
                     
+                    // Thẻ môn có thể trỏ trang khác tên mặc định (xem cardRoutes).
+                    const targetFile = cardRoutes[configKey] || sub.indexFile;
                     const cardBase = 'p-2.5 border rounded-lg flex items-center space-x-2.5 text-xs transition group shadow-sm';
-                    const devPath = `<span class="dev-path">${basePath}/${sub.id}/${sub.indexFile}</span>`;
+                    const devPath = `<span class="dev-path">${basePath}/${sub.id}/${targetFile}</span>`;
 
                     // Chưa highlight (false): đỏ + khóa. Dùng <div> thay vì <a> nên không có href để bấm vào.
                     if (!isHighlighted) {
@@ -942,7 +950,7 @@
 
                     // Đã highlight (true): xanh lá + mở để bấm vào
                     return `
-                        <a href="${basePath}/${sub.id}/${sub.indexFile}" class="${cardBase} hl-open border-emerald-500/80 dark:border-emerald-500/60 bg-emerald-50/80 dark:bg-emerald-950/40 ring-1 ring-emerald-500/50 text-slate-700 dark:text-slate-100 hover:bg-emerald-100/80 dark:hover:bg-emerald-900/40 hover:border-emerald-500">
+                        <a href="${basePath}/${sub.id}/${targetFile}" class="${cardBase} hl-open border-emerald-500/80 dark:border-emerald-500/60 bg-emerald-50/80 dark:bg-emerald-950/40 ring-1 ring-emerald-500/50 text-slate-700 dark:text-slate-100 hover:bg-emerald-100/80 dark:hover:bg-emerald-900/40 hover:border-emerald-500">
                             <span class="subj-ico ${sub.color}"><i class="fa-solid ${sub.icon}"></i></span>
                             <span class="truncate font-medium">${sub.name}</span>${devPath}
                             <span class="ml-auto w-2 h-2 rounded-full bg-emerald-500 badge-dot"></span>
