@@ -45,8 +45,8 @@
       }
     },
     "index.html": {
-      "hash": "3498da80055ceeba6646f9b868f38273aa5f0a81cb54b088e368dc92f5d629d9",
-      "bytes": 175630,
+      "hash": "d890879290a0af0a00571e343f6f93773e157453abc80a0c8304c1f3591b7dac",
+      "bytes": 175629,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -745,8 +745,8 @@
       }
     },
     "kttx/ck1/anh/indexanh.html": {
-      "hash": "8afb5185dc719b82002d64f48f90c883c231a1380483ded8862b650b3566e3d8",
-      "bytes": 43465,
+      "hash": "f12bf62ab558c59db9b3d86f49bc77ae5da68fec12f98acf519333b4e07914a0",
+      "bytes": 45897,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -843,14 +843,14 @@
       }
     },
     "kttx/ck1/tin/indextin.html": {
-      "hash": "5114504926c27814f8b3936425adfa336ea8d370ca87b617b719472212f0e572",
-      "bytes": 6137,
+      "hash": "b47ad2ed08be1f06bbf623994c5240bfda4723c9aceb31aa7de972cdd20839f7",
+      "bytes": 37362,
       "stats": {
         "correctAnswer": 0,
-        "correctField": 0,
-        "explanation": 0,
-        "questionField": 0,
-        "optionsArray": 0,
+        "correctField": 1,
+        "explanation": 2,
+        "questionField": 7,
+        "optionsArray": 3,
         "essayBank": 0,
         "mcqBank": 0,
         "tfBank": 0
@@ -1837,8 +1837,8 @@
       }
     },
     "kttx/ck1/hoa/bai-5-de-1.html": {
-      "hash": "6b7499d6ed88a6e3d634d01939b33a25f89bf3b53ba16d1f31dc534f10f9266c",
-      "bytes": 55473,
+      "hash": "a4fc1df5240197e137aa428f2284bfc158a904eb46a5fbb112b85da0e96fe61f",
+      "bytes": 55948,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -2049,6 +2049,41 @@
       "reason": "Trang giao diện không chứa nội dung giáo dục: viết lại có chủ đích hoặc bổ sung vào baseline. Không có tệp môn/bài học nào thay đổi.",
       "files": [
         "index.html"
+      ]
+    },
+    {
+      "at": "2026-12-13T14:06:34.889Z",
+      "reason": "Trang giao diện không chứa nội dung giáo dục: viết lại có chủ đích hoặc bổ sung vào baseline. Không có tệp môn/bài học nào thay đổi.",
+      "files": [
+        "kttx/ck1/tin/indextin.html"
+      ]
+    },
+    {
+      "at": "2026-12-13T14:21:16.196Z",
+      "reason": "Trang giao diện không chứa nội dung giáo dục: viết lại có chủ đích hoặc bổ sung vào baseline. Không có tệp môn/bài học nào thay đổi.",
+      "files": [
+        "kttx/ck1/tin/indextin.html"
+      ]
+    },
+    {
+      "at": "2026-12-13T14:25:58.736Z",
+      "reason": "Trang giao diện không chứa nội dung giáo dục: viết lại có chủ đích hoặc bổ sung vào baseline. Không có tệp môn/bài học nào thay đổi.",
+      "files": [
+        "index.html"
+      ]
+    },
+    {
+      "at": "2026-12-13T14:48:05.149Z",
+      "reason": "Trang giao diện không chứa nội dung giáo dục: viết lại có chủ đích hoặc bổ sung vào baseline. Không có tệp môn/bài học nào thay đổi.",
+      "files": [
+        "kttx/ck1/anh/indexanh.html"
+      ]
+    },
+    {
+      "at": "2026-12-13T14:48:05.540Z",
+      "reason": "Trang giao diện không chứa nội dung giáo dục: viết lại có chủ đích hoặc bổ sung vào baseline. Không có tệp môn/bài học nào thay đổi.",
+      "files": [
+        "kttx/ck1/hoa/bai-5-de-1.html"
       ]
     }
   ]

@@ -55,7 +55,39 @@ không thuộc nhóm này.
   người dùng đi qua `BK.store`.
 - Không gửi `student_id` từ trình duyệt; dữ liệu máy chủ chỉ qua Edge Function.
 
-## 3. Thêm một đề mới
+## 3. Mô-đun xáo trộn dùng chung
+
+`assets/bakhi/bk-shuffle.js` → `window.BKShuffle`. Mọi trang làm bài mới dùng
+tệp này, không viết lại Fisher-Yates trong từng trang.
+
+- `shuffleArray(list)` — trả mảng mới; mảng rỗng/đầu vào sai trả `[]`.
+- `shuffleQuestions(list)` — sao chép câu hỏi rồi xáo thứ tự; giữ `id` câu và
+  `id` phương án.
+- `shuffleOptions(question)` — sao chép câu hỏi, xáo thứ tự phương án. Đáp án
+  là **id phương án** nên đi theo phương án. Dữ liệu cũ dùng chỉ số
+  (`answer: 2`) được chuyển sang chỉ số mới.
+- Không sửa dữ liệu gốc; không dùng `sort(() => Math.random() - 0.5)`.
+- Cổng kiểm tra: `node tools/qa/tin11-quiz.js` (tĩnh, không cần jsdom).
+
+### Trạng thái xáo trộn trong repo
+
+| Trang | Câu hỏi | Đáp án | Ghi chú |
+|---|---|---|---|
+| `kttx/ck1/tin/indextin.html` | Có | Có | Dùng `BKShuffle` (mới) |
+| `kttx/ck1/hoa/bai-5-de-1.html` | Có | Có | Dùng `BKShuffle`; ngân hàng nằm trong HTML |
+| `kttx/ck1/anh/indexanh.html` | Có | Có | Dùng `BKShuffle`; thứ tự phương án lưu trong `localStorage` để giữ tiến độ |
+| `kttx/gk1/ly/lythuyet1-3`, `congthuc1-3`, `bai_thi_1-2` | Có | Có | Hàm `shuffleArray` cục bộ |
+| `kttx/gk1/su/su`, `su2-4` | Có | Có | Hàm cục bộ |
+| `kttx/gk1/gdqp/qp1-3` | Có | Có | Hàm cục bộ |
+| `kttx/gk1/tin/tin.html` | Có | Có | Hàm cục bộ |
+| `ktgk1/{su,ly,tin,toan}/*1.html`, `ktgk1/sinh/indexsinh.html`, `ktgk1/gdqp/qp1.html` | Có | Có | Hàm cục bộ |
+| `ktck1/**`, `ktck2/**`, `ktgk2/**` | — | — | Không có ngân hàng trắc nghiệm |
+
+Hai trang còn thiếu xáo trộn có mã chấm bài nằm trực tiếp trong HTML, nên mọi
+thay đổi đều làm đổi hash nội dung giáo dục. Muốn bổ sung phải làm thành một
+thay đổi riêng, có `content-integrity-refresh` được duyệt — không sửa lén.
+
+## 4. Thêm một đề mới
 
 1. Sao chép `kttx/ck1/hoa/bai-5-de-1.html`, thay `QUESTIONS` và phần đầu trang
    (`lesson-line`, `h1`, `lead`, liên kết quay lại danh sách đề).

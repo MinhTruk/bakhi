@@ -64,7 +64,7 @@
         {"u":"kttx/ck1/ly/indexly.html","t":"Vật Lý · KTTX · Cuối kì 1 — Coming soon | Bá Khí","n":"Vật Lý","s":"ly","e":"KTTX · CK1","k":"ly Vật Lý KTTX · CK1 indexly"},
         {"u":"kttx/ck1/sinh/indexsinh.html","t":"Sinh Học · KTTX · Cuối kì 1 — Coming soon | Bá Khí","n":"Sinh Học","s":"sinh","e":"KTTX · CK1","k":"sinh Sinh Học KTTX · CK1 indexsinh"},
         {"u":"kttx/ck1/su/indexsu.html","t":"Lịch Sử · KTTX · Cuối kì 1 — Coming soon | Bá Khí","n":"Lịch Sử","s":"su","e":"KTTX · CK1","k":"su Lịch Sử KTTX · CK1 indexsu"},
-        {"u":"kttx/ck1/tin/indextin.html","t":"Tin Học · KTTX · Cuối kì 1 — Coming soon | Bá Khí","n":"Tin Học","s":"tin","e":"KTTX · CK1","k":"tin Tin Học KTTX · CK1 indextin"},
+        {"u":"kttx/ck1/tin/indextin.html","t":"Ôn tập Tin học 11 – Kiểm tra 15 phút lần 2, học kì 1 | Bá Khí","n":"","s":"tin","e":"KTTX · CK1","k":"tin Tin Học KTTX · CK1 indextin"},
         {"u":"kttx/ck1/toan/indextoan.html","t":"Toán Học · KTTX · Cuối kì 1 — Coming soon | Bá Khí","n":"Toán Học","s":"toan","e":"KTTX · CK1","k":"toan Toán KTTX · CK1 indextoan"},
         {"u":"kttx/ck1/van/indexvan.html","t":"Ngữ Văn · KTTX · Cuối kì 1 — Coming soon | Bá Khí","n":"Ngữ Văn","s":"van","e":"KTTX · CK1","k":"van Ngữ Văn KTTX · CK1 indexvan"},
         {"u":"kttx/ck2/anh/indexanh.html","t":"Tiếng Anh · KTTX · Cuối kì 2 — Coming soon | Bá Khí","n":"Tiếng Anh","s":"anh","e":"KTTX · CK2","k":"anh Tiếng Anh KTTX · CK2 indexanh"},

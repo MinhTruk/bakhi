@@ -199,6 +199,7 @@ textarea.input{min-height:80px}
     <script src="../../../assets/bakhi/bk-motion.js?v=9.6.2" defer></script>
     <link rel="stylesheet" href="../../../assets/bakhi/bk-cursor.css?v=9.6.2">
     <script src="../../../assets/bakhi/bk-cursor.js?v=9.6.2" defer></script>
+<script src="../../../assets/bakhi/bk-shuffle.js?v=9.6.2"></script>
 
 <script>
 (function () {
@@ -274,6 +275,71 @@ textarea.input{min-height:80px}
     {name:'Tìm lỗi sai',list:MISTAKE,label:'Mistake'},
     {name:'Viết lại câu',list:REWRITE,label:'Rewrite'}
   ];
+
+  /* ===== Xáo trộn phương án bằng module dùng chung (BKShuffle) =====
+     Thứ tự phương án được lưu lại để chỉ số "picked" trong localStorage
+     vẫn trỏ đúng phương án sau khi tải lại trang. */
+  var ORDER_KEY = 'bakhiLearn.en.ck1.gerund.order.v1';
+
+  function loadOrders() {
+    try {
+      var d = JSON.parse(localStorage.getItem(ORDER_KEY));
+      return d && typeof d === 'object' ? d : {};
+    } catch (e) { return {}; }
+  }
+
+  function saveOrders(o) {
+    try { localStorage.setItem(ORDER_KEY, JSON.stringify(o)); } catch (e) {}
+  }
+
+  function validOrder(perm, n) {
+    if (!perm || perm.length !== n) return false;
+    var seen = [];
+    for (var i = 0; i < perm.length; i++) {
+      if (typeof perm[i] !== 'number' || perm[i] < 0 || perm[i] >= n || seen.indexOf(perm[i]) >= 0) return false;
+      seen.push(perm[i]);
+    }
+    return true;
+  }
+
+  function applyOptionShuffle() {
+    var fresh = {};
+    if (!window.BKShuffle) return fresh;
+    var orders = loadOrders();
+    var dirty = false;
+    MCQ.forEach(function (q) {
+      var perm = orders[q.id];
+      if (!validOrder(perm, q.options.length)) {
+        var idx = [];
+        for (var i = 0; i < q.options.length; i++) idx.push(i);
+        perm = BKShuffle.shuffleArray(idx);
+        orders[q.id] = perm;
+        fresh[q.id] = perm;
+        dirty = true;
+      }
+      var oldOptions = q.options;
+      var oldAnswer = q.answer;
+      q.options = perm.map(function (i) { return oldOptions[i]; });
+      q.answer = perm.indexOf(oldAnswer);
+    });
+    if (dirty) saveOrders(orders);
+    return fresh;
+  }
+
+  var freshOrders = applyOptionShuffle();
+
+  /* Đáp án cũ lưu theo thứ tự gốc: đổi sang vị trí mới ở lần xáo trộn đầu. */
+  function remapFreshAnswers(map) {
+    var dirty = false;
+    Object.keys(map).forEach(function (id) {
+      if (!map[id]) return;
+      var a = state.answers[id];
+      if (!a || typeof a.picked !== 'number') return;
+      var pos = map[id].indexOf(a.picked);
+      if (pos >= 0 && pos !== a.picked) { a.picked = pos; dirty = true; }
+    });
+    if (dirty) saveState();
+  }
 
   var STORAGE_KEY = 'bakhiLearn.en.ck1.gerund.v1';
   var VERSION = '1.0';
@@ -632,6 +698,10 @@ textarea.input{min-height:80px}
   }
 
   loadState();
+  remapFreshAnswers(freshOrders);
+  if (window.BKShuffle) {
+    PARTS.forEach(function (p) { p.list = BKShuffle.shuffleQuestions(p.list); });
+  }
   render();
 })();
 </script>

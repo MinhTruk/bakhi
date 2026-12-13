@@ -198,6 +198,7 @@ details.sol-more p{margin:8px 0 0;font-size:13.5px;color:var(--muted);line-heigh
     <script src="../../../assets/bakhi/bk-motion.js?v=9.6.2" defer></script>
     <link rel="stylesheet" href="../../../assets/bakhi/bk-cursor.css?v=9.6.2">
     <script src="../../../assets/bakhi/bk-cursor.js?v=9.6.2" defer></script>
+<script src="../../../assets/bakhi/bk-shuffle.js?v=9.6.2"></script>
 
 <script>
 (function () {
@@ -630,6 +631,19 @@ details.sol-more p{margin:8px 0 0;font-size:13.5px;color:var(--muted);line-heigh
       solution: 'Chất xúc tác chỉ làm tăng tốc độ đạt cân bằng, không làm chuyển dịch cân bằng. Ba yếu tố còn lại đều làm cân bằng chuyển dịch theo nguyên lí Le Chatelier.'
     }
   ];
+
+  /* ===== Xáo trộn câu hỏi và phương án bằng module dùng chung (BKShuffle) ===== */
+  if (window.BKShuffle) {
+    QUESTIONS = BKShuffle.shuffleQuestions(QUESTIONS);
+    QUESTIONS.forEach(function (q) {
+      if (q.type !== 'mcq') return;
+      var mixed = BKShuffle.shuffleOptions(q);
+      if (mixed) {
+        q.options = mixed.options;
+        q.answer = mixed.answer;
+      }
+    });
+  }
 
   /* ===== Trạng thái làm bài ===== */
   var picked = [];      // chỉ số phương án đã chọn
