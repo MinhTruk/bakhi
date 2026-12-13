@@ -1474,6 +1474,13 @@
             paintBell();
             if (S.list) renderPanel();
         });
+        /* Đã đọc ở tab khác → tab này cập nhật ngay, không cần tải lại. */
+        global.addEventListener('storage', function (e) {
+            if (!e || e.key !== NOTIFY_READ_KEY) return;
+            S.reads = localReads();
+            paintBell();
+            if (S.list) renderPanel();
+        });
     }
 
     /* Hộp xác nhận dùng chung .bkc-modal/.bkc-sheet (đã có Dark Theme). */
@@ -1995,15 +2002,16 @@
     }
 
     function markRead(id) {
-        if (NOTIFY_ONLY) {
-            if (S.reads[id]) return Promise.resolve();
+        if (S.reads[id]) return Promise.resolve();
+        /* Chưa gắn hồ sơ học sinh ở trang chủ: lưu trên thiết bị như chế độ chỉ
+           thông báo, để trạng thái đã đọc không mất khi tải lại trang. */
+        if (NOTIFY_ONLY || !S.bound || !S.student) {
             S.reads[id] = new Date().toISOString();
             saveLocalReads(S.reads);
             paintBell();
             if (S.panelOpen) renderPanel();
             return Promise.resolve();
         }
-        if (!S.bound || !S.student || S.reads[id]) return Promise.resolve();
         S.reads[id] = new Date().toISOString();
         saveLocalReads(S.reads);
         paintBell();
@@ -2018,26 +2026,21 @@
 
     function markAllRead() {
         markAllReportNotesRead();
-        if (NOTIFY_ONLY) {
-            var localUnread = S.announcements.filter(function (a) { return !S.reads[a.id]; });
-            if (!localUnread.length) { toast('Bạn đã đọc tất cả thông báo.', 'info'); return; }
-            var localStamp = new Date().toISOString();
-            localUnread.forEach(function (a) { S.reads[a.id] = localStamp; });
-            saveLocalReads(S.reads);
-            paintBell();
-            renderPanel();
-            toast('Đã đánh dấu tất cả thông báo là đã đọc', 'success');
-            return;
-        }
-        if (!S.bound || !S.student) return;
         var unread = S.announcements.filter(function (a) { return !S.reads[a.id]; });
         if (!unread.length) { toast('Bạn đã đọc tất cả thông báo.', 'info'); return; }
         var stamp = new Date().toISOString();
+        unread.forEach(function (a) { S.reads[a.id] = stamp; });
+        saveLocalReads(S.reads);
+        paintBell();
+        renderPanel();
+        /* Chưa gắn hồ sơ: chỉ lưu trên thiết bị (như trang chỉ thông báo). */
+        if (NOTIFY_ONLY || !S.bound || !S.student) {
+            toast('Đã đánh dấu tất cả thông báo là đã đọc', 'success');
+            return;
+        }
         var rows = unread.map(function (a) {
-            S.reads[a.id] = stamp;
             return { student_id: S.student.id, announcement_id: a.id, read_at: stamp };
         });
-        saveLocalReads(S.reads);
         paintBell();
         renderPanel();
         client().from('announcement_reads')

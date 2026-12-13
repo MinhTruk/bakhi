@@ -883,6 +883,26 @@
         } catch (e) { }
     }
 
+    /* Header là hero nội dung (có <h1> của trang, không phải thanh điều hướng):
+       giữ lại để trang không mất tiêu đề. Thanh điều hướng cũ vẫn bị ẩn. */
+    function isContentHero(n) {
+        if (!n.tagName || n.tagName !== 'HEADER' || !n.querySelector('h1')) return false;
+        var cls = ' ' + String(n.className || '') + ' ';
+        if (/\s(sticky|fixed|topbar|appbar)\s/.test(cls)) return false;
+        if (n.querySelector('nav')) return false;
+        var links = n.querySelectorAll('a');
+        for (var i = 0; i < links.length; i++) {
+            var href = links[i].getAttribute('href') || '';
+            /* Link về trang chủ = thanh điều hướng, không phải hero. */
+            if (/^\.{0,2}\/?$/.test(href) || /(^|\/)index\.html(#.*)?$/.test(href)) return false;
+        }
+        try {
+            var pos = global.getComputedStyle(n).position;
+            if (pos === 'sticky' || pos === 'fixed') return false;
+        } catch (e) { }
+        return true;
+    }
+
     /* Ẩn chrome cũ (header/footer trang) nhưng không đụng header của modal,
        dialog, appbar Studio hay hero trang pháp lý. */
     function hideLegacyChrome() {
@@ -893,6 +913,7 @@
                 n.classList.contains('bk-footer') ||
                 n.classList.contains('appbar') ||
                 n.classList.contains('bk-legal-hero') ||
+                isContentHero(n) ||
                 n.hasAttribute('data-bk-keep')) continue;
             if (n.closest && n.closest('main, dialog, [role="dialog"], .bk-sheet, [id*="modal"], [class*="modal"], [class*="bkc-"], .bkadm, .bkchat, .bkai')) continue;
             n.classList.add('bk-hide-legacy');
