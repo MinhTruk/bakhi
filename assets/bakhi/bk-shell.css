@@ -78,6 +78,16 @@ body.bk-app {
     flex: 0 0 auto;
     margin-left: auto;
 }
+/* Trang không có hàng điều hướng để gắn avatar: giữ avatar nổi ở góc trên phải.
+   Chỉ áp khi slot là con trực tiếp của body; khi được chrome nhận vào thì trở lại
+   dòng bình thường. */
+body > .bk-user-float {
+    position: fixed;
+    top: max(.5rem, env(safe-area-inset-top));
+    right: max(.75rem, env(safe-area-inset-right));
+    z-index: 2147481100;
+    margin-left: 0;
+}
 .bk-user-avatar-wrap {
     position: relative;
     display: inline-flex;

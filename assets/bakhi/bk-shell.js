@@ -354,7 +354,15 @@
                         if (rows[i].querySelector('button, a, h1, input')) { inner = rows[i]; break; }
                     }
                 }
-                cluster = inner || header;
+                /* Header tự nó là hàng ngang (top bar) thì gắn vào cuối hàng.
+                   Header dạng lưới (hero trang bài học) không phải chỗ của avatar:
+                   để avatar thành nút nổi, tránh bị đẩy xuống cuối trang. */
+                if (!inner) {
+                    var hd = '';
+                    try { hd = global.getComputedStyle(header).display; } catch (e) { }
+                    if (hd === 'flex' || hd === 'inline-flex') inner = header;
+                }
+                cluster = inner;
             }
         }
         var slot = el('div', 'bk-user-slot');

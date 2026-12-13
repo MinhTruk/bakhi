@@ -22,7 +22,8 @@
 .bks *, .bks *::before, .bks *::after{box-sizing:border-box}
 .bks-wrap{width:100%;max-width:1040px;margin:0 auto;padding:0 clamp(14px, 4vw, 26px) 56px}
 .bks a{color:inherit}
-.bks-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:20px 0 4px}
+/* padding-right: chừa chỗ cho avatar tài khoản nổi ở góc phải (trang không có thanh điều hướng). */
+.bks-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:20px 3.25rem 4px 0}
 .bks-back{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:13px;font-weight:600;color:var(--bks-text-2);border:1px solid var(--bks-line);background:var(--bks-surface);padding:9px 14px;border-radius:10px;transition:transform .16s var(--bks-ease), border-color .18s var(--bks-ease), color .18s var(--bks-ease)}
 .bks-back:hover{color:var(--bks-text);border-color:var(--bks-line-2)}
 .bks-back:active{transform:scale(.98)}
