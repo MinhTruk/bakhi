@@ -351,6 +351,10 @@ function makeDom(url, bodyScope) {
         !/data-bk-theme-scope="page"\]\s*body\s*\{[^}]*position:/.test(CSS));
     check('#bkThemeLayer vẫn phủ toàn màn hình và không chặn chuột',
         /#bkThemeLayer\s*\{[^}]*position:\s*fixed[^}]*pointer-events:\s*none/.test(CSS));
+    /* Lỗi 9.6.3: thanh chrome (header cố định) bị đổi sang relative khi bật
+       giao diện header, làm thanh lệch phải và avatar ra ngoài màn hình. */
+    check('thanh chrome giữ position: fixed ở phạm vi header',
+        /data-bk-theme-scope="head"\]\s*\.bk-theme-head\.bk-chrome\s*\{[^}]*position:\s*fixed/.test(CSS));
 
     console.log('');
     if (failures) {

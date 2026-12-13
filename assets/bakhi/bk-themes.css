@@ -69,6 +69,10 @@ html[data-bk-theme-scope="head"] .bk-theme-head {
 html[data-bk-theme-scope="head"] .bk-theme-head.sticky { position: sticky; }
 html[data-bk-theme-scope="head"] .bk-theme-head.fixed { position: fixed; }
 html[data-bk-theme-scope="head"] .bk-theme-head.absolute { position: absolute; }
+/* 9.6.4 — thanh chrome của rebirth là <header> cố định nhưng không mang lớp
+   .fixed, nên luật position:relative ở trên đẩy nó vào luồng trang: thanh lệch
+   sang phải và avatar rơi ra ngoài màn hình (không bấm được vào hồ sơ). */
+html[data-bk-theme-scope="head"] .bk-theme-head.bk-chrome { position: fixed; }
 html[data-bk-theme-scope="head"] .bk-theme-head::before {
     content: "";
     position: absolute;

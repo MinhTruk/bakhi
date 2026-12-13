@@ -2,6 +2,22 @@
 
 Mọi thay đổi đáng chú ý của Bá Khí. Định dạng dựa trên Keep a Changelog.
 
+## [9.6.4] — 2026-12-13
+
+**v9.6.4 — Thanh trên cùng đứng đúng chỗ khi bật giao diện theo mùa; bấm được vào trang cá nhân.**
+Không đổi API Supabase, schema hay nội dung giáo dục.
+
+### Sửa lỗi
+
+- **Header lệch sang phải, không bấm được avatar:** trên trang không có `.bk-page-head`
+  hay `.bk-topbar`, `BKThemes` đánh dấu `<header>` đầu tiên — tức thanh `.bk-chrome` cố
+  định của rebirth — bằng lớp `.bk-theme-head`. Luật
+  `html[data-bk-theme-scope="head"] .bk-theme-head { position: relative }` trong
+  `bk-themes.css` đè `position: fixed`, đẩy thanh vào luồng trang: thanh lệch phải,
+  avatar và chuông rơi ra ngoài màn hình, trang sinh cuộn ngang. Nay `.bk-chrome` giữ
+  `position: fixed` khi mang giao diện header. Hồi quy: `tools/qa/themes-smoke.js` mục
+  “Xếp lớp trang chủ”.
+
 ## [9.6.3] — 2026-12-13
 
 **v9.6.3 — Trang không còn mất tiêu đề H1; trạng thái đã đọc/đã xoá thông báo giữ nguyên khi chuyển trang hoặc tải lại.**
