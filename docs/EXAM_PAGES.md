@@ -87,7 +87,34 @@ Hai trang còn thiếu xáo trộn có mã chấm bài nằm trực tiếp trong
 thay đổi đều làm đổi hash nội dung giáo dục. Muốn bổ sung phải làm thành một
 thay đổi riêng, có `content-integrity-refresh` được duyệt — không sửa lén.
 
-## 4. Thêm một đề mới
+## 4. Trang ma trận & bản đặc tả (KTCK1)
+
+Trang ma trận/đặc tả **không phải** trang làm bài: không có câu hỏi, không
+chấm điểm. Ba trang hiện có dùng chung một mô-đun, không copy-paste:
+
+| Trang | Dữ liệu | Trạng thái đề |
+|---|---|---|
+| `ktck1/hoa/indexhoa.html` | `ktck1/hoa/hoa-spec.js` | `draft` |
+| `ktck1/van/indexmatran.html` | `ktck1/van/van-spec.js` | `draft` |
+| `ktck1/tin/indextin.html` | `ktck1/tin/tin-spec.js` | `draft` |
+
+- Hiển thị: `assets/bakhi/bk-spec.js` + `bk-spec.css` (`window.BKSpec.mount(key)`).
+  Dữ liệu nằm trong `window.BK_SPEC[key]`; nội dung không viết trong HTML.
+- Ô số liệu mà tài liệu nguồn không công bố phải để `null` → hiện “—”. Không
+  tự chia điểm hay tự đoán số lệnh hỏi.
+- **Khóa môn:** `assets/bakhi/bk-subject-lock.js` đọc đúng
+  `localStorage.appHighlightsDataMap` (cùng khoá với thẻ môn ở trang chủ) và
+  chặn khi key là `false`. Đây là cổng phía trình duyệt, cùng mức với khoá
+  hiện có — không phải phân quyền máy chủ.
+- **Cổng đề:** mỗi môn có đường dẫn `ktck1/<môn>/de-thi/index.html` dùng
+  `assets/bakhi/bk-exam-gate.js` + `window.BK_EXAM_ROUTE`. Chỉ
+  `status: 'published'` mới mở nút làm bài; `draft`/`closed` hiện thông báo
+  “Hiện chưa có đề kiểm tra được phát hành.” và không có nút bắt đầu.
+- Không tạo đề giả để nút hoạt động. Đề mẫu Tin học chỉ mở khi tệp đề mẫu
+  thật sự có trong repo.
+- Cổng kiểm tra: `NODE_PATH=/tmp/bktest/node_modules node tools/qa/ck1-spec.js`.
+
+## 5. Thêm một đề mới
 
 1. Sao chép `kttx/ck1/hoa/bai-5-de-1.html`, thay `QUESTIONS` và phần đầu trang
    (`lesson-line`, `h1`, `lead`, liên kết quay lại danh sách đề).

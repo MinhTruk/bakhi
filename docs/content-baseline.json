@@ -45,8 +45,8 @@
       }
     },
     "index.html": {
-      "hash": "d890879290a0af0a00571e343f6f93773e157453abc80a0c8304c1f3591b7dac",
-      "bytes": 175629,
+      "hash": "22e10754f6c44715074087b6bad790591b13ff09c809f5ac05a9a0ed57c3c382",
+      "bytes": 176169,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -101,8 +101,8 @@
       }
     },
     "ktck1/hoa/indexhoa.html": {
-      "hash": "9401acc76c176e12cc1909266d8d75ed281701ef5c103f1b71591f15cdc9f58a",
-      "bytes": 6100,
+      "hash": "1b65f5c252027e4ccacad6c78a0abadbee7ff4bd537e57720906d0e163730928",
+      "bytes": 2333,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -157,8 +157,8 @@
       }
     },
     "ktck1/tin/indextin.html": {
-      "hash": "095a86ef076f9ab8e03d311fe8480c4ce0f5360a934d7876db58c0612a800220",
-      "bytes": 6098,
+      "hash": "03cfdadd85dd795bdbd65ae350971790aff6b37db54320913fb009d170d3237b",
+      "bytes": 2350,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -1849,6 +1849,20 @@
         "mcqBank": 0,
         "tfBank": 0
       }
+    },
+    "ktck1/van/indexmatran.html": {
+      "hash": "1306cff4bfdb7736fd82697c9490302a28e175c510d9f410b1524f2c2722779e",
+      "bytes": 2302,
+      "stats": {
+        "correctAnswer": 0,
+        "correctField": 0,
+        "explanation": 0,
+        "questionField": 0,
+        "optionsArray": 0,
+        "essayBank": 0,
+        "mcqBank": 0,
+        "tfBank": 0
+      }
     }
   },
   "notes": [
@@ -2084,6 +2098,16 @@
       "reason": "Trang giao diện không chứa nội dung giáo dục: viết lại có chủ đích hoặc bổ sung vào baseline. Không có tệp môn/bài học nào thay đổi.",
       "files": [
         "kttx/ck1/hoa/bai-5-de-1.html"
+      ]
+    },
+    {
+      "at": "2026-12-13T15:31:23.275Z",
+      "reason": "Trang giao diện không chứa nội dung giáo dục: viết lại có chủ đích hoặc bổ sung vào baseline. Không có tệp môn/bài học nào thay đổi.",
+      "files": [
+        "index.html",
+        "ktck1/hoa/indexhoa.html",
+        "ktck1/tin/indextin.html",
+        "ktck1/van/indexmatran.html (mới)"
       ]
     }
   ]
