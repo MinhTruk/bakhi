@@ -12,6 +12,12 @@
    người học chủ động chọn trong menu tài khoản → html.light.
    ========================================================================= */
 
+/* 9.6.5 — Một họ chữ duy nhất cho toàn website, giống trang chủ: Lexend.
+   Tệp này nạp trên mọi trang nên chỉ cần khai báo một lần ở đây thay vì
+   thêm thẻ <link> vào từng tệp HTML (thẻ ngoài assets/bakhi/ sẽ làm hash
+   nội dung giáo dục đổi). */
+@import url('https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap');
+
 :root,
 html.dark {
     color-scheme: dark;
@@ -124,6 +130,10 @@ html.light {
 
 /* ------------------------------- Nền tảng ------------------------------- */
 html { background-color: var(--bk-bg); scrollbar-color: var(--bk-line-strong) transparent; }
+
+/* 9.6.5 — Đồng bộ họ chữ với trang chủ. Ô nhập và nút kế thừa nên chỉ cần
+   khai báo ở body; nội dung đọc dài vẫn dùng --rb-font-reading riêng. */
+body { font-family: 'Lexend', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif; }
 
 ::selection {
     background: rgba(255, 182, 193, .30);

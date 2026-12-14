@@ -2,6 +2,20 @@
 
 Mọi thay đổi đáng chú ý của Bá Khí. Định dạng dựa trên Keep a Changelog.
 
+## [9.6.5] — 2026-12-14
+
+**v9.6.5 — Mọi trang dùng chung một họ chữ với trang chủ (Lexend).**
+Không đổi API Supabase, schema hay nội dung giáo dục.
+
+### Sửa lỗi
+
+- **Mỗi trang một kiểu chữ:** trang chủ nạp Google Fonts và đặt `Lexend`, còn phần lớn
+  trang khác chỉ khai báo `Lexend` mà không nạp phông, hoặc đặt sẵn `Segoe UI`; trang
+  làm bài bị `bk-exam.css` ép `ui-sans-serif` bằng `!important`. Nay `bk-tokens.css`
+  (nạp trên cả 137 tệp HTML) nạp `Lexend` một lần và đặt họ chữ cho `body`; `bk-exam.css`
+  đổi sang cùng họ chữ đó. Không thêm thẻ `<link>` vào HTML nên hash nội dung giáo dục
+  giữ nguyên.
+
 ## [9.6.4] — 2026-12-13
 
 **v9.6.4 — Thanh trên cùng đứng đúng chỗ khi bật giao diện theo mùa; bấm được vào trang cá nhân.**

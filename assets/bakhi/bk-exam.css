@@ -40,7 +40,7 @@ body {
         radial-gradient(900px 520px at 12% -12%, rgb(255 182 193 / .07), transparent 62%),
         var(--bk-bg, #050507) !important;
     color: var(--bk-text, #ffe4eb) !important;
-    font-family: ui-sans-serif, "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif !important;
+    font-family: 'Lexend', ui-sans-serif, "Segoe UI", system-ui, -apple-system, sans-serif !important;
     min-height: 100vh;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
