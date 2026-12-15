@@ -12,7 +12,7 @@
      source       nguồn nội dung
 
    Đáp án đối chiếu chương trình Tin học 11 (Kết nối tri thức): Bài 11 —
-   6 thuộc tính cơ bản của CSDL; Bài 12 — 4 nhóm chức năng của hệ QTCSDL,
+   6 thuộc tính cơ bản của CSDL; Bài 12 — 3 nhóm chức năng của hệ QTCSDL,
    hệ CSDL gồm 3 thành phần.
    ========================================================================= */
 (function (global) {
@@ -158,8 +158,8 @@
 
             q('q19', 'g4',
                 'Hệ quản trị cơ sở dữ liệu gồm mấy nhóm chức năng chính?',
-                '2', '3', '4', '5', 'q19c',
-                'Bốn nhóm: định nghĩa dữ liệu; cập nhật và truy xuất dữ liệu; bảo mật, an toàn CSDL; giao diện lập trình ứng dụng.'),
+                '2', '3', '4', '5', 'q19b',
+                'Ba nhóm: định nghĩa dữ liệu; cập nhật và truy xuất dữ liệu; bảo mật, an toàn CSDL.'),
             q('q20', 'g4',
                 'Phương án nào dưới đây không thuộc nhóm chức năng bảo mật, an toàn CSDL?',
                 'Cung cấp phương tiện kiểm soát quyền truy cập dữ liệu',
