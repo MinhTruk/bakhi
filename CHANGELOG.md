@@ -2,6 +2,24 @@
 
 Mọi thay đổi đáng chú ý của Bá Khí. Định dạng dựa trên Keep a Changelog.
 
+## [9.7.1] — 2026-12-16
+
+**v9.7.1 — Đề Tin học 11 dùng bộ máy làm bài chung, sửa khung chat trên điện thoại
+và hồ sơ nhiều liên kết.** Không đổi API Supabase hay nội dung giáo dục.
+
+### Sửa lỗi
+
+- **Khung nhập tin nhắn lòi ra ngoài màn hình:** `fitViewport()` chỉ trừ chiều cao
+  topbar, trong khi khung chat bắt đầu thấp hơn topbar 12px, nên đáy khung chat
+  luôn nằm dưới màn hình 12px. Nay đo trực tiếp mép trên của `.bkchat-shell`;
+  ô nhập dùng cỡ chữ 16px để iOS không tự phóng trang khi chạm vào.
+- **Badge không tự mở khoá:** badge chỉ được chấm lại khi tải trang. Nay mọi thay
+  đổi hồ sơ (liên kết, ảnh, khung, biệt danh) đều chấm lại ngay.
+- **Liên kết mạng xã hội:** tăng giới hạn lên 10 liên kết, từ chối địa chỉ không
+  phải http/https ngay trong ô nhập và không tính hai lần cùng một địa chỉ.
+- **Trang đề mẫu Tin học 11** chuyển sang `bk-quiz.js`: chọn đáp án là chấm ngay,
+  đúng – sai chấm từng ý, chỉ cuộn khi chuyển câu.
+
 ## [9.6.5] — 2026-12-14
 
 **v9.6.5 — Mọi trang dùng chung một họ chữ với trang chủ (Lexend).**
