@@ -139,7 +139,21 @@ window.BK_SPEC.hoa = {
     status: 'draft',
     route: 'de-thi/',
     label: 'Đề kiểm tra chính thức · 45 phút · 10 điểm',
-    note: 'Ma trận và bản đặc tả dùng để ôn tập. Đề chính thức chưa có trong kho mã nguồn, nên nút làm bài bị khoá.'
+    note: 'Ma trận và bản đặc tả dùng để ôn tập. Đề chính thức của năm 2026–2027 chưa có trong kho mã nguồn, nên nút làm bài bị khoá. Hai đề ôn tập dựng từ tệp “2 ĐỀ ÔN GỞI LỚP.docx” nằm ở danh sách bên dưới.'
   },
+  extraExams: [
+    {
+      label: 'Đề ôn tập số 1 (2026–2027)',
+      status: 'published',
+      route: 'de-mau/de-1.html',
+      message: 'Đề ôn tập cuối kì I số 1: 12 trắc nghiệm, 2 câu đúng – sai, 4 câu trả lời ngắn, 3 câu tự luận. Thang điểm 3 – 2 – 2 – 3.'
+    },
+    {
+      label: 'Đề kiểm tra 2025–2026 (mã đề 1209)',
+      status: 'published',
+      route: 'de-mau/de-2.html',
+      message: 'Đề kiểm tra cuối kì I năm 2025–2026, mã đề 1209: 12 trắc nghiệm, 2 câu đúng – sai, 4 câu trả lời ngắn, 3 câu tự luận.'
+    }
+  ],
   sourceNote: 'Bản đặc tả Hóa học 11 cuối kì I 2026–2027 do giáo viên cung cấp. Tệp .docx không nằm trong kho mã nguồn.'
 };
