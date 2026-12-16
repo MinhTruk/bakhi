@@ -2,6 +2,17 @@
 
 Mọi thay đổi đáng chú ý của Bá Khí. Định dạng dựa trên Keep a Changelog.
 
+## [9.7.2] — 2026-12-16
+
+**v9.7.2 — Bổ sung hình và đáp án câu IV.3 của đề Hóa 11 số 2.**
+
+### Sửa lỗi
+
+- **Câu IV.3 đề Hóa 11 (2025–2026):** trước đây thiếu hình cấu tạo khung của Y nên
+  câu này không có đáp án. Nay dựng lại hình bằng SVG theo ảnh gốc (propanoic acid)
+  và thêm đáp án: nhóm chức –COOH, công thức phân tử C₃H₆O₂, hai đồng phân
+  HCOOC₂H₅ và HOCH₂CH₂CHO. Bỏ ghi chú "Cần đối chiếu".
+
 ## [9.7.1] — 2026-12-16
 
 **v9.7.1 — Đề Tin học 11 dùng bộ máy làm bài chung, sửa khung chat trên điện thoại

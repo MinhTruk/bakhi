@@ -60,6 +60,21 @@
     '<text x="16" y="120" fill="var(--qz-faint)" font-size="10" text-anchor="middle" transform="rotate(-90 16 120)">Cường độ tương đối (%)</text>' +
     '</svg>';
 
+  /* Cấu tạo khung của Y: propanoic acid (CH₃–CH₂–COOH) — mạch 3 carbon,
+     đầu mạch bên phải là nhóm –COOH. */
+  var SKELETON_Y =
+    '<svg viewBox="0 0 460 190" role="img" aria-label="Cấu tạo khung của hợp chất hữu cơ Y: mạch ba nguyên tử carbon, đầu mạch bên phải là nhóm carboxyl gồm một liên kết đôi C=O và một nhóm OH">' +
+    '<g stroke="var(--qz-text)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none">' +
+    '<path d="M150 122 L235 156 L320 114"/>' +
+    '<path d="M320 114 L320 64"/><path d="M332 114 L332 64"/>' +
+    '<path d="M320 114 L392 148"/>' +
+    '</g>' +
+    '<g fill="var(--qz-text)" font-size="18" font-weight="600">' +
+    '<text x="326" y="56" text-anchor="middle">O</text>' +
+    '<text x="398" y="156">OH</text>' +
+    '</g>' +
+    '</svg>';
+
   window.BK_HOA11_DE2 = {
     title: 'Đề kiểm tra cuối kì I · Hóa học 11 · 2025–2026 (mã đề 1209)',
     minutes: 45,
@@ -284,11 +299,20 @@
       },
       {
         part: 3, type: 'essay', points: 1,
-        prompt: 'Câu 3 (1,00 điểm). Cho cấu tạo khung phân tử của hợp chất hữu cơ Y (hình bên).\na) Chất hữu cơ Y có tính chất của loại nhóm chức nào?\nb) Xác định công thức phân tử của Y trên cơ sở cấu tạo khung phân tử của nó và đề xuất đúng hai chất hữu cơ mạch hở là đồng phân cấu tạo của Y (dạng thu gọn).',
-        verify: 'Tài liệu nguồn chỉ còn phần chữ, hình cấu tạo khung của Y bị mất khi chuyển tệp. Không dựng lại hình khi chưa có dữ liệu gốc nên câu này chưa có đáp án. Cần đối chiếu đề gốc trước khi dùng để luyện tập.',
+        prompt: 'Câu 3 (1,00 điểm). Cho cấu tạo khung phân tử của hợp chất hữu cơ Y (hình dưới).\na) Chất hữu cơ Y có tính chất của loại nhóm chức nào?\nb) Xác định công thức phân tử của Y trên cơ sở cấu tạo khung phân tử của nó và đề xuất đúng hai chất hữu cơ mạch hở là đồng phân cấu tạo của Y (dạng thu gọn).',
+        figure: SKELETON_Y,
+        figureNote: 'Cấu tạo khung phân tử của Y.',
         guide: [
-          { title: 'Cách làm khi có hình', body: 'Đếm số nguyên tử C, H, O trên khung; nhận diện nhóm chức theo nguyên tử O và liên kết (O–H của alcohol, C=O của aldehyde/ketone, –COOH, –COO– của ester).' },
-          { title: 'Phần b', body: 'Từ công thức phân tử, viết các đồng phân cấu tạo mạch hở (khác mạch carbon, khác vị trí nhóm chức, khác loại nhóm chức), chọn hai chất theo yêu cầu.' }
+          { title: 'Phần a — nhận diện nhóm chức', body: 'Đầu mạch bên phải có một nguyên tử oxygen liên kết đôi với carbon (C=O) và một nhóm –OH gắn cùng carbon đó. C=O và –OH trên cùng một carbon tạo thành nhóm carboxyl –COOH.' },
+          { title: 'Phần b — lập công thức phân tử', body: 'Đếm nguyên tử trên khung: mạch có 3 carbon; nhóm –COOH chiếm 2 oxygen; mỗi carbon no hoá trị 4 nên số hydrogen là 6. Công thức phân tử là C₃H₆O₂ (M = 74).' },
+          { title: 'Phần b — hai đồng phân mạch hở', body: 'Cùng C₃H₆O₂, mạch hở: một ester HCOOC₂H₅ (ethyl formate) và một hydroxy aldehyde HOCH₂–CH₂–CHO (3-hydroxypropanal). Cũng có thể chọn CH₃–CH(OH)–CHO (2-hydroxypropanal).' }
+        ],
+        answer: 'a) Y là propanoic acid CH₃–CH₂–COOH, có nhóm chức carboxyl –COOH nên có tính acid (làm đỏ quỳ tím, tác dụng với kim loại, base, muối carbonate).\nb) Công thức phân tử: C₃H₆O₂. Hai đồng phân cấu tạo mạch hở: HCOO–CH₂–CH₃ (ethyl formate) và HO–CH₂–CH₂–CHO (3-hydroxypropanal).',
+        steps: [
+          'Khung có 3 nguyên tử carbon, 1 nhóm –COOH ở đầu mạch → C₃H₆O₂.',
+          'Kiểm tra: M(C₃H₆O₂) = 3.12 + 6.1 + 2.16 = 74.',
+          'Đồng phân ester: HCOOC₂H₅; đồng phân vừa có –OH vừa có –CHO: HOCH₂CH₂CHO.',
+          'Cả hai đều mạch hở, cùng công thức phân tử C₃H₆O₂ nên là đồng phân cấu tạo của Y.'
         ]
       }
     ]
