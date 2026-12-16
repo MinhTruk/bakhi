@@ -354,11 +354,21 @@
     function fitViewport() {
         var vv = global.visualViewport;
         var h = vv && vv.height ? vv.height : (global.innerHeight || 0);
-        var top = 60;
-        var bar = D.querySelector('.bk-topbar');
-        if (bar && bar.getBoundingClientRect) {
-            var measured = bar.getBoundingClientRect().height;
+        /* Đo mép trên thật của khung chat. Topbar + lề trang cao hơn chiều cao
+           topbar, nên nếu chỉ lấy topbar thì ô nhập lòi ra dưới màn hình. */
+        var top = 0;
+        var target = D.querySelector('.bkchat-shell') || D.getElementById('bkChat');
+        if (target && target.getBoundingClientRect) {
+            var measured = target.getBoundingClientRect().top + (global.pageYOffset || 0);
             if (measured > 0) top = measured;
+        }
+        if (!top) {
+            top = 60;
+            var bar = D.querySelector('.bk-topbar');
+            if (bar && bar.getBoundingClientRect) {
+                var barH = bar.getBoundingClientRect().height;
+                if (barH > 0) top = barH;
+            }
         }
         var rootStyle = D.documentElement.style;
         rootStyle.setProperty('--bkchat-vh', Math.round(h) + 'px');

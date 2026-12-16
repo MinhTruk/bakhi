@@ -1037,6 +1037,14 @@ button.bkchat-avatar { cursor: pointer; }
     .bkchat-msg-body,
     .bkchat-msg-extra { max-width: 84%; }
     .bkchat-composer { padding-bottom: max(.45rem, env(safe-area-inset-bottom)); }
+    /* 16px để iOS không tự phóng trang khi chạm ô nhập (phóng trang làm khung
+       chat trượt ra ngoài màn hình); trần chiều cao theo màn hình để thanh
+       soạn tin không chiếm hết chỗ khi bàn phím mở. */
+    /* #bkChatInput để thắng quy tắc 14px của bk-rebirth.css (nạp sau tệp này). */
+    #bkChatInput {
+        font-size: 16px;
+        max-height: min(140px, 30dvh);
+    }
     .bkchat-emoji-tray {
         left: .4rem;
         right: .4rem;
