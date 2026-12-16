@@ -7,21 +7,40 @@
 (function () {
   'use strict';
 
-  /* Phổ khối lượng của ethanol: ion phân tử m/z = 46 (peak lớn nhất về m/z). */
+  /* Phổ khối lượng của ethanol (mô phỏng theo phổ thực của C₂H₅OH):
+     peak base m/z = 31 (CH₂OH⁺, 100%), peak ion phân tử m/z = 46 (khoảng 25%). */
   var MS_ETHANOL =
-    '<svg viewBox="0 0 460 250" role="img" aria-label="Phổ khối lượng của chất X: các peak ở m/z 15, 27, 29, 31, 45 và peak ion phân tử ở m/z 46">' +
+    '<svg viewBox="0 0 460 250" role="img" aria-label="Phổ khối lượng của chất X: peak base ở m/z 31, các peak ở m/z 27, 29, 42, 45 và peak ion phân tử có m/z lớn nhất ở 46">' +
     '<g stroke="var(--qz-line-strong)" stroke-width="1">' +
     '<line x1="60" y1="200" x2="440" y2="200"/><line x1="60" y1="200" x2="60" y2="28"/></g>' +
     '<g fill="var(--qz-faint)" font-size="10" text-anchor="middle">' +
     '<text x="60" y="216">10</text><text x="155" y="216">20</text><text x="250" y="216">30</text><text x="345" y="216">40</text><text x="440" y="216">50</text></g>' +
     '<g fill="var(--qz-faint)" font-size="10" text-anchor="end">' +
     '<text x="54" y="203">0</text><text x="54" y="118">50</text><text x="54" y="33">100</text></g>' +
-    '<g stroke="var(--qz-accent)" stroke-width="2.5">' +
-    '<line x1="107.5" y1="200" x2="107.5" y2="197"/><line x1="221.5" y1="200" x2="221.5" y2="192"/>' +
-    '<line x1="240.5" y1="200" x2="240.5" y2="166"/><line x1="259.5" y1="200" x2="259.5" y2="30"/>' +
-    '<line x1="392.5" y1="200" x2="392.5" y2="158"/><line x1="402" y1="200" x2="402" y2="149"/></g>' +
+    '<g stroke="var(--qz-accent)" stroke-width="2.2">' +
+    '<line x1="107.50" y1="200" x2="107.50" y2="196.6"/>' +
+    '<line x1="202.50" y1="200" x2="202.50" y2="198.3"/>' +
+    '<line x1="212.00" y1="200" x2="212.00" y2="191.5"/>' +
+    '<line x1="221.50" y1="200" x2="221.50" y2="186.4"/>' +
+    '<line x1="231.00" y1="200" x2="231.00" y2="189.8"/>' +
+    '<line x1="240.50" y1="200" x2="240.50" y2="179.6"/>' +
+    '<line x1="250.00" y1="200" x2="250.00" y2="191.5"/>' +
+    '<line x1="259.50" y1="200" x2="259.50" y2="30.0"/>' +
+    '<line x1="269.00" y1="200" x2="269.00" y2="196.6"/>' +
+    '<line x1="354.50" y1="200" x2="354.50" y2="196.6"/>' +
+    '<line x1="364.00" y1="200" x2="364.00" y2="186.4"/>' +
+    '<line x1="373.50" y1="200" x2="373.50" y2="191.5"/>' +
+    '<line x1="383.00" y1="200" x2="383.00" y2="193.2"/>' +
+    '<line x1="392.50" y1="200" x2="392.50" y2="179.6"/>' +
+    '<line x1="402.00" y1="200" x2="402.00" y2="157.5"/>' +
+    '</g>' +
     '<g fill="var(--qz-muted)" font-size="10" text-anchor="middle">' +
-    '<text x="259.5" y="24">31</text><text x="402" y="143">46</text></g>' +
+    '<text x="240.5" y="173.6">29</text>' +
+    '<text x="259.5" y="24.0">31</text>' +
+    '<text x="364.0" y="180.4">42</text>' +
+    '<text x="392.5" y="173.6">45</text>' +
+    '<text x="402.0" y="151.5">46</text>' +
+    '</g>' +
     '<text x="250" y="238" fill="var(--qz-faint)" font-size="10" text-anchor="middle">m/z</text>' +
     '<text x="16" y="120" fill="var(--qz-faint)" font-size="10" text-anchor="middle" transform="rotate(-90 16 120)">Cường độ tương đối (%)</text>' +
     '</svg>';
@@ -147,10 +166,29 @@
         part: 0, type: 'mcq', points: 0.25,
         prompt: 'Một phòng kiểm nghiệm đo phổ khối lượng (MS) của chất lỏng X tách được khi chưng cất rượu gạo (hình dưới). Biết peak ion phân tử có giá trị m/z lớn nhất.\n\nPhân tử khối của X là',
         figure: MS_ETHANOL,
-        figureNote: 'Phổ khối lượng của X. Peak có m/z lớn nhất nằm ở 46.',
+        figureNote: 'Phổ khối lượng của X. Các peak không ghi số có cường độ dưới 10%.',
+        table: {
+          head: ['m/z', 'Cường độ tương đối (%)', 'Ghi chú'],
+          body: [
+            ['15', '2', 'mảnh nhỏ (CH₃⁺)'],
+            ['26', '5', 'mảnh'],
+            ['27', '8', 'mảnh (C₂H₃⁺)'],
+            ['29', '12', 'mảnh (CHO⁺)'],
+            ['31', '100', 'peak base (CH₂OH⁺)'],
+            ['42', '8', 'mảnh'],
+            ['43', '5', 'mảnh'],
+            ['45', '12', 'peak M − 1'],
+            ['46', '25', 'peak ion phân tử M⁺ (m/z lớn nhất)']
+          ]
+        },
         options: ['29.', '31.', '45.', '46.'],
         answer: 3,
-        solution: 'Peak ion phân tử là peak có m/z lớn nhất còn lại trên phổ: m/z = 46. Vậy phân tử khối của X là 46, ứng với ethanol C₂H₅OH (M = 46).'
+        solution: 'Peak ion phân tử là peak có m/z lớn nhất trên phổ: m/z = 46. Peak base ở m/z 31 (CH₂OH⁺) mạnh nhất nhưng không phải peak có m/z lớn nhất. Vậy phân tử khối của X là 46, ứng với ethanol C₂H₅OH (M = 46).',
+        steps: [
+          'Đọc bảng: m/z lớn nhất là 46 (cường độ 25%), đó là ion phân tử M⁺.',
+          'm/z = 45 (12%) là mảnh M − 1; m/z = 31 (100%) là mảnh CH₂OH⁺.',
+          'M = 46 phù hợp với ethanol C₂H₅OH (2.12 + 6.1 + 16 = 46).'
+        ]
       },
 
       /* ===== PHẦN II — 2 câu × 4 ý, 0,25 điểm/ý ===== */

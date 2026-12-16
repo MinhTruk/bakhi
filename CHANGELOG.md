@@ -2,6 +2,17 @@
 
 Mọi thay đổi đáng chú ý của Bá Khí. Định dạng dựa trên Keep a Changelog.
 
+## [9.7.4] — 2026-12-16
+
+**v9.7.4 — Hoàn thiện các hình còn lại của hai đề Hóa 11.**
+
+### Sửa lỗi
+
+- **Đề 1, câu I.12:** phổ MS ethanol vẽ lại đủ 15 peak theo phổ thực (peak base m/z = 31,
+  peak ion phân tử m/z = 46), thêm bảng số liệu từng peak và lời giải đọc phổ.
+- **Đề 2, câu I.3:** hình sắc kí cột thêm mức dung môi và nhãn pha tĩnh.
+- **Đề 2, câu I.12:** phổ IR tô vùng O–H 3300 – 2500 cm⁻¹ cho dễ đọc.
+
 ## [9.7.3] — 2026-12-16
 
 **v9.7.3 — Phổ khối lượng câu IV.2 đề Hóa 11 số 2 dựng lại theo ảnh gốc, kèm bảng số liệu.**

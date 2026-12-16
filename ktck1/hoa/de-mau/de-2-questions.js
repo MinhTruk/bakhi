@@ -21,7 +21,9 @@
     '<g fill="var(--qz-text)" font-size="13" font-weight="600">' +
     '<text x="252" y="74">X</text><text x="252" y="130">Y</text><text x="252" y="186">Z</text></g>' +
     '<text x="170" y="18" fill="var(--qz-muted)" font-size="11" text-anchor="middle">pha động (dung môi)</text>' +
+    '<line x1="132" y1="62" x2="208" y2="62" stroke="var(--qz-muted)" stroke-width="1" stroke-dasharray="4 3"/>' +
     '<text x="170" y="242" fill="var(--qz-muted)" font-size="11" text-anchor="middle">dịch rửa giải chảy ra</text>' +
+    '<text x="170" y="216" fill="var(--qz-faint)" font-size="9" text-anchor="middle">pha tĩnh</text>' +
     '<path d="M96 40 L96 210" stroke="var(--qz-accent)" stroke-width="2" stroke-dasharray="5 4"/>' +
     '<path d="M96 214 L90 202 L102 202 Z" fill="var(--qz-accent)"/>' +
     '<text x="86" y="130" fill="var(--qz-accent)" font-size="11" text-anchor="middle" transform="rotate(-90 86 130)">chiều chảy</text>' +
@@ -31,6 +33,7 @@
   var IR_ACID =
     '<svg viewBox="0 0 460 250" role="img" aria-label="Phổ hồng ngoại của X: dải hấp thụ rộng từ 3300 đến 2500 xăng-ti-mét nghịch đảo và đỉnh hấp thụ mạnh ở 1710 xăng-ti-mét nghịch đảo">' +
     '<rect x="60" y="28" width="380" height="172" fill="none" stroke="var(--qz-line)" stroke-width="1"/>' +
+    '<rect x="160" y="28" width="128" height="172" fill="var(--qz-accent-soft)" opacity=".5"/>' +
     '<path d="M60 62 L160 64 Q196 146 227 150 Q258 146 288 64 L392 62 L401 62 L408 148 L415 62 L440 62" fill="none" stroke="var(--qz-accent)" stroke-width="2.2" stroke-linejoin="round"/>' +
     '<g fill="var(--qz-faint)" font-size="10" text-anchor="end"><text x="54" y="40">100</text><text x="54" y="200">0</text></g>' +
     '<g fill="var(--qz-faint)" font-size="10" text-anchor="middle">' +
