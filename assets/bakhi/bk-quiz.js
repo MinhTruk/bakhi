@@ -98,7 +98,7 @@
       if (q.type === 'essay' || q.verify) return 0;
       if (q.type === 'tf') {
         var rec = state.tf[i] || {};
-        var each = q.points || 0;
+        var each = (q.points || 0) / (q.items.length || 1);   // q.points là điểm cả câu
         return q.items.reduce(function (s, it, k) { return s + (rec[k] === it.answer ? each : 0); }, 0);
       }
       if (q.type === 'short') {
@@ -477,5 +477,5 @@
     render();
   }
 
-  window.BKQuiz = { mount: mount, version: '1' };
+  window.BKQuiz = { mount: mount, version: '2' };
 })();
