@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Đề kiểm tra mẫu cuối học kì I — Tin học 11 (2026–2027) | Bá Khí</title>
-<meta name="description" content="Đề kiểm tra mẫu cuối học kì I môn Tin học 11, năm học 2026–2027: 12 câu trắc nghiệm, 16 ý đúng – sai và 3 câu tự luận theo bảy bài từ Bài 3 đến Bài 13. Làm từng câu, kiểm tra đáp án và đọc lời giải, tự chọn nhịp học.">
+<meta name="description" content="Đề kiểm tra mẫu cuối học kì I môn Tin học 11, năm học 2026–2027 chia ba phần: 12 câu trắc nghiệm, 16 ý đúng – sai và 3 câu tự luận. Làm từng phần, kiểm tra đáp án và đọc lời giải, tự chọn nhịp học.">
 <style>
 :root{
   --bg:#0a0c11;--surface:#111520;--surface-2:#161b27;--surface-3:#1c2230;
@@ -46,7 +46,11 @@ h1{margin:0;font-family:var(--serif);font-weight:600;font-size:clamp(22px,3.6vw,
 .bar-fill{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,rgba(106,217,193,.55),var(--accent));transition:width .32s var(--ease)}
 .meter{display:flex;justify-content:space-between;gap:12px;font-size:12px;color:var(--faint);font-variant-numeric:tabular-nums}
 .meter b{color:var(--muted);font-weight:600}
-.chips{display:flex;gap:6px;overflow-x:auto;padding:16px 0 4px;scrollbar-width:none}
+.parts{display:flex;gap:8px;flex-wrap:wrap;padding:16px 0 0}
+.part-tab{font:inherit;font-size:12.5px;font-weight:600;min-height:38px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer;transition:color .16s var(--ease),border-color .16s var(--ease),background .16s var(--ease)}
+.part-tab:hover{color:var(--text);border-color:var(--line-strong)}
+.part-tab.is-active{color:#04110e;background:var(--accent);border-color:var(--accent)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:10px 0 4px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:0 0 auto;min-width:30px;height:30px;display:grid;place-items:center;font:inherit;font-size:12px;font-variant-numeric:tabular-nums;color:var(--faint);background:var(--surface);border:1px solid var(--line);border-radius:8px;cursor:pointer;transition:color .16s var(--ease),border-color .16s var(--ease),background .16s var(--ease)}
 .chip:hover{color:var(--muted);border-color:var(--line-strong)}
@@ -132,6 +136,7 @@ details.sol-more p{margin:8px 0 0;font-size:13.5px;color:var(--muted);line-heigh
   .acts .btn{flex:1 1 auto}
   .nav-count{display:none}
   .ex-nav-inner{padding:10px clamp(14px,4vw,20px)}
+  .part-tab{flex:1 1 auto;text-align:center}
 }
 @media (hover:hover) and (pointer:fine){
   .q-card{transition:border-color .2s var(--ease)}
@@ -159,10 +164,11 @@ details.sol-more p{margin:8px 0 0;font-size:13.5px;color:var(--muted);line-heigh
   <div class="ex-head">
     <p class="lesson-line">Đề mẫu · Cuối học kì I</p>
     <h1>Đề kiểm tra mẫu cuối học kì I</h1>
-    <p class="lead">Tin học 11 · 31 câu: 12 câu trắc nghiệm, 16 ý đúng – sai và 3 câu tự luận. Làm từng câu, kiểm tra đáp án khi bạn đã sẵn sàng. Không giới hạn thời gian.</p>
+    <p class="lead">Tin học 11 · 31 câu chia ba phần: 12 câu trắc nghiệm, 16 ý đúng – sai và 3 câu tự luận. Chọn phần, làm từng câu, kiểm tra đáp án khi bạn đã sẵn sàng. Không giới hạn thời gian.</p>
+    <div class="parts" id="parts" role="tablist" aria-label="Ba phần của đề"></div>
     <div class="bar" role="progressbar" aria-label="Tiến độ làm bài" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="bar"><span class="bar-fill" id="barFill"></span></div>
-    <div class="meter"><span id="qIndex">Câu 1/31</span><span><b id="answeredCount">0</b> đã làm</span></div>
-    <div class="chips" id="chips" role="tablist" aria-label="Danh sách câu hỏi"></div>
+    <div class="meter"><span id="qIndex">Câu 1/12 · Phần I</span><span><b id="answeredCount">0</b> đã làm</span></div>
+    <div class="chips" id="chips" role="group" aria-label="Câu trong phần đang làm"></div>
   </div>
 
   <main>
@@ -174,7 +180,7 @@ details.sol-more p{margin:8px 0 0;font-size:13.5px;color:var(--muted);line-heigh
 <nav class="ex-nav" aria-label="Điều hướng câu hỏi">
   <div class="ex-nav-inner">
     <button type="button" class="nav-btn" id="prevBtn"><span aria-hidden="true">←</span> Câu trước</button>
-    <span class="nav-count"><b id="navCount">1</b>/31</span>
+    <span class="nav-count"><b id="navCount">1</b></span>
     <button type="button" class="nav-btn nav-btn--next" id="nextBtn">Câu sau <span aria-hidden="true">→</span></button>
   </div>
 </nav>
@@ -224,13 +230,26 @@ details.sol-more p{margin:8px 0 0;font-size:13.5px;color:var(--muted);line-heigh
   }
 
   /* ===== Trạng thái làm bài ===== */
-  var picked = [];      // chỉ số phương án đã chọn
+  var PARTS = [
+    { key: 'I', full: 'Phần I — Trắc nghiệm' },
+    { key: 'II', full: 'Phần II — Đúng – Sai' },
+    { key: 'III', full: 'Phần III — Tự luận' }
+  ];
+  /* Mỗi phần giữ danh sách câu riêng để học sinh làm theo từng mục. */
+  var byPart = [[], [], []];
+  QUESTIONS.forEach(function (q, i) {
+    (byPart[q.part] || byPart[0]).push(i);
+  });
+
+  var picked = [];      // chỉ số phương án đã chọn, tính theo chỉ số toàn đề
   var checked = [];     // đã kiểm tra đáp án
   var guideOpen = [];   // đề tự luận đã mở gợi ý
-  var current = 0;
+  var part = 0;         // phần đang làm
+  var pos = 0;          // vị trí câu trong phần
   var TOTAL = QUESTIONS.length;
 
   var stage = document.getElementById('stage');
+  var partsEl = document.getElementById('parts');
   var barFill = document.getElementById('barFill');
   var bar = document.getElementById('bar');
   var qIndex = document.getElementById('qIndex');
@@ -247,6 +266,10 @@ details.sol-more p{margin:8px 0 0;font-size:13.5px;color:var(--muted);line-heigh
     return node;
   }
 
+  function curIndex() {
+    return byPart[part][pos];
+  }
+
   function isDone(i) {
     return QUESTIONS[i].type === 'essay' ? !!guideOpen[i] : picked[i] != null;
   }
@@ -255,39 +278,67 @@ details.sol-more p{margin:8px 0 0;font-size:13.5px;color:var(--muted);line-heigh
     var done = 0;
     for (var i = 0; i < TOTAL; i++) if (isDone(i)) done++;
 
-    qIndex.textContent = 'Câu ' + (current + 1) + '/' + TOTAL;
-    navCount.textContent = String(current + 1);
+    qIndex.textContent = 'Câu ' + (pos + 1) + '/' + byPart[part].length + ' · Phần ' + PARTS[part].key;
+    navCount.textContent = String(pos + 1);
     answeredCount.textContent = String(done);
     var pct = Math.round((done / TOTAL) * 100);
     barFill.style.width = pct + '%';
     bar.setAttribute('aria-valuenow', String(pct));
 
-    prevBtn.disabled = current === 0;
-    nextBtn.disabled = current === TOTAL - 1;
+    prevBtn.disabled = part === 0 && pos === 0;
+    nextBtn.disabled = part === PARTS.length - 1 && pos === byPart[part].length - 1;
 
-    Array.prototype.forEach.call(chips.children, function (chip, i) {
-      chip.classList.toggle('is-answered', isDone(i));
-      chip.classList.toggle('is-current', i === current);
-      chip.setAttribute('aria-selected', i === current ? 'true' : 'false');
+    Array.prototype.forEach.call(partsEl.children, function (tab, k) {
+      tab.classList.toggle('is-active', k === part);
+      tab.setAttribute('aria-selected', k === part ? 'true' : 'false');
+    });
+    Array.prototype.forEach.call(chips.children, function (chip, k) {
+      chip.classList.toggle('is-answered', isDone(byPart[part][k]));
+      chip.classList.toggle('is-current', k === pos);
+      chip.setAttribute('aria-selected', k === pos ? 'true' : 'false');
+    });
+  }
+
+  function buildParts() {
+    partsEl.innerHTML = '';
+    PARTS.forEach(function (p, k) {
+      var tab = el('button', 'part-tab');
+      tab.type = 'button';
+      tab.setAttribute('role', 'tab');
+      tab.textContent = p.full;
+      tab.setAttribute('aria-label', p.full + ' · ' + byPart[k].length + ' câu');
+      tab.dataset.part = String(k);
+      partsEl.appendChild(tab);
+    });
+    partsEl.addEventListener('click', function (ev) {
+      var tab = ev.target.closest('.part-tab');
+      if (!tab) return;
+      part = Number(tab.dataset.part);
+      pos = 0;
+      render();
     });
   }
 
   function buildChips() {
     chips.innerHTML = '';
-    for (var i = 0; i < TOTAL; i++) {
-      var chip = el('button', 'chip', String(i + 1));
+    byPart[part].forEach(function (gi, k) {
+      var chip = el('button', 'chip', String(k + 1));
       chip.type = 'button';
       chip.setAttribute('role', 'tab');
-      chip.setAttribute('aria-label', 'Câu ' + (i + 1) + (QUESTIONS[i].type === 'essay' ? ' (tự luận)' : ''));
-      chip.dataset.index = String(i);
+      chip.setAttribute('aria-label', 'Câu ' + (k + 1) + ' phần ' + PARTS[part].key +
+        (QUESTIONS[gi].type === 'essay' ? ' (tự luận)' : ''));
+      chip.dataset.pos = String(k);
       chips.appendChild(chip);
-    }
-    chips.addEventListener('click', function (ev) {
-      var target = ev.target.closest('.chip');
-      if (!target) return;
-      current = Number(target.dataset.index);
-      render();
     });
+    if (!chips.dataset.bound) {
+      chips.dataset.bound = '1';
+      chips.addEventListener('click', function (ev) {
+        var chip = ev.target.closest('.chip');
+        if (!chip) return;
+        pos = Number(chip.dataset.pos);
+        render();
+      });
+    }
   }
 
   function solutionBox(kind, badgeText, answerLine, bodyHtml, moreHtml) {
@@ -313,7 +364,7 @@ details.sol-more p{margin:8px 0 0;font-size:13.5px;color:var(--muted);line-heigh
     var meta = el('div', 'q-meta');
     var idx = el('span', 'q-index');
     idx.id = 'q-heading';
-    idx.textContent = 'Câu ' + (i + 1);
+    idx.textContent = 'Câu ' + (pos + 1) + ' · Phần ' + PARTS[part].key;
     meta.appendChild(idx);
     meta.appendChild(el('span', 'q-kind', q.part === 1 ? 'Đúng – Sai' : 'Trắc nghiệm'));
     card.appendChild(meta);
@@ -394,7 +445,7 @@ details.sol-more p{margin:8px 0 0;font-size:13.5px;color:var(--muted);line-heigh
 
     var meta = el('div', 'q-meta');
     var idx = el('span', 'q-index');
-    idx.textContent = 'Câu ' + (i + 1);
+    idx.textContent = 'Câu ' + (pos + 1) + ' · Phần ' + PARTS[part].key;
     meta.appendChild(idx);
     meta.appendChild(el('span', 'q-kind', 'Tự luận'));
     card.appendChild(meta);
@@ -419,11 +470,11 @@ details.sol-more p{margin:8px 0 0;font-size:13.5px;color:var(--muted);line-heigh
 
     if (guideOpen[i]) {
       var guide = el('div', 'guide');
-      q.guide.forEach(function (part) {
+      q.guide.forEach(function (p) {
         var block = el('div', 'guide-part');
-        block.appendChild(el('h3', null, part.title));
-        block.appendChild(el('p', null, part.body));
-        if (part.eq) block.appendChild(el('code', 'eq', part.eq));
+        block.appendChild(el('h3', null, p.title));
+        block.appendChild(el('p', null, p.body));
+        if (p.eq) block.appendChild(el('code', 'eq', p.eq));
         guide.appendChild(block);
       });
       card.appendChild(guide);
@@ -433,27 +484,39 @@ details.sol-more p{margin:8px 0 0;font-size:13.5px;color:var(--muted);line-heigh
   }
 
   function render() {
-    var q = QUESTIONS[current];
+    var i = curIndex();
+    var q = QUESTIONS[i];
     stage.innerHTML = '';
-    stage.appendChild(q.type === 'essay' ? renderEssay(q, current) : renderMcq(q, current));
+    stage.appendChild(q.type === 'essay' ? renderEssay(q, i) : renderMcq(q, i));
+    buildChips();
     syncChrome();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  prevBtn.addEventListener('click', function () {
-    if (current > 0) { current--; render(); }
-  });
-  nextBtn.addEventListener('click', function () {
-    if (current < TOTAL - 1) { current++; render(); }
-  });
+  function goNext() {
+    if (pos < byPart[part].length - 1) pos++;
+    else if (part < PARTS.length - 1) { part++; pos = 0; }
+    else return;
+    render();
+  }
+
+  function goPrev() {
+    if (pos > 0) pos--;
+    else if (part > 0) { part--; pos = byPart[part].length - 1; }
+    else return;
+    render();
+  }
+
+  prevBtn.addEventListener('click', goPrev);
+  nextBtn.addEventListener('click', goNext);
   document.addEventListener('keydown', function (ev) {
     var tag = (ev.target.tagName || '').toLowerCase();
     if (tag === 'input' || tag === 'textarea' || tag === 'select' || ev.target.isContentEditable) return;
-    if (ev.key === 'ArrowRight' && !nextBtn.disabled) { current++; render(); }
-    else if (ev.key === 'ArrowLeft' && !prevBtn.disabled) { current--; render(); }
+    if (ev.key === 'ArrowRight' && !nextBtn.disabled) goNext();
+    else if (ev.key === 'ArrowLeft' && !prevBtn.disabled) goPrev();
   });
 
-  buildChips();
+  buildParts();
   render();
 })();
 </script>
