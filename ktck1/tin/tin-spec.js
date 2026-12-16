@@ -118,9 +118,9 @@ window.BK_SPEC.tin = {
   extraExams: [
     {
       label: 'Đề mẫu ôn tập',
-      status: 'missing',
-      route: 'de-mau/',
-      message: 'Tài liệu nguồn có đề mẫu nhưng tệp đề chưa nằm trong kho mã nguồn. Ma trận và đề cương đã có; đề mẫu sẽ mở khi tệp được thêm.'
+      status: 'published',
+      route: 'de-mau/de-mau.html',
+      message: 'Đề kiểm tra mẫu cuối học kì I: 12 câu trắc nghiệm, 16 ý đúng – sai, 3 câu tự luận.'
     }
   ],
   sourceNote: 'Ma trận, đặc tả và đề cương Tin học 11 cuối kì I 2026–2027 do giáo viên cung cấp. Tệp .pdf và .docx không nằm trong kho mã nguồn.'
