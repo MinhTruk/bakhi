@@ -15,6 +15,7 @@
         {"u":"ktck1/ly/indexly.html","t":"Vật Lý · Kiểm tra cuối kì 1 — Coming soon | Bá Khí","n":"Vật Lý","s":"ly","e":"KTCK · Cuối kỳ 1","k":"ly Vật Lý KTCK · Cuối kỳ 1 indexly"},
         {"u":"ktck1/sinh/indexsinh.html","t":"Sinh Học · Kiểm tra cuối kì 1 — Coming soon | Bá Khí","n":"Sinh Học","s":"sinh","e":"KTCK · Cuối kỳ 1","k":"sinh Sinh Học KTCK · Cuối kỳ 1 indexsinh"},
         {"u":"ktck1/su/indexsu.html","t":"Lịch Sử · Kiểm tra cuối kì 1 — Coming soon | Bá Khí","n":"Lịch Sử","s":"su","e":"KTCK · Cuối kỳ 1","k":"su Lịch Sử KTCK · Cuối kỳ 1 indexsu"},
+        {"u":"ktck1/tin/de-mau/de-mau.html","t":"Đề kiểm tra mẫu cuối học kì I — Tin học 11 (2026–2027) | Bá Khí","n":"Đề kiểm tra mẫu cuối học kì I","s":"tin","e":"KTCK · Cuối kỳ 1","k":"tin Tin Học KTCK · Cuối kỳ 1 de-mau"},
         {"u":"ktck1/tin/de-thi/index.html","t":"Đề KTCK1 · Tin học 11 — chưa phát hành | Bá Khí","n":"","s":"tin","e":"KTCK · Cuối kỳ 1","k":"tin Tin Học KTCK · Cuối kỳ 1 index"},
         {"u":"ktck1/tin/indextin.html","t":"Ma trận, đặc tả & đề cương KTCK1 · Tin học 11 (2026–2027) | Bá Khí","n":"","s":"tin","e":"KTCK · Cuối kỳ 1","k":"tin Tin Học KTCK · Cuối kỳ 1 indextin"},
         {"u":"ktck1/toan/indextoan.html","t":"Toán Học · Kiểm tra cuối kì 1 — Coming soon | Bá Khí","n":"Toán Học","s":"toan","e":"KTCK · Cuối kỳ 1","k":"toan Toán KTCK · Cuối kỳ 1 indextoan"},
