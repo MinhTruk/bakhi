@@ -10,6 +10,8 @@
         {"u":"ktck1/anh/indexanh.html","t":"Tiếng Anh · Kiểm tra cuối kì 1 — Coming soon | Bá Khí","n":"Tiếng Anh","s":"anh","e":"KTCK · Cuối kỳ 1","k":"anh Tiếng Anh KTCK · Cuối kỳ 1 indexanh"},
         {"u":"ktck1/gddp/indexgddp.html","t":"GDĐP · Kiểm tra cuối kì 1 — Coming soon | Bá Khí","n":"GDĐP","s":"gddp","e":"KTCK · Cuối kỳ 1","k":"gddp GDĐP KTCK · Cuối kỳ 1 indexgddp"},
         {"u":"ktck1/gdqp/indexqp.html","t":"GDQP · Kiểm tra cuối kì 1 — Coming soon | Bá Khí","n":"GDQP","s":"gdqp","e":"KTCK · Cuối kỳ 1","k":"gdqp GDQP KTCK · Cuối kỳ 1 indexqp"},
+        {"u":"ktck1/hoa/de-mau/de-1.html","t":"Đề ôn tập cuối kì I số 1 — Hóa học 11 (2026–2027) | Bá Khí","n":"Đề ôn tập cuối kì I số 1 — Hóa học 11","s":"hoa","e":"KTCK · Cuối kỳ 1","k":"hoa Hoá Học KTCK · Cuối kỳ 1 de-1"},
+        {"u":"ktck1/hoa/de-mau/de-2.html","t":"Đề kiểm tra cuối kì I — Hóa học 11 (2025–2026, mã đề 1209) | Bá Khí","n":"Đề kiểm tra cuối kì I — Hóa học 11","s":"hoa","e":"KTCK · Cuối kỳ 1","k":"hoa Hoá Học KTCK · Cuối kỳ 1 de-2"},
         {"u":"ktck1/hoa/de-thi/index.html","t":"Đề KTCK1 · Hóa học 11 — chưa phát hành | Bá Khí","n":"","s":"hoa","e":"KTCK · Cuối kỳ 1","k":"hoa Hoá Học KTCK · Cuối kỳ 1 index"},
         {"u":"ktck1/hoa/indexhoa.html","t":"Ma trận & bản đặc tả KTCK1 · Hóa học 11 (2026–2027) | Bá Khí","n":"","s":"hoa","e":"KTCK · Cuối kỳ 1","k":"hoa Hoá Học KTCK · Cuối kỳ 1 indexhoa"},
         {"u":"ktck1/ly/indexly.html","t":"Vật Lý · Kiểm tra cuối kì 1 — Coming soon | Bá Khí","n":"Vật Lý","s":"ly","e":"KTCK · Cuối kỳ 1","k":"ly Vật Lý KTCK · Cuối kỳ 1 indexly"},
