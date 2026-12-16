@@ -42,20 +42,59 @@
     '<text x="18" y="114" fill="var(--qz-faint)" font-size="10" text-anchor="middle" transform="rotate(-90 18 114)">Độ truyền qua (%)</text>' +
     '</svg>';
 
-  /* Phổ khối lượng của X: ion phân tử m/z = 93. */
+  /* Phổ khối lượng của X dựng lại theo ảnh đề gốc: thang m/z 20 – 100,
+     peak ion phân tử m/z = 93 (100%), peak m/z = 92 khoảng 47%. */
   var MS_ANILINE =
-    '<svg viewBox="0 0 460 250" role="img" aria-label="Phổ khối lượng của hợp chất hữu cơ X: peak ion phân tử ở m/z 93">' +
+    '<svg viewBox="0 0 460 250" role="img" aria-label="Phổ khối lượng của hợp chất hữu cơ X: các peak ở m/z 28, 30, 39, 41, 46, 52, 63, 66, 74, 78 và peak ion phân tử lớn nhất ở m/z 93">' +
     '<g stroke="var(--qz-line-strong)" stroke-width="1">' +
     '<line x1="60" y1="200" x2="440" y2="200"/><line x1="60" y1="200" x2="60" y2="28"/></g>' +
     '<g fill="var(--qz-faint)" font-size="10" text-anchor="middle">' +
     '<text x="60" y="216">20</text><text x="155" y="216">40</text><text x="250" y="216">60</text><text x="345" y="216">80</text><text x="440" y="216">100</text></g>' +
     '<g fill="var(--qz-faint)" font-size="10" text-anchor="end">' +
     '<text x="54" y="203">0</text><text x="54" y="118">50</text><text x="54" y="33">100</text></g>' +
-    '<g stroke="var(--qz-accent)" stroke-width="2.5">' +
-    '<line x1="150" y1="200" x2="150" y2="184"/><line x1="278.5" y1="200" x2="278.5" y2="180"/>' +
-    '<line x1="274" y1="200" x2="274" y2="176"/><line x1="406.75" y1="200" x2="406.75" y2="30"/></g>' +
-    '<g fill="var(--qz-muted)" font-size="10" text-anchor="middle">' +
-    '<text x="406.75" y="24">93</text><text x="278.5" y="174">65</text></g>' +
+    '<g stroke="var(--qz-accent)" stroke-width="2.2">' + '<line x1="88.50" y1="200" x2="88.50" y2="193.2"/>' +
+    '<line x1="98.00" y1="200" x2="98.00" y2="191.5"/>' +
+    '<line x1="107.50" y1="200" x2="107.50" y2="193.2"/>' +
+    '<line x1="131.25" y1="200" x2="131.25" y2="191.5"/>' +
+    '<line x1="145.50" y1="200" x2="145.50" y2="189.8"/>' +
+    '<line x1="150.25" y1="200" x2="150.25" y2="149.0"/>' +
+    '<line x1="155.00" y1="200" x2="155.00" y2="186.4"/>' +
+    '<line x1="159.75" y1="200" x2="159.75" y2="169.4"/>' +
+    '<line x1="164.50" y1="200" x2="164.50" y2="189.8"/>' +
+    '<line x1="169.25" y1="200" x2="169.25" y2="184.7"/>' +
+    '<line x1="174.00" y1="200" x2="174.00" y2="191.5"/>' +
+    '<line x1="178.75" y1="200" x2="178.75" y2="188.1"/>' +
+    '<line x1="183.50" y1="200" x2="183.50" y2="193.2"/>' +
+    '<line x1="188.25" y1="200" x2="188.25" y2="189.8"/>' +
+    '<line x1="202.50" y1="200" x2="202.50" y2="191.5"/>' +
+    '<line x1="212.00" y1="200" x2="212.00" y2="174.5"/>' +
+    '<line x1="226.25" y1="200" x2="226.25" y2="189.8"/>' +
+    '<line x1="235.75" y1="200" x2="235.75" y2="191.5"/>' +
+    '<line x1="250.00" y1="200" x2="250.00" y2="191.5"/>' +
+    '<line x1="259.50" y1="200" x2="259.50" y2="188.1"/>' +
+    '<line x1="264.25" y1="200" x2="264.25" y2="183.0"/>' +
+    '<line x1="269.00" y1="200" x2="269.00" y2="186.4"/>' +
+    '<line x1="273.75" y1="200" x2="273.75" y2="179.6"/>' +
+    '<line x1="278.50" y1="200" x2="278.50" y2="89.5"/>' +
+    '<line x1="283.25" y1="200" x2="283.25" y2="186.4"/>' +
+    '<line x1="297.50" y1="200" x2="297.50" y2="191.5"/>' +
+    '<line x1="316.50" y1="200" x2="316.50" y2="186.4"/>' +
+    '<line x1="330.75" y1="200" x2="330.75" y2="189.8"/>' +
+    '<line x1="335.50" y1="200" x2="335.50" y2="188.1"/>' +
+    '<line x1="340.25" y1="200" x2="340.25" y2="191.5"/>' +
+    '<line x1="402.00" y1="200" x2="402.00" y2="120.1"/>' +
+    '<line x1="406.75" y1="200" x2="406.75" y2="30.0"/>' + '</g>' +
+    '<g fill="var(--qz-muted)" font-size="10" text-anchor="middle">' + '<text x="89.0" y="185.5">28</text>' +
+    '<text x="116.5" y="187.2">30</text>' +
+    '<text x="147.2" y="143.0">39</text>' +
+    '<text x="164.8" y="163.4">41</text>' +
+    '<text x="189.5" y="187.2">46</text>' +
+    '<text x="212.0" y="168.5">52</text>' +
+    '<text x="264.2" y="177.0">63</text>' +
+    '<text x="278.5" y="83.5">66</text>' +
+    '<text x="313.5" y="180.4">74</text>' +
+    '<text x="338.5" y="182.1">78</text>' +
+    '<text x="406.8" y="24.0">93</text>' + '</g>' +
     '<text x="250" y="238" fill="var(--qz-faint)" font-size="10" text-anchor="middle">m/z</text>' +
     '<text x="16" y="120" fill="var(--qz-faint)" font-size="10" text-anchor="middle" transform="rotate(-90 16 120)">Cường độ tương đối (%)</text>' +
     '</svg>';
@@ -284,14 +323,33 @@
         part: 3, type: 'essay', points: 1.25,
         prompt: 'Câu 2 (1,25 điểm). Cho phổ khối lượng của hợp chất hữu cơ X (hình dưới).\na) Dựa vào phổ khối lượng MS, xác định phân tử khối của hợp chất X.\nb) Phân tích nguyên tố của hợp chất X cho kết quả về khối lượng: C là 77,42%; H là 7,53%; còn lại là N. Lập công thức phân tử của hợp chất X.',
         figure: MS_ANILINE,
-        figureNote: 'Phổ khối lượng của hợp chất hữu cơ X.',
+        figureNote: 'Phổ khối lượng của hợp chất hữu cơ X. Các peak không ghi số có cường độ dưới 10%.',
+        table: {
+          head: ['m/z', 'Cường độ tương đối (%)', 'Ghi chú'],
+          body: [
+            ['28', '5', 'mảnh nhỏ'],
+            ['30', '4', 'mảnh nhỏ'],
+            ['39', '30', 'peak mạnh vùng m/z thấp'],
+            ['41', '18', 'mảnh']
+,
+            ['46', '4', 'mảnh nhỏ'],
+            ['52', '15', 'mảnh'],
+            ['63', '10', 'mảnh'],
+            ['66', '65', 'peak mạnh thứ hai trên phổ'],
+            ['74', '8', 'mảnh nhỏ'],
+            ['78', '7', 'mảnh nhỏ'],
+            ['92', '47', 'peak M − 1'],
+            ['93', '100', 'peak ion phân tử M⁺ (peak có m/z lớn nhất)']
+          ]
+        },
         guide: [
           { title: 'Phần a', body: 'Peak ion phân tử là peak có m/z lớn nhất trên phổ: đọc giá trị đó là phân tử khối.' },
           { title: 'Phần b — lập tỉ lệ', body: 'Tính %N rồi lập tỉ lệ số nguyên tử C : H : N, chia cho số nhỏ nhất để được tỉ lệ nguyên tối giản.' },
           { title: 'Phần b — kiểm tra', body: 'So khối lượng công thức tìm được với phân tử khối ở phần a để chốt công thức phân tử.' }
         ],
-        answer: 'a) Phân tử khối của X bằng 93.\nb) C₆H₇N (M = 93): %N = 100 − 77,42 − 7,53 = 15,05%.',
+        answer: 'a) Peak có m/z lớn nhất trên phổ (cũng là peak mạnh nhất) là m/z = 93, ứng với ion phân tử M⁺. Vậy phân tử khối của X bằng 93.\nb) C₆H₇N (M = 93): %N = 100 − 77,42 − 7,53 = 15,05%.',
         steps: [
+          'Đọc phổ: m/z = 93 có cường độ 100% (peak ion phân tử); m/z = 92 khoảng 47% là mảnh M − 1.',
           'nC : nH : nN = 77,42/12 : 7,53/1 : 15,05/14 = 6,45 : 7,53 : 1,075.',
           'Chia cho 1,075 được 6 : 7 : 1 → công thức đơn giản nhất C₆H₇N, M = 93.',
           'M = 93 trùng phân tử khối ở phần a nên công thức phân tử là C₆H₇N.'

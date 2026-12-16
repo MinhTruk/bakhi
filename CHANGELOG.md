@@ -2,6 +2,16 @@
 
 Mọi thay đổi đáng chú ý của Bá Khí. Định dạng dựa trên Keep a Changelog.
 
+## [9.7.3] — 2026-12-16
+
+**v9.7.3 — Phổ khối lượng câu IV.2 đề Hóa 11 số 2 dựng lại theo ảnh gốc, kèm bảng số liệu.**
+
+### Sửa lỗi
+
+- **Câu IV.2:** phổ MS trước đây chỉ có bốn vạch minh hoạ. Nay dựng lại đủ các peak
+  theo ảnh gốc (thang m/z 20 – 100, peak ion phân tử m/z = 93 cường độ 100%,
+  m/z = 92 khoảng 47%) và thêm bảng số liệu từng peak kèm ghi chú.
+
 ## [9.7.2] — 2026-12-16
 
 **v9.7.2 — Bổ sung hình và đáp án câu IV.3 của đề Hóa 11 số 2.**
