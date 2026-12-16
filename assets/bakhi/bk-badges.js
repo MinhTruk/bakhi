@@ -179,6 +179,17 @@
         (s.history || []).forEach(function (h) { if (h && h.subject === subject && h.url) set[h.url] = 1; });
         return Object.keys(set).length;
     }
+    /* Đếm liên kết mạng xã hội theo địa chỉ khác nhau: thêm hai lần cùng một
+       link không được tính là hai. */
+    function uniqueLinks(p) {
+        var seen = {};
+        (p.links || []).forEach(function (l) {
+            var u = l && l.url ? String(l.url).toLowerCase()
+                .replace(/^https?:\/\//, '').replace(/#.*$/, '').replace(/\/+$/, '') : '';
+            if (u) seen[u] = 1;
+        });
+        return Object.keys(seen).length;
+    }
     function distinctPages() { return Object.keys(load().pages).length; }
     function activeDays() { return Object.keys(load().days).length; }
     function counter(name) { return num(load().counters[name]); }
@@ -237,7 +248,7 @@
             profileBanner: p.banner ? 1 : 0,
             profileBio: p.bio ? 1 : 0,
             profileNickname: p.nickname ? 1 : 0,
-            profileLinks: (p.links || []).length,
+            profileLinks: uniqueLinks(p),
             profileFrame: (p.frame && p.frame !== 'none') ? 1 : 0,
             studioVisited: visited('studio'),
             settingsVisited: visited('settings'),
@@ -1007,6 +1018,11 @@
             cache = null;
             emit('sync', { badges: [] });
         });
+        /* Đổi hồ sơ (liên kết, ảnh, khung, biệt danh…) là mở khoá badge ngay,
+           không phải chờ tải lại trang. Hồ sơ nạp từ máy chủ cũng vậy. */
+        if (global.BKProfile && global.BKProfile.on) {
+            global.BKProfile.on(function () { check({ silent: true }); });
+        }
         markDay();
         try {
             var path = global.location.pathname.replace(/\/index\.html$/, '/').replace(/(\/[^/]+\/[^/]+)$/, '$1');

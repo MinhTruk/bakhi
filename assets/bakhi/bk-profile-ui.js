@@ -343,14 +343,23 @@
                 refreshAll();
             });
             function commit() {
-                var links = api.get().links.slice();
-                var next = { label: label.value, url: url.value, visible: links[idx].visible !== false };
-                links[idx] = next;
-                var saved = api.save({ links: links });
-                if (next.url && !saved.links.length) {
-                    toast('Liên kết không hợp lệ — chỉ nhận http/https.', 'error');
-                    refreshAll();
+                var raw = String(url.value || '').trim();
+                var clean = api.safeUrl(raw);
+                if (raw && !clean) {
+                    toast('Liên kết không hợp lệ — chỉ nhận địa chỉ http/https.', 'error');
+                    return;                     // giữ nguyên ô để sửa tiếp
                 }
+                var links = api.get().links.slice();
+                var dup = clean && links.some(function (l, k) {
+                    return k !== idx && l.url && api.safeUrl(l.url) === clean;
+                });
+                if (dup) {
+                    toast('Liên kết này đã có trong hồ sơ.', 'error');
+                    return;
+                }
+                links[idx] = { label: label.value, url: clean || raw, visible: links[idx].visible !== false };
+                api.save({ links: links });
+                refreshAll();
             }
             label.addEventListener('change', commit);
             url.addEventListener('change', commit);

@@ -23,7 +23,7 @@
     var LIMITS = {
         nickname: 32,
         bio: 320,
-        links: 6,
+        links: 10,
         linkLabel: 24,
         linkUrl: 300,
         avatarBytes: 380 * 1024,
@@ -1053,6 +1053,16 @@
         } catch (e) { return ''; }
     }
 
+    /** Khoá so trùng liên kết: bỏ khác biệt hoa–thường, dấu / cuối và phần #. */
+    function linkKey(url) {
+        try {
+            var u = new URL(url);
+            return (u.host + u.pathname.replace(/\/+$/, '') + u.search).toLowerCase();
+        } catch (e) {
+            return String(url).toLowerCase();
+        }
+    }
+
     /* ---------------------------------------------------------------------
        Danh tính học sinh (dùng chung với bk-cloud)
        ------------------------------------------------------------------ */
@@ -1102,10 +1112,14 @@
             raw.prefs.animateAvatarBorders === false) {
             p.prefs.animateAvatarBorders = false;
         }
+        var seen = {};
         (Array.isArray(raw.links) ? raw.links : []).slice(0, LIMITS.links).forEach(function (l) {
             if (!l) return;
             var url = safeUrl(l.url);
             if (!url) return;
+            var urlKey = linkKey(url);
+            if (seen[urlKey]) return;          // cùng một địa chỉ thì không lưu hai lần
+            seen[urlKey] = true;
             p.links.push({
                 label: clampStr(l.label, LIMITS.linkLabel) || 'Liên kết',
                 url: url,
