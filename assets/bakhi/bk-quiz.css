@@ -33,6 +33,7 @@
 .qz-index{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--qz-accent)}
 .qz-kind{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--qz-faint);border:1px solid var(--qz-line);border-radius:999px;padding:3px 9px}
 .qz-text{margin:0 0 18px;font-size:16.5px;line-height:1.55;white-space:pre-line;max-width:66ch}
+.qz-passage{margin:0 0 18px;border:1px solid var(--qz-line);border-left:3px solid var(--qz-accent-line);border-radius:12px;background:rgba(0,0,0,.22);padding:14px 16px;font-size:14px;line-height:1.72;color:var(--qz-muted);white-space:pre-line;overflow-wrap:anywhere;max-height:min(60vh,520px);overflow-y:auto}
 .qz-fig{margin:0 0 18px;border:1px solid var(--qz-line);border-radius:14px;background:rgba(0,0,0,.22);padding:12px;overflow-x:auto}
 .qz-fig svg{display:block;width:100%;height:auto;max-width:100%}
 .qz-fig figcaption{margin-top:8px;font-size:12px;color:var(--qz-faint)}

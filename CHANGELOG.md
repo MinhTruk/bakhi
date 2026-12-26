@@ -2,6 +2,27 @@
 
 Mọi thay đổi đáng chú ý của Bá Khí. Định dạng dựa trên Keep a Changelog.
 
+## [9.7.5] — 2026-12-26
+
+**v9.7.5 — Ba bài ôn tập Tiếng Anh 11 cuối kì I dùng bộ máy làm bài chung.**
+
+### Thêm mới
+
+- **`kttx/ck1/anh/indexanh.html`:** trang điều hướng, chỉ có ba mục vào ba bài.
+- **`de-goc.html`, `de-a.html`, `de-b.html`:** ba bài ôn tập, mỗi bài ba tab Language,
+  Reading, Writing. Mỗi lần một câu, chọn đáp án là hiện đáp án đúng ngay, không có
+  nút Kiểm tra. Câu viết lại có ô nhập và đáp án tham khảo.
+- **`de-*-questions.js`:** 78 câu (đề gốc), 79 câu (đề A), 79 câu (đề B), đáp án lấy
+  theo chữ in đậm trong ba tệp Word gốc.
+- **`bk-quiz.js`:** thêm `data.shuffle` (xáo trộn câu hỏi và phương án, thứ tự lưu lại
+  nên không đổi khi render hay đổi tab), thêm `q.passage` cho bài đọc và `parts[].meta`
+  cho nhãn tab. Đề Hóa vẫn chạy như cũ vì các tùy chọn này mặc định tắt.
+
+### Thay đổi
+
+- **Bài Gerund & To-infinitive cũ** đổi tên thành `kttx/ck1/anh/gerund.html`, không còn
+  nằm trong trang điều hướng vì trang này chỉ có đúng ba mục theo yêu cầu.
+
 ## [9.7.4] — 2026-12-16
 
 **v9.7.4 — Hoàn thiện các hình còn lại của hai đề Hóa 11.**

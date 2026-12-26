@@ -54,7 +54,7 @@
     if (!stage) return;
 
     /* ---------- trạng thái ---------- */
-    var state = { pick: {}, tf: {}, text: {}, short: {}, guide: {}, answer: {} };
+    var state = { pick: {}, tf: {}, text: {}, short: {}, guide: {}, answer: {}, order: null, opts: null };
     try {
       var saved = JSON.parse(localStorage.getItem(key) || 'null');
       if (saved && typeof saved === 'object') {
@@ -64,6 +64,8 @@
         state.short = saved.short || {};
         state.guide = saved.guide || {};
         state.answer = saved.answer || {};
+        state.order = saved.order || null;
+        state.opts = saved.opts || null;
       }
     } catch (e) { /* dữ liệu hỏng thì bắt đầu mới */ }
 
@@ -73,12 +75,65 @@
 
     var byPart = PARTS.map(function () { return []; });
     QUESTIONS.forEach(function (q, i) { (byPart[q.part] || byPart[0]).push(i); });
+
+    /* Xáo trộn chỉ khi data.shuffle bật (đề Tiếng Anh). Thứ tự lưu lại trong
+       localStorage nên không đổi khi render, khi chọn đáp án hay khi đổi tab.
+       Lượt mới (xóa localStorage) mới sinh thứ tự khác. */
+    function sameSet(a, b) {
+      if (!Array.isArray(a) || a.length !== b.length) return false;
+      var x = a.slice().sort().join(',');
+      var y = b.slice().sort().join(',');
+      return x === y;
+    }
+
+    function identity(n) {
+      var r = [];
+      for (var k = 0; k < n; k++) r.push(k);
+      return r;
+    }
+
+    if (data.shuffle && window.BKShuffle) {
+      var orderOk = Array.isArray(state.order) && state.order.length === PARTS.length;
+      for (var ok = 0; orderOk && ok < PARTS.length; ok++) {
+        if (!sameSet(state.order[ok], byPart[ok])) orderOk = false;
+      }
+      if (orderOk) {
+        byPart = state.order;
+      } else {
+        state.order = byPart.map(function (list) { return window.BKShuffle.shuffleArray(list); });
+        byPart = state.order;
+        save();
+      }
+
+      var orders = state.opts || {};
+      var fresh = false;
+      QUESTIONS.forEach(function (q, i) {
+        if (!q.options) return;
+        var n = q.options.length;
+        var perm = orders[i];
+        if (!sameSet(perm, identity(n))) {
+          perm = window.BKShuffle.shuffleArray(identity(n));
+          orders[i] = perm;
+          fresh = true;
+        }
+        var orig = q.options.slice();
+        var answer = q.answer;
+        q.options = perm.map(function (k) { return orig[k]; });
+        q.answer = perm.indexOf(answer);   // đáp án đi theo đúng phương án
+      });
+      state.opts = orders;
+      if (fresh) save();
+    }
+
     var part = 0;
     var pos = 0;
     var TOTAL = QUESTIONS.length;
     var TOTAL_POINT = QUESTIONS.reduce(function (sum, q) { return sum + (q.points || 0); }, 0);
 
     function cur() { return byPart[part][pos]; }
+
+    /* Nhãn phần: "Phần I" ở đề Hóa, "Language" ở đề Tiếng Anh. */
+    function partLabel(k) { return PARTS[k].meta || ('Phần ' + PARTS[k].key); }
 
     function tfDone(q, i) {
       var rec = state.tf[i] || {};
@@ -116,7 +171,7 @@
         if (isDone(i)) done++;
         score += earned(i);
       }
-      qIndex.textContent = 'Câu ' + (pos + 1) + '/' + byPart[part].length + ' · Phần ' + PARTS[part].key;
+      qIndex.textContent = 'Câu ' + (pos + 1) + '/' + byPart[part].length + ' · ' + partLabel(part);
       navCount.textContent = String(pos + 1);
       answeredCount.textContent = 'Đã làm ' + done + '/' + TOTAL + ' · ' + fmtPoint(score) + '/' + fmtPoint(TOTAL_POINT) + ' điểm';
       var pct = TOTAL ? Math.round((done / TOTAL) * 100) : 0;
@@ -409,7 +464,7 @@
       stage.innerHTML = '';
       var card = el('section', 'qz-card');
       var meta = el('div', 'qz-meta');
-      var idx = el('span', 'qz-index', 'Câu ' + (pos + 1) + ' · Phần ' + PARTS[part].key);
+      var idx = el('span', 'qz-index', 'Câu ' + (pos + 1) + ' · ' + partLabel(part));
       idx.id = 'qz-heading';
       card.setAttribute('aria-labelledby', 'qz-heading');
       meta.appendChild(idx);
@@ -419,6 +474,7 @@
       card.appendChild(meta);
 
       card.appendChild(el('p', 'qz-text', q.prompt));
+      if (q.passage) card.appendChild(el('div', 'qz-passage', q.passage));
       figure(q, card);
       if (q.table) card.appendChild(el('div', null, table(q.table)));
 
