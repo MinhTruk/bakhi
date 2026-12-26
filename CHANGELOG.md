@@ -2,6 +2,42 @@
 
 Mọi thay đổi đáng chú ý của Bá Khí. Định dạng dựa trên Keep a Changelog.
 
+## [9.7.8] — 2026-12-26
+
+**v9.7.8 — Mọi trang dùng chung một bố cục và toàn bộ HTML hợp lệ.**
+Không đổi API Supabase, schema, dữ liệu học sinh hay nội dung giáo dục.
+
+### Sửa lỗi
+
+- **Thẻ tài nguyên nằm sau `</html>`:** 135 tệp HTML có `<link>`/`<script>` của lớp
+  nâng cấp nằm ngoài tài liệu (do `tools/integrate-pages.js` nối vào cuối tệp).
+  Nay mọi thẻ nằm trong `<head>` hoặc trước `</body>`. Công cụ mới
+  `tools/normalize-html.js` (có `--check`, idempotent) làm việc này và không đổi
+  một dòng nội dung nào.
+- **`tools/inject-rebirth.js` không idempotent:** mỗi lần chạy lại sinh thêm dòng
+  trống nên `--check` luôn báo 141 tệp cần cập nhật. Nay thẻ được đặt trong tài
+  liệu và chạy lại cho kết quả 0 tệp.
+- **`tools/integrate-pages.js` nối thẻ vào cuối tệp:** `ensureThemes`,
+  `ensureAiTutor`, `ensureTokens`, `ensureExam` nay chèn CSS cuối `<head>` và JS
+  cuối `<body>`, luôn đứng trước khối `bk-rebirth`.
+- **Founder / Administrator dùng chung lớp giao diện:** hai dashboard nhận thanh
+  trên cùng (đường dẫn, chuông, tài khoản), skip link và typography của shell
+  nhưng không có rail/tab bar — đây là console toàn màn hình. Thanh trên cùng là
+  `position: fixed` và nội dung bắt đầu dưới nó, nên thẻ đăng nhập không còn bị
+  thanh che hay bị bóp hẹp.
+- **Cổng toàn vẹn nội dung:** `tools/content-integrity.js` nay bỏ thẻ do lớp nâng
+  cấp chèn ở bất kỳ vị trí nào (kể cả cùng dòng với thẻ của trang) và bỏ dòng
+  trống trước khi băm, nên việc di chuyển thẻ không làm lệch hash. Baseline làm
+  lại từ cây tệp gốc, không có nội dung giáo dục nào bị sửa.
+
+### Kiểm thử
+
+- `node tools/content-integrity.js verify` — OK, 142 tệp nội dung gốc.
+- `node tools/normalize-html.js --check` — 0 tệp cần sửa; không còn tệp nào có
+  nội dung sau `</html>`.
+- `node tools/inject-rebirth.js --check` — 0 tệp cần cập nhật.
+- `node --check` cho `bk-rebirth.js` và bốn công cụ vừa sửa.
+
 ## [9.7.7] — 2026-12-26
 
 **v9.7.7 — Nút Xáo trộn ở header mọi trang đề dùng bộ máy chung.**

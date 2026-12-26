@@ -65,14 +65,12 @@ function ensureThemes(file, html) {
   if (!html.includes('assets/bakhi/bk-core.js')) return html;
   const depth = rel.split('/').length - 1;
   const prefix = depth === 0 ? '' : '../'.repeat(depth);
-  /* Nối vào CUỐI tệp, mỗi thẻ một dòng riêng và không thêm dòng trống cuối.
-     content-integrity bỏ toàn bộ dòng chứa assets/bakhi; cách nối này giữ
-     nguyên cấu trúc dòng còn lại nên hash nội dung giáo dục không đổi.
-     Trình duyệt tự đưa phần tử nối sau </html> vào body. */
-  const sep = html.endsWith('\n') ? '' : '\n';
-  return html + sep +
-    `    <link rel="stylesheet" href="${prefix}assets/bakhi/bk-themes.css${bust}">\n` +
-    `<script src="${prefix}assets/bakhi/bk-themes.js${bust}" defer></script>\n`;
+  /* Mỗi thẻ một dòng riêng, đặt trong tài liệu: CSS ở cuối <head>, JS ở cuối
+     <body>. content-integrity bỏ toàn bộ dòng chứa assets/bakhi nên hash nội
+     dung giáo dục không đổi. */
+  let out = insertTag(html, `    <link rel="stylesheet" href="${prefix}assets/bakhi/bk-themes.css${bust}">`, 'link');
+  out = insertTag(out, `<script src="${prefix}assets/bakhi/bk-themes.js${bust}" defer></script>`, 'script');
+  return out;
 }
 
 /**
@@ -91,6 +89,25 @@ function appVersion() {
   }
 }
 
+/**
+ * Đặt một thẻ vào ĐÚNG chỗ trong tài liệu: <link> trước </head>, <script>
+ * trước </body>. Trước đây các hàm dưới nối vào cuối tệp nên thẻ nằm sau
+ * </html> — tài liệu không hợp lệ và thứ tự nạp không rõ.
+ *
+ * Mọi thẻ chèn đều đứng TRƯỚC khối bk-rebirth, để lớp giao diện Quiet
+ * Graphite luôn áp sau cùng bất kể công cụ nào chạy sau.
+ */
+function insertTag(html, tag, kind) {
+  const anchor = kind === 'link'
+    ? /[ \t]*<!-- assets\/bakhi\/bk-rebirth[^\n]*-->/i
+    : /[ \t]*<script[^>]*data-bk-rebirth="js"[^>]*><\/script>/i;
+  if (anchor.test(html)) return html.replace(anchor, (m) => tag + '\n' + m);
+  const end = kind === 'link' ? /[ \t]*<\/head\s*>/i : /[ \t]*<\/body\s*>/i;
+  const closing = kind === 'link' ? '</head>' : '</body>';
+  if (end.test(html)) return html.replace(end, tag + '\n' + closing);
+  return html;
+}
+
 function ensureAiTutor(file, html) {
   const rel = path.relative(ROOT, file).split(path.sep).join('/');
   if (/^(admin|founder|ai-tutor)\//.test(rel)) return html;
@@ -106,14 +123,11 @@ function ensureAiTutor(file, html) {
   }
   const depth = rel.split('/').length - 1;
   const prefix = depth === 0 ? '' : '../'.repeat(depth);
-  /* Nối vào CUỐI tệp giống ensureThemes: một số trang cũ có thẻ <script> mở
-     không đóng trên cùng dòng, chèn trước </body> sẽ lọt vào bên trong thẻ đó.
-     content-integrity bỏ toàn bộ dòng chứa assets/bakhi/ nên hash nội dung
-     giáo dục không đổi. */
-  const sep = html.endsWith('\n') ? '' : '\n';
-  return html + sep +
-    `    <link rel="stylesheet" href="${prefix}assets/bakhi/bk-ai-tutor.css${bust}">\n` +
-    `<script src="${prefix}assets/bakhi/bk-ai-tutor.js${bust}" defer></script>\n`;
+  /* Đặt trong tài liệu như ensureThemes; content-integrity bỏ toàn bộ dòng
+     chứa assets/bakhi/ nên hash nội dung giáo dục không đổi. */
+  let out = insertTag(html, `    <link rel="stylesheet" href="${prefix}assets/bakhi/bk-ai-tutor.css${bust}">`, 'link');
+  out = insertTag(out, `<script src="${prefix}assets/bakhi/bk-ai-tutor.js${bust}" defer></script>`, 'script');
+  return out;
 }
 
 /**
@@ -132,9 +146,7 @@ function ensureTokens(file, html) {
   const rel = path.relative(ROOT, file).split(path.sep).join('/');
   const depth = rel.split('/').length - 1;
   const prefix = depth === 0 ? '' : '../'.repeat(depth);
-  const sep = html.endsWith('\n') ? '' : '\n';
-  return html + sep +
-    `    <link rel="stylesheet" href="${prefix}assets/bakhi/bk-tokens.css${bust}">\n`;
+  return insertTag(html, `    <link rel="stylesheet" href="${prefix}assets/bakhi/bk-tokens.css${bust}">`, 'link');
 }
 
 /**
@@ -306,9 +318,7 @@ function ensureExam(file, html) {
   }
   const depth = rel.split('/').length - 1;
   const prefix = depth === 0 ? '' : '../'.repeat(depth);
-  const sep = html.endsWith('\n') ? '' : '\n';
-  const out = html + sep +
-    `    <link rel="stylesheet" href="${prefix}assets/bakhi/bk-exam.css${bust}">\n`;
+  const out = insertTag(html, `    <link rel="stylesheet" href="${prefix}assets/bakhi/bk-exam.css${bust}">`, 'link');
   fs.writeFileSync(file, out);
   return out;
 }

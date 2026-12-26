@@ -115,7 +115,9 @@ ok('mọi trang HTML đều nạp bk-tokens.css', (function () {
   const files = [];
   (function walk(dir) {
     for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
-      if (e.name.startsWith('.') || e.name === 'node_modules' || e.name === 'assets') continue;
+      /* spike/ là bản thử Leptos, không phải trang của site (không nhận lớp
+         nâng cấp dùng chung). */
+      if (e.name.startsWith('.') || e.name === 'node_modules' || e.name === 'assets' || e.name === 'spike') continue;
       const full = path.join(dir, e.name);
       if (e.isDirectory()) walk(full);
       else if (/\.html$/i.test(e.name)) files.push(full);

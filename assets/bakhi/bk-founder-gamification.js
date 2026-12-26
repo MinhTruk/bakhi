@@ -518,6 +518,6 @@
 
     global.BKFounderGamification = {
         render: render,
-        version: '9.7.7'
+        version: '9.7.8'
     };
 })(typeof window !== 'undefined' ? window : this);

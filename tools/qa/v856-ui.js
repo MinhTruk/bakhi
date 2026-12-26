@@ -166,7 +166,8 @@ ok('mọi trang HTML nạp đúng một lần script khởi tạo giao diện', 
   const files = [];
   (function walk(dir) {
     for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
-      if (e.name.startsWith('.') || e.name === 'node_modules' || e.name === 'assets') continue;
+      /* spike/ là bản thử Leptos, không phải trang của site. */
+      if (e.name.startsWith('.') || e.name === 'node_modules' || e.name === 'assets' || e.name === 'spike') continue;
       const full = path.join(dir, e.name);
       if (e.isDirectory()) walk(full);
       else if (/\.html$/i.test(e.name)) files.push(full);

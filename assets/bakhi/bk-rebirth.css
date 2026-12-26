@@ -1554,10 +1554,34 @@ body.bk-rebirth[data-bk-page="studio"] .doc-list li.active {
 body.bk-rebirth[data-bk-page="founder"],
 body.bk-rebirth[data-bk-page="admin"] {
     padding-left: 0;
-    padding-top: 0;
+    /* Thanh trên cùng dùng chung là position:fixed, nên nội dung phải bắt đầu
+       dưới nó; trước đây để 0 nên thanh che mất đầu thẻ đăng nhập. */
+    padding-top: var(--rb-chrome-h) !important;
+    padding-bottom: 0 !important;
     background:
         radial-gradient(900px 420px at 85% -10%, rgb(255 182 193 / .08), transparent 65%),
         var(--rb-bg);
+}
+body.bk-rebirth[data-bk-page="founder"] .bk-rb-adminbar,
+body.bk-rebirth[data-bk-page="admin"] .bk-rb-adminbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+}
+/* body.bkadm là flex canh giữa; thẻ đăng nhập phải giữ bề rộng của nó và luôn
+   canh giữa, kể cả khi thanh trên cùng nằm trong luồng. */
+body.bk-rebirth[data-bk-page="founder"] main.bkadm-card,
+body.bk-rebirth[data-bk-page="admin"] main.bkadm-card {
+    margin-left: auto;
+    margin-right: auto;
+    min-height: 0;
+}
+@media (max-width: 640px) {
+    body.bk-rebirth[data-bk-page="founder"] main.bkadm-card,
+    body.bk-rebirth[data-bk-page="admin"] main.bkadm-card {
+        min-height: calc(100dvh - var(--rb-chrome-h));
+    }
 }
 /* Dashboard đã có khung riêng; thẻ đăng nhập (.bkadm-card cũng là <main>)
    phải giữ nguyên kích thước/padding của nó, nếu không nó tràn hết màn hình. */

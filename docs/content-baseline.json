@@ -1,10 +1,52 @@
 {
-  "generatedAt": "2026-11-16T04:24:33.554Z",
+  "generatedAt": "2026-12-26T18:03:28.469Z",
   "algorithm": "sha256(strip(assets/bakhi lines, CRLF→LF))",
   "files": {
+    "404.html": {
+      "hash": "23371455aa430c8d963176802d7a95a500e99eb3d327b380096b8cf552600da3",
+      "bytes": 3115,
+      "stats": {
+        "correctAnswer": 0,
+        "correctField": 0,
+        "explanation": 0,
+        "questionField": 0,
+        "optionsArray": 0,
+        "essayBank": 0,
+        "mcqBank": 0,
+        "tfBank": 0
+      }
+    },
+    "aboutme/index.html": {
+      "hash": "a06d779f230cb77e0e1824c2245698425c1c70871012296dec1d051cd3a5294a",
+      "bytes": 8006,
+      "stats": {
+        "correctAnswer": 0,
+        "correctField": 0,
+        "explanation": 0,
+        "questionField": 0,
+        "optionsArray": 0,
+        "essayBank": 0,
+        "mcqBank": 0,
+        "tfBank": 0
+      }
+    },
     "admin/index.html": {
-      "hash": "5ddfbec7c6f3cea1f5c38a82c94cd85b89b913e85f5eb4a34dc88c97cd5c0154",
-      "bytes": 12900,
+      "hash": "e755db47bed004d1f1633f3b93fe976c35257fab679cfc2673708788f0178092",
+      "bytes": 14388,
+      "stats": {
+        "correctAnswer": 0,
+        "correctField": 0,
+        "explanation": 0,
+        "questionField": 0,
+        "optionsArray": 0,
+        "essayBank": 0,
+        "mcqBank": 0,
+        "tfBank": 0
+      }
+    },
+    "ai-tutor/index.html": {
+      "hash": "4ceb6ddb2e82e5fe1a47ec226add10ea77661911cae2c384952802ae39cfa34c",
+      "bytes": 5494,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -17,8 +59,36 @@
       }
     },
     "chat/index.html": {
-      "hash": "33e68b0a0ff97744ccd7044a574ab562a3958c3c330265c19cf108f7da18cdbd",
-      "bytes": 3273,
+      "hash": "7d9d772af174e2b55e6cf58b4a2bb1f5ebfebc8b5edfca741489c89c1d48f715",
+      "bytes": 4847,
+      "stats": {
+        "correctAnswer": 0,
+        "correctField": 0,
+        "explanation": 0,
+        "questionField": 0,
+        "optionsArray": 0,
+        "essayBank": 0,
+        "mcqBank": 0,
+        "tfBank": 0
+      }
+    },
+    "founder/index.html": {
+      "hash": "dcd80ae28f2e2db6476d68a69c03fff4583cb5f38e488014b2e148947f1c154c",
+      "bytes": 14668,
+      "stats": {
+        "correctAnswer": 0,
+        "correctField": 0,
+        "explanation": 0,
+        "questionField": 0,
+        "optionsArray": 0,
+        "essayBank": 0,
+        "mcqBank": 0,
+        "tfBank": 0
+      }
+    },
+    "gamification/index.html": {
+      "hash": "f4a4c390fd7014c93a801b83d06d0b551e13bf9b79d3dbf474e41a30fa803234",
+      "bytes": 5191,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -31,8 +101,8 @@
       }
     },
     "images/anh/1.html": {
-      "hash": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
-      "bytes": 2,
+      "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 519,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -45,7 +115,7 @@
       }
     },
     "index.html": {
-      "hash": "afbff8cd45cba6722e6057184a20e76707cbe17b5fd2bbd385cd979e1ac22892",
+      "hash": "1c4f985413230922af85e6c6cd86f702d1a6ec957ad68dd5ff54acfb9a83a4eb",
       "bytes": 174769,
       "stats": {
         "correctAnswer": 0,
@@ -58,8 +128,50 @@
         "tfBank": 0
       }
     },
+    "ktck1/anh/de-a.html": {
+      "hash": "f6fc7afda94954f80150600cafad5f471650e478fb62a6c5cada4801dddeb284",
+      "bytes": 6769,
+      "stats": {
+        "correctAnswer": 0,
+        "correctField": 0,
+        "explanation": 0,
+        "questionField": 0,
+        "optionsArray": 0,
+        "essayBank": 0,
+        "mcqBank": 0,
+        "tfBank": 0
+      }
+    },
+    "ktck1/anh/de-b.html": {
+      "hash": "059bd36f3d683732e3d2ae801dd02ed085c862066f0af05930b39076b6e423b9",
+      "bytes": 6769,
+      "stats": {
+        "correctAnswer": 0,
+        "correctField": 0,
+        "explanation": 0,
+        "questionField": 0,
+        "optionsArray": 0,
+        "essayBank": 0,
+        "mcqBank": 0,
+        "tfBank": 0
+      }
+    },
+    "ktck1/anh/de-goc.html": {
+      "hash": "51efd3e3e4d58e3f28b1c7a4efe9f1daaa5462fc4d141f70024253847a4c474c",
+      "bytes": 6770,
+      "stats": {
+        "correctAnswer": 0,
+        "correctField": 0,
+        "explanation": 0,
+        "questionField": 0,
+        "optionsArray": 0,
+        "essayBank": 0,
+        "mcqBank": 0,
+        "tfBank": 0
+      }
+    },
     "ktck1/anh/indexanh.html": {
-      "hash": "d6b9340334dd156bad4384474f2404822d0c196e5f47928425d235ab4a8d220b",
+      "hash": "b0d418306db6c4eafe007032fbe19e80cbb3986ca1f24315387373d73dd67625",
       "bytes": 8545,
       "stats": {
         "correctAnswer": 0,
@@ -73,8 +185,8 @@
       }
     },
     "ktck1/gddp/indexgddp.html": {
-      "hash": "fc6fc6b0beb0c7677058a9dd01bf73bf2a1c718231ca440db3193331b95f5b00",
-      "bytes": 6090,
+      "hash": "fd0de14bf991f16b2438dd38ff3d06387853996191cfcaa758f0178f08a1e822",
+      "bytes": 7465,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -87,8 +199,50 @@
       }
     },
     "ktck1/gdqp/indexqp.html": {
-      "hash": "8e966d18f9a8d7484746dd09f041d586200ad52f11b8bc5dbf2a2b291b9742bc",
-      "bytes": 6088,
+      "hash": "b65de09a1a07f3eea918105aae591661043a855d72d4a76aa8769fa440dd9e93",
+      "bytes": 7463,
+      "stats": {
+        "correctAnswer": 0,
+        "correctField": 0,
+        "explanation": 0,
+        "questionField": 0,
+        "optionsArray": 0,
+        "essayBank": 0,
+        "mcqBank": 0,
+        "tfBank": 0
+      }
+    },
+    "ktck1/hoa/de-mau/de-1.html": {
+      "hash": "45a057204dcc3c5d2ee0c9b97c07475fa28b3ab49addc7c10f29b5f6c1355ec7",
+      "bytes": 7168,
+      "stats": {
+        "correctAnswer": 0,
+        "correctField": 0,
+        "explanation": 0,
+        "questionField": 0,
+        "optionsArray": 0,
+        "essayBank": 0,
+        "mcqBank": 0,
+        "tfBank": 0
+      }
+    },
+    "ktck1/hoa/de-mau/de-2.html": {
+      "hash": "2e653d71ee9fdea61960fced0cf652ef0dc3301955c5fc45a873581ce1d704e7",
+      "bytes": 7243,
+      "stats": {
+        "correctAnswer": 0,
+        "correctField": 0,
+        "explanation": 0,
+        "questionField": 0,
+        "optionsArray": 0,
+        "essayBank": 0,
+        "mcqBank": 0,
+        "tfBank": 0
+      }
+    },
+    "ktck1/hoa/de-thi/index.html": {
+      "hash": "e7c98d3e658ad0e45b55e6be923bbb28fd7d2a8e35539e7dacfcde7dcfccae22",
+      "bytes": 3989,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -101,8 +255,8 @@
       }
     },
     "ktck1/hoa/indexhoa.html": {
-      "hash": "1b65f5c252027e4ccacad6c78a0abadbee7ff4bd537e57720906d0e163730928",
-      "bytes": 2333,
+      "hash": "52a5d1dae6d421ec2451255db65780f1fcf713cf859244c0f50714c76dae371a",
+      "bytes": 3275,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -115,8 +269,8 @@
       }
     },
     "ktck1/ly/indexly.html": {
-      "hash": "8a4c435063f2ac4acbe0e15871337efc5d40d32c575bacebf63b5f9cabc0bc36",
-      "bytes": 6098,
+      "hash": "7b5052f18dd018a6b093a4123fbb0ea6a0fd811e46964e5109f195c0c4de8909",
+      "bytes": 7473,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -129,8 +283,8 @@
       }
     },
     "ktck1/sinh/indexsinh.html": {
-      "hash": "ecce05cf5ca40fbef7a6b67a8a8653f86de4e3b4ff7694d0f07ff75ebd157b28",
-      "bytes": 6100,
+      "hash": "e039f10c90c288ee7e37730b1b7307012a3e2866675eccf0257074ab5e6df021",
+      "bytes": 7475,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -143,8 +297,36 @@
       }
     },
     "ktck1/su/indexsu.html": {
-      "hash": "6e9e6b6b65c641ad5f37013e304ba3695d124a7bf2d38de1b9398af97d10b128",
-      "bytes": 6102,
+      "hash": "ba2b3a2f54042de30f06fcd27f7e2ba0c91eba5001dea520251c377ddb625653",
+      "bytes": 7477,
+      "stats": {
+        "correctAnswer": 0,
+        "correctField": 0,
+        "explanation": 0,
+        "questionField": 0,
+        "optionsArray": 0,
+        "essayBank": 0,
+        "mcqBank": 0,
+        "tfBank": 0
+      }
+    },
+    "ktck1/tin/de-mau/de-mau.html": {
+      "hash": "94b6b0687b3627e858c73a135099783c52184d87106b89d6230570c1f22cbdeb",
+      "bytes": 8918,
+      "stats": {
+        "correctAnswer": 0,
+        "correctField": 0,
+        "explanation": 6,
+        "questionField": 1,
+        "optionsArray": 1,
+        "essayBank": 0,
+        "mcqBank": 0,
+        "tfBank": 0
+      }
+    },
+    "ktck1/tin/de-thi/index.html": {
+      "hash": "cca5c97b14e08da2eedf6d51fdc48c4ea639ecd166a88aef6da77e49a7d23469",
+      "bytes": 4012,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -157,8 +339,8 @@
       }
     },
     "ktck1/tin/indextin.html": {
-      "hash": "03cfdadd85dd795bdbd65ae350971790aff6b37db54320913fb009d170d3237b",
-      "bytes": 2350,
+      "hash": "7c5f4e40f7cbe25a9870d8510f8c513e151657eb9e215c97ff77f66443344fd6",
+      "bytes": 3292,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -171,8 +353,36 @@
       }
     },
     "ktck1/toan/indextoan.html": {
-      "hash": "8e303d2be2481b902df2fcd992d0245efcb8d2189d7384ab7b68325cd1bae9a9",
-      "bytes": 6102,
+      "hash": "69ab3cb90b9c6f791fac6ea032348626c363a5d76477128388449247cec07c53",
+      "bytes": 7477,
+      "stats": {
+        "correctAnswer": 0,
+        "correctField": 0,
+        "explanation": 0,
+        "questionField": 0,
+        "optionsArray": 0,
+        "essayBank": 0,
+        "mcqBank": 0,
+        "tfBank": 0
+      }
+    },
+    "ktck1/van/de-thi/index.html": {
+      "hash": "49e06a883ae0017544365e649112db0ef5162b76db9976c1870dc4fb3d0b34da",
+      "bytes": 4027,
+      "stats": {
+        "correctAnswer": 0,
+        "correctField": 0,
+        "explanation": 0,
+        "questionField": 0,
+        "optionsArray": 0,
+        "essayBank": 0,
+        "mcqBank": 0,
+        "tfBank": 0
+      }
+    },
+    "ktck1/van/indexmatran.html": {
+      "hash": "a419517b64af8397f8f37395311488534370fed1829d45bdf18b1c21ca219ae0",
+      "bytes": 3244,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -185,8 +395,8 @@
       }
     },
     "ktck1/van/indexvan.html": {
-      "hash": "0d2fca39fd29b9ed4041405123b76a2cf6d97a74401bfaf654964b6176d15ea4",
-      "bytes": 68522,
+      "hash": "6c84422ea2dc5b4c2b658e1aa9a1da3eac176787f8bb628342521daf34e23421",
+      "bytes": 67566,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -199,8 +409,8 @@
       }
     },
     "ktck2/anh/indexanh.html": {
-      "hash": "55fd6dc77efd54b2ee1f0fa9ce20c137d2853c93300cd39565856608faf3d0c5",
-      "bytes": 6102,
+      "hash": "0d9ddbef879070e878f1b27e2a2b45cd743624499909cca3f5332fe9a00d4cb1",
+      "bytes": 7477,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -213,8 +423,8 @@
       }
     },
     "ktck2/gddp/indexgddp.html": {
-      "hash": "f6b3a6b4e78e041228aa536a8971795d2dd2488d6392eccbd9533e02853cace1",
-      "bytes": 6090,
+      "hash": "85663c72c21f532213cfb686f33fcb46e3e8b21b07e998284352c792a7fb259e",
+      "bytes": 7465,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -227,8 +437,8 @@
       }
     },
     "ktck2/gdqp/indexqp.html": {
-      "hash": "5998a6fad00663c3e3b1afb778fc6abe94c18e3a08df46a2012f9cbae6670eaf",
-      "bytes": 6088,
+      "hash": "e45712e88a96e5ced4848dbf909d63a63c88dc224b32cb4138993cb21837c36c",
+      "bytes": 7463,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -241,8 +451,8 @@
       }
     },
     "ktck2/hoa/indexhoa.html": {
-      "hash": "781237a079c431265b4f190b7aaefb53bafec78c41070965fa32371ebe55b6b2",
-      "bytes": 6100,
+      "hash": "02cde4f9310dbe14c2b316f3d052f526d4307f3c7bbb61b53856ae69803c48c8",
+      "bytes": 7475,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -255,8 +465,8 @@
       }
     },
     "ktck2/ly/indexly.html": {
-      "hash": "2c0cc210a66d686efa09826813e5bf3a3091097ba671eb8b267096cbc8b03e03",
-      "bytes": 6098,
+      "hash": "151b90f0bd5605891d560f296a96ae05003f5d5df7a1f56e87c76ad774646515",
+      "bytes": 7473,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -269,8 +479,8 @@
       }
     },
     "ktck2/sinh/indexsinh.html": {
-      "hash": "9e98f6754fb8faaf1e5e93f4a576952f78ce75cf662892b4791c4a6b7ccd4513",
-      "bytes": 6100,
+      "hash": "07c89f105e1878cb19ee24327f54d71bbe90ac0272a648c0abcf24ebf42d47be",
+      "bytes": 7475,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -283,8 +493,8 @@
       }
     },
     "ktck2/su/indexsu.html": {
-      "hash": "440854547017e394ed986d5b55ccfc8eba0007beb4518ad759e463a3c6509ce8",
-      "bytes": 6102,
+      "hash": "ad8304a3bedf1eb419320f4b7d9cd1b35df0882a666b389dd62e65f0270cd2c4",
+      "bytes": 7477,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -297,8 +507,8 @@
       }
     },
     "ktck2/tin/indextin.html": {
-      "hash": "ca41e2752d16098472c7983c305e77b563f10066636ed0716b74d6a75b5e3446",
-      "bytes": 6098,
+      "hash": "bd5814d9d3a64c0fc968ab76e2c8a04d508405e4c021af4e7a1761f6597c8891",
+      "bytes": 7473,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -311,8 +521,8 @@
       }
     },
     "ktck2/toan/indextoan.html": {
-      "hash": "8cd9d61b18923314cdc882e7b6233182f965313ea6b320f61b19f52fb8af743b",
-      "bytes": 6102,
+      "hash": "e431a68af6f5e3ea6130e048069397c6357fdbf995e7a73403495f448dd1403f",
+      "bytes": 7477,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -325,8 +535,8 @@
       }
     },
     "ktck2/van/indexvan.html": {
-      "hash": "ffbe20e8672b3c56c9e7c836937e9308ef4a1a18c4bdb3bd6a4ad96038363434",
-      "bytes": 6100,
+      "hash": "721d9d1de44c1b237216cb6beb4cc6cd73da1b1fd9dd1c7357b95b1bd2799669",
+      "bytes": 7475,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -339,8 +549,8 @@
       }
     },
     "ktgk1/anh/anh1.html": {
-      "hash": "683bf5398d7a974f75bb036df4ec7479a73d1d8abb64426f463a6ea900ca5d90",
-      "bytes": 82009,
+      "hash": "2457ea1698928c5ad39f35ff80ddeb625d7bea128772897d22f8e55c43dd4381",
+      "bytes": 83421,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -353,8 +563,8 @@
       }
     },
     "ktgk1/anh/indexanh.html": {
-      "hash": "cce8832ef935458cebdc2457fab23e8650da757b8cdc5e710ca34b7e42010d25",
-      "bytes": 7817,
+      "hash": "f6c431662070e642115671021f32b3dab7f96a5d91c78a1f8f2beb87f9cd2951",
+      "bytes": 9155,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -367,8 +577,8 @@
       }
     },
     "ktgk1/gddp/indexgddp.html": {
-      "hash": "3dcfde9c053f2c4a5980e3f12dff10fd1b06c696a99874bf6ec61d66a317880f",
-      "bytes": 6090,
+      "hash": "43067fcc18fd2eb891ff62cdf348e72c664ff2ab6667b95dd5df25fb8843d2ae",
+      "bytes": 7465,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -381,8 +591,8 @@
       }
     },
     "ktgk1/gdqp/indexqp.html": {
-      "hash": "488cf092ecd671789ca76ed21de772b1182deb82c94f2f06009f679b514b89ae",
-      "bytes": 10940,
+      "hash": "eeb151f0d147132bc4ee63b393c09855dd8aec3dd6a5e29a7845cb9b9f316791",
+      "bytes": 12253,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -395,8 +605,8 @@
       }
     },
     "ktgk1/gdqp/qp1.html": {
-      "hash": "523f46a9f762f98dedbe4e488860b10d613632e19a614ac6847db8bbb6fd5791",
-      "bytes": 47607,
+      "hash": "b00fc51417218479d544d07ec477c6bdab98442a7934004dabeaee2b960ea099",
+      "bytes": 48701,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -409,8 +619,8 @@
       }
     },
     "ktgk1/hoa/indexhoa.html": {
-      "hash": "414f97b7ef3c0e15f7fd1e7f27719e1a3ef984a1de009bf7fd406e53271cb5d8",
-      "bytes": 6100,
+      "hash": "641849ca3739bb9e13a0d33837fb7f93e55ec757f402e89a117eb64865963bfd",
+      "bytes": 7475,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -423,8 +633,8 @@
       }
     },
     "ktgk1/ly/congthuc.html": {
-      "hash": "956bb3982f6394cdf10482f23000315458aa0cdc7ff4024ab63b0e6d8afcc6eb",
-      "bytes": 66533,
+      "hash": "80b1532cd8ff3dc8bd3b0900b1e8311e2e3e52803a94dee10be84452b88a0497",
+      "bytes": 67115,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -437,8 +647,8 @@
       }
     },
     "ktgk1/ly/indexly.html": {
-      "hash": "0a3bcc1390109bf3dd067541d3cd76e0fe399b3577285c0f4a66b2d86e52fedd",
-      "bytes": 9863,
+      "hash": "6f50b30f6c2665ae27336365c05045636115bceeef1c6505ea7c8009c87425dc",
+      "bytes": 11205,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -451,8 +661,8 @@
       }
     },
     "ktgk1/ly/ly1.html": {
-      "hash": "36c5ad673140a4fd7369d578e3d83138b795836351152c093d1a86a641fd0a5d",
-      "bytes": 98144,
+      "hash": "762db0bff05967789dc3b353140f3a9f8feb8296a632c01bbcdc50417eb1ca82",
+      "bytes": 97965,
       "stats": {
         "correctAnswer": 29,
         "correctField": 0,
@@ -465,8 +675,8 @@
       }
     },
     "ktgk1/sinh/indexsinh.html": {
-      "hash": "7f7b227014eb3f36ff9237ddc2c3fd875613ff27d99d10e9b52fcd82f9824dca",
-      "bytes": 76497,
+      "hash": "427c4de2ec509166613cf8192f37e8de5e24b9e0b5de38c88f5cdd717b0c698c",
+      "bytes": 77166,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -479,8 +689,8 @@
       }
     },
     "ktgk1/su/indexsu.html": {
-      "hash": "1e03b564ad8fb345dc5caa06f40196f5736ed36b3011d1b0efdcfe309c017215",
-      "bytes": 9929,
+      "hash": "c0544c38850797cebfb8421dd449c657d7e6b9229f655bd9b717e66b02537035",
+      "bytes": 11270,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -493,8 +703,8 @@
       }
     },
     "ktgk1/su/su1.html": {
-      "hash": "1e0c5ce30c5edb01a895be0c793775ae524adfd3f6869ca4b5eccec0e631ce9b",
-      "bytes": 150263,
+      "hash": "0c40a208ef72e505b9479c636a9f59290d32a789c6b5e426def8459013b713d0",
+      "bytes": 149899,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -507,8 +717,8 @@
       }
     },
     "ktgk1/tin/indextin.html": {
-      "hash": "d99f9ffc1815af67e932cf61983e2d498cee1d8d249177956ac09c8a627c01a3",
-      "bytes": 9751,
+      "hash": "ae8166d1d8e4cd374b8919177b55e288ef122dea8699169e06ed205cae9e8c20",
+      "bytes": 11093,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -521,8 +731,8 @@
       }
     },
     "ktgk1/tin/tin1.html": {
-      "hash": "068a5a54ea765561cbf3a789113a30b5552818677d0a2172b3af85ebf30bc2a2",
-      "bytes": 128752,
+      "hash": "378dde02314f6ce5474d7ce2cd3cae48025e00e0892f7a121120116c8482b134",
+      "bytes": 127945,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -535,8 +745,8 @@
       }
     },
     "ktgk1/toan/indextoan.html": {
-      "hash": "573fae2e1cbf4e9ba986acd34a84255b408813063382c902471773b54d7157e6",
-      "bytes": 9875,
+      "hash": "a2ef214cd0d7c5bf3465bba06934e1b0d51e89f7ea61cab7888020beb4d0b3a1",
+      "bytes": 11217,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -549,8 +759,8 @@
       }
     },
     "ktgk1/toan/toan1.html": {
-      "hash": "2391bfb961bf1c3eb2e7369952c97d7ef16f9989cc804cb69727e529b8b79703",
-      "bytes": 65092,
+      "hash": "6dc872f94caa47a4d29ad0c531ae04092433226110f11468896eef3f28da09c5",
+      "bytes": 65560,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -563,8 +773,8 @@
       }
     },
     "ktgk1/van/indexvan.html": {
-      "hash": "32102bce59c17e1e42106ed29ff940e533d5aab6eb8a3daef918aa9fd4768c8c",
-      "bytes": 7913,
+      "hash": "d8605ffdb2d8a3d04509891a624122513e1baefc48dfe42a8843a1b2eb8b3028",
+      "bytes": 9278,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -577,8 +787,8 @@
       }
     },
     "ktgk1/van/matran.html": {
-      "hash": "5aa0d14de8b74c6920be59793aa0abdd6fa3e3f9e2ffa611cdfddb65f0eb90fd",
-      "bytes": 51542,
+      "hash": "c44c7ca2a7230d9dd793507cca692ba95555f995bacbebd6859b71eba0f32114",
+      "bytes": 52420,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -591,8 +801,8 @@
       }
     },
     "ktgk1/van/van.html": {
-      "hash": "4c422897fecf4304bb6b5740a8c7a203d9e2b7b9c50accf05635e395fdb9d248",
-      "bytes": 29004,
+      "hash": "0b342236cb936743819ef46de95b1dc70c0d3d1d3e38fd60f3edba907a2cacc3",
+      "bytes": 30204,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -605,8 +815,8 @@
       }
     },
     "ktgk2/anh/indexanh.html": {
-      "hash": "8ae8fdc358383c1bed1fa978cf6a814e5b5005c817a0d553724c3a52c257216c",
-      "bytes": 6102,
+      "hash": "bc54e2791897967d0ec74d455d7ac1c7e22fe8fd2a04503c240f0f4326ceaf4e",
+      "bytes": 7477,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -619,8 +829,8 @@
       }
     },
     "ktgk2/gddp/indexgddp.html": {
-      "hash": "a3bee3525b024dd8ac6175550664ee6d81a0ca3977faae6a8352df71c9101fa8",
-      "bytes": 6090,
+      "hash": "d7c17c1177ca15e502786e18ff9042a4547bfd2e2237852f39e7d86c5f2075a1",
+      "bytes": 7465,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -633,8 +843,8 @@
       }
     },
     "ktgk2/gdqp/indexqp.html": {
-      "hash": "f2e26290ae728cc986cb332399dea67f309f6bc7d6f7ff76dd72139639552014",
-      "bytes": 6088,
+      "hash": "1929dc5080705677a5eeb0ee5165d613295ca5864cdbb55456431b409fdc9718",
+      "bytes": 7463,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -647,8 +857,8 @@
       }
     },
     "ktgk2/hoa/indexhoa.html": {
-      "hash": "26fadc0bfd9accfc1a1385bfadfdc286b3c7ab50087b159b9cf2eb24d10df31d",
-      "bytes": 6100,
+      "hash": "52c15b80b77da043bfd1152c61396f6281d5e6a692a722fcb460cfce0697b61b",
+      "bytes": 7475,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -661,8 +871,8 @@
       }
     },
     "ktgk2/ly/indexly.html": {
-      "hash": "20d7a8cde033e079725cc5b7869a2dd34253903d2e80ff9458efafb66b82be31",
-      "bytes": 6098,
+      "hash": "8e07278bb1bd28f154d4df03e97937a6998b3ed1f32287525bbb4bc56bf569ba",
+      "bytes": 7473,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -675,8 +885,8 @@
       }
     },
     "ktgk2/sinh/indexsinh.html": {
-      "hash": "f8215688dd84858da802537f85c3185eab586f36c1e481523d0122296bf3639e",
-      "bytes": 6100,
+      "hash": "12df85d7c49bf3d987994d4f42ece2fa666f9e3df776d356ea68c0ec4ea7f747",
+      "bytes": 7475,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -689,8 +899,8 @@
       }
     },
     "ktgk2/su/indexsu.html": {
-      "hash": "3a17f71309087103d66974eb98b7793a2e57583cc155d337c6978332ee40cbce",
-      "bytes": 6102,
+      "hash": "6aaf309ed0a620afb50574fff271ea5e9e16a83dfe4dc9c6a21f02a82d3fc48d",
+      "bytes": 7477,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -703,8 +913,8 @@
       }
     },
     "ktgk2/tin/indextin.html": {
-      "hash": "20944aae9d335340abe2654cf73f1aa338fc8c3d06de0ec74fa359de71ace11f",
-      "bytes": 6098,
+      "hash": "1debcaf720efce4517ed0c80c6ea18421c3d2b7a1b057d9b29c3356ec2027389",
+      "bytes": 7473,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -717,8 +927,8 @@
       }
     },
     "ktgk2/toan/indextoan.html": {
-      "hash": "4b91923a380cb157a63cdf8879299d43c97b512812e6552bc70d5877d780005a",
-      "bytes": 6102,
+      "hash": "0d056982f0114db5e1a82afb4ad6a403881166bbfe4bc803d5128c68f4280de7",
+      "bytes": 7477,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -731,8 +941,8 @@
       }
     },
     "ktgk2/van/indexvan.html": {
-      "hash": "ae52eed4132544544b6cb90b19d45ce9db86fd9b3c51c008af351899e77d43e7",
-      "bytes": 6100,
+      "hash": "f96992d5aa1ac8b8960644c49e51a44d652efc8bc92c63c5278a9a3acaba847b",
+      "bytes": 7475,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -745,8 +955,8 @@
       }
     },
     "kttx/ck1/anh/indexanh.html": {
-      "hash": "f12bf62ab558c59db9b3d86f49bc77ae5da68fec12f98acf519333b4e07914a0",
-      "bytes": 45897,
+      "hash": "0bd961b06c8f58bbb2f393a5b94aa3a5f0c7e5e3e9d9f777a3a8b93505a35205",
+      "bytes": 45183,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -759,8 +969,8 @@
       }
     },
     "kttx/ck1/gddp/indexgddp.html": {
-      "hash": "31541376810a19a97d117de11054120ca368ffcb762b637b87433e7e9c38548f",
-      "bytes": 6129,
+      "hash": "09930cb60a64de75fdbd3e605e663a7b53cb421c01c23eb84cf0265e274b2337",
+      "bytes": 7555,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -773,8 +983,8 @@
       }
     },
     "kttx/ck1/gdqp/indexqp.html": {
-      "hash": "b1b13a9aa2d3a0da4db7a7bb0eaa4a307937aeb7a67737acd8efc584c1fd5a1a",
-      "bytes": 6127,
+      "hash": "8cfaec93ca1dd03c044fb4b46df68f379406e5ff1c7b63d69ad1dea813f49837",
+      "bytes": 7553,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -786,9 +996,23 @@
         "tfBank": 0
       }
     },
+    "kttx/ck1/hoa/bai-5-de-1.html": {
+      "hash": "48a9fce105a1d01240b1d96884094d935e6ae7f6049ec3280a7f9e8765f8cd0c",
+      "bytes": 55948,
+      "stats": {
+        "correctAnswer": 0,
+        "correctField": 0,
+        "explanation": 44,
+        "questionField": 8,
+        "optionsArray": 44,
+        "essayBank": 0,
+        "mcqBank": 0,
+        "tfBank": 0
+      }
+    },
     "kttx/ck1/hoa/indexhoa.html": {
-      "hash": "dac99b99079415aedfbe7a20cdc82b89532a8c81e3e87d16d8aa78709ef71a52",
-      "bytes": 19291,
+      "hash": "9ee2c9cfc636117761390525ce95be927ceb657870c2078d9d647967a7280160",
+      "bytes": 19583,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -801,8 +1025,8 @@
       }
     },
     "kttx/ck1/ly/indexly.html": {
-      "hash": "52acdd73389afa038bc48a50903ac8ff79b462edaa450e1c8458608e5365ce01",
-      "bytes": 6137,
+      "hash": "fb10d5b83831366f9f3fbf30da63751460b31996647011dc77bdbb78456c9882",
+      "bytes": 7563,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -815,8 +1039,8 @@
       }
     },
     "kttx/ck1/sinh/indexsinh.html": {
-      "hash": "d1b13670522ade2186db393c374c2181469e4f6a46043e9c88567e80c40ae85e",
-      "bytes": 6139,
+      "hash": "8287f21890e1bddb843af28f8c4cce982ed5a0269d341ee945bc83ec02bdcde4",
+      "bytes": 7565,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -829,8 +1053,8 @@
       }
     },
     "kttx/ck1/su/indexsu.html": {
-      "hash": "43dd3f15899bf9e748fba729f2373a94a457c9dfdbe3b66dd476b595e1a271b5",
-      "bytes": 6141,
+      "hash": "597ef178f2775def4e4fa24eed81632344d07b8238a28b931f02861e76886ee3",
+      "bytes": 7567,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -843,7 +1067,7 @@
       }
     },
     "kttx/ck1/tin/indextin.html": {
-      "hash": "7c199e858b854ff5c43062f128412d0d8b8c35e1fdf78f71c9d5c36ae24b7541",
+      "hash": "dfe3e87678bc7d6aed6195f55b305adb7a88221fb9a76edbd4240b8ba6d3f52d",
       "bytes": 36599,
       "stats": {
         "correctAnswer": 0,
@@ -857,8 +1081,8 @@
       }
     },
     "kttx/ck1/toan/indextoan.html": {
-      "hash": "33bcb09bba3a2b127848fed976508adc15959342e1dfcee0bd2d7db7d6d58f60",
-      "bytes": 6141,
+      "hash": "8592a283326297c0b24d4e5f53c4f100b27d88aec322d86d584989f0fc8c3af6",
+      "bytes": 7567,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -871,8 +1095,8 @@
       }
     },
     "kttx/ck1/van/indexvan.html": {
-      "hash": "3b3859c8c91d15dc763f3dd66e867158b9bb366fb3f557a884d39d4b6ff96d76",
-      "bytes": 6139,
+      "hash": "fdbde08584ce96bd16b7a95058642af452f47843d04883c7655d866a256ce378",
+      "bytes": 7565,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -885,8 +1109,8 @@
       }
     },
     "kttx/ck2/anh/indexanh.html": {
-      "hash": "d6e0b3325e56ee1fe626d2b8dfca9fee309eb372215e98d234682f33f65b636c",
-      "bytes": 6141,
+      "hash": "1ad21e252da61ae53576f8b6c68a6b7bd8e05c72a926af08883ca35356a35006",
+      "bytes": 7567,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -899,8 +1123,8 @@
       }
     },
     "kttx/ck2/gddp/indexgddp.html": {
-      "hash": "ee27c2a5d15a57b353343b0b8eca2b74af63f4f128d8887ffac32e92dfd814a6",
-      "bytes": 6129,
+      "hash": "cad70c2d8952846c8d5ff07db754839c310138ef185d500b7741092466047680",
+      "bytes": 7555,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -913,8 +1137,8 @@
       }
     },
     "kttx/ck2/gdqp/indexqp.html": {
-      "hash": "1d8571a665b6a81320fca5600073b0addeb23626b06a4f32c75ffd0453f34f0e",
-      "bytes": 6127,
+      "hash": "3ddfa6721f3f46b4f067c5579831e6ab1339965133c83b1ea1936ee25b359ea2",
+      "bytes": 7553,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -927,8 +1151,8 @@
       }
     },
     "kttx/ck2/hoa/indexhoa.html": {
-      "hash": "b273a3ed8c8a5610200b87dd5c0247ea9bea98cb2887557630cf8b2b941e2aa4",
-      "bytes": 6139,
+      "hash": "f05a1a54210788d980ee4200563fcb889c34d90c07b5a45f643946b21729ff01",
+      "bytes": 7565,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -941,8 +1165,8 @@
       }
     },
     "kttx/ck2/ly/indexly.html": {
-      "hash": "5be3a20f12bd8abf8e443c6f2e9cd2630596aad051bb80ad32f2dc5627818a37",
-      "bytes": 6137,
+      "hash": "caf22d9d8bc140e0bc72f0aa62c692545e036909e845f01b2e907f0cca86f733",
+      "bytes": 7563,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -955,8 +1179,8 @@
       }
     },
     "kttx/ck2/sinh/indexsinh.html": {
-      "hash": "a5dbbad0b7a7afd70e5198cd9a0d6619445bec6eee176aa6ce093a7220b0a345",
-      "bytes": 6139,
+      "hash": "c7680037b11f6c9230e399d057847eb1d55d9160840a4c5ed60391e354550f7a",
+      "bytes": 7565,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -969,8 +1193,8 @@
       }
     },
     "kttx/ck2/su/indexsu.html": {
-      "hash": "b96cda2804d9afaff9a071a715de4c01a9125484005ef3dd5a403eb25a2a0a8a",
-      "bytes": 6141,
+      "hash": "9e5078ff4c8ddb1c7c7ecc970c4a68b0d61b2dd924435837e541aa9727fa96a3",
+      "bytes": 7567,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -983,8 +1207,8 @@
       }
     },
     "kttx/ck2/tin/indextin.html": {
-      "hash": "b9027f718965be1ac1fe27365bfbb4edcd88a46d8ae13ae5352e387ffe580759",
-      "bytes": 6137,
+      "hash": "753455c92b7b6f0bf771483be77b8cad0a6c18afe6029c2210155dd5e3138819",
+      "bytes": 7563,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -997,8 +1221,8 @@
       }
     },
     "kttx/ck2/toan/indextoan.html": {
-      "hash": "7f231d5dfd0708b0fcae6586bdd61c5c5999c0a9dd3823d809a4e39469a3267a",
-      "bytes": 6141,
+      "hash": "b21a5420294e82eee607fc221f2411dc37fe1e80a2a5d838d32a7194009fe98c",
+      "bytes": 7567,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -1011,8 +1235,8 @@
       }
     },
     "kttx/ck2/van/indexvan.html": {
-      "hash": "21d52d47ca149ad5ff418123f990ed45c66df9d05cf2d8739aed16c772f8eb23",
-      "bytes": 6139,
+      "hash": "105396f3ce340c14836466385dded6c6798dcd55f1a37e25fd9f0134a10e65db",
+      "bytes": 7565,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -1025,8 +1249,8 @@
       }
     },
     "kttx/gk1/anh/gram.html": {
-      "hash": "a0f4d93a721d56071f8622c9e540e776c9c030f278d5b5d957fca8b5c1bc13d3",
-      "bytes": 23810,
+      "hash": "19a4349bc8d6b0d28cc815019023acf5b29cc1c77e832223a59228a2cbe824d9",
+      "bytes": 25037,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -1039,8 +1263,8 @@
       }
     },
     "kttx/gk1/anh/indexanh.html": {
-      "hash": "382ec345e3ad34355f831d42e847093957651815d2170bfe38f051d3e37dc4e1",
-      "bytes": 6670,
+      "hash": "e444a6e3d8003e48ddfb06e1cea3ae3e1dbba006cf46f0c0a6e0783844d0b05b",
+      "bytes": 8110,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -1053,8 +1277,8 @@
       }
     },
     "kttx/gk1/anh/vocab.html": {
-      "hash": "2c80cdf54e96a43da94015c925a36ba0192b1543ada0136f8d96fed91be5cdb7",
-      "bytes": 23060,
+      "hash": "a7673b83afccccf6ab7cc04fa7e9d1df439b89b8e77a0ce6402cea6eae947fe9",
+      "bytes": 24301,
       "stats": {
         "correctAnswer": 0,
         "correctField": 20,
@@ -1067,8 +1291,8 @@
       }
     },
     "kttx/gk1/gddp/indexgddp.html": {
-      "hash": "2c32b941b1733c9632afea8034f9e4bf6071f62662514c42f8c8830a97dc7d0a",
-      "bytes": 6129,
+      "hash": "5a09583f69d1b3f85eddfc921ae1c03146c8fd7d67f831881b0c26353523ebbc",
+      "bytes": 7555,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -1081,8 +1305,8 @@
       }
     },
     "kttx/gk1/gdqp/indexqp.html": {
-      "hash": "638fdbea10f515b735054aca5a19a5aaf498241ae30f33fbc13d86eb3a79f791",
-      "bytes": 8576,
+      "hash": "30ffca16503e2a37018c448a35d3a54dce4843f3cd3d7d876933273c6087a307",
+      "bytes": 9994,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -1095,8 +1319,8 @@
       }
     },
     "kttx/gk1/gdqp/qp1.html": {
-      "hash": "0e68d15c6e2c56d60768df73e6156118899f6191388da04c4825b62c3545a0eb",
-      "bytes": 26112,
+      "hash": "2b00425b402e0b47ef2a8a06398960c08341c2400ddd625b1980f19b4f088783",
+      "bytes": 27402,
       "stats": {
         "correctAnswer": 0,
         "correctField": 16,
@@ -1109,8 +1333,8 @@
       }
     },
     "kttx/gk1/gdqp/qp2.html": {
-      "hash": "0d60f2f45984bc2a1e060182f682c577c403b39d6ec450f73dc3b3b7b9490f36",
-      "bytes": 29869,
+      "hash": "66b4269b96320c193ab6a9fae76533caa6625098bf0773660a13ebbab0d93630",
+      "bytes": 31019,
       "stats": {
         "correctAnswer": 0,
         "correctField": 16,
@@ -1123,8 +1347,8 @@
       }
     },
     "kttx/gk1/gdqp/qp3.html": {
-      "hash": "1915d388f9e5b798487455097b4d0b918bf939057617f56020bcd22313808cd5",
-      "bytes": 23426,
+      "hash": "4c16039e967ee600310a73c895af16705206927825d77b567773726e69cc1f64",
+      "bytes": 24726,
       "stats": {
         "correctAnswer": 0,
         "correctField": 16,
@@ -1137,8 +1361,8 @@
       }
     },
     "kttx/gk1/hoa/indexhoa.html": {
-      "hash": "7817f1d0cf56aa523c177e16696bd0886a1837eadca1fa91150de2515923b07b",
-      "bytes": 6139,
+      "hash": "9eccd3a17abd4b94a4bfbd9a84e91acb0028c717b94acfb31dcaea22871d4c0b",
+      "bytes": 7565,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -1151,8 +1375,8 @@
       }
     },
     "kttx/gk1/ly/bai_thi_1.html": {
-      "hash": "a415055379f7ac91f972c1aebaf0df4f65cf756960183d00f762a3abd9730501",
-      "bytes": 34907,
+      "hash": "e103cdc13ab302921f65562a46afa9728c0eb2bccca0560d73b7f4611ade481e",
+      "bytes": 36145,
       "stats": {
         "correctAnswer": 0,
         "correctField": 12,
@@ -1165,8 +1389,8 @@
       }
     },
     "kttx/gk1/ly/bai_thi_2.html": {
-      "hash": "e21381ac96ac8a5a96fd44eab9e2f8dd0c720ac9fee78e04a059ea3e7eb331e6",
-      "bytes": 34884,
+      "hash": "c6565ab683397220ca394cb5ab681d4805824c2f4485261908e541c8189e205f",
+      "bytes": 36122,
       "stats": {
         "correctAnswer": 0,
         "correctField": 12,
@@ -1179,8 +1403,8 @@
       }
     },
     "kttx/gk1/ly/congthuc1.html": {
-      "hash": "b9ea0be79831c8494bd5074550e156b3d28f7406e51e80313eee3628074c719d",
-      "bytes": 36783,
+      "hash": "0db2e3437b9bca3865061e3600879a00577f690acc026d2682fa5291ed15a09f",
+      "bytes": 37981,
       "stats": {
         "correctAnswer": 0,
         "correctField": 24,
@@ -1193,8 +1417,8 @@
       }
     },
     "kttx/gk1/ly/congthuc2.html": {
-      "hash": "ff7370e18961dede9a2adef2eb11fc9f2275464bd174d0949095c9623dbb8388",
-      "bytes": 40919,
+      "hash": "9731ee6fd1031205ab3f05dfb7850032b0a77c6f3a3c212348650f3d3217fd79",
+      "bytes": 42122,
       "stats": {
         "correctAnswer": 0,
         "correctField": 24,
@@ -1207,8 +1431,8 @@
       }
     },
     "kttx/gk1/ly/congthuc3.html": {
-      "hash": "213b985c5ca9fa411bbc5f9d99a3b67aa91ddcd9b826fc456b90f53d5723ed39",
-      "bytes": 41864,
+      "hash": "323bb9e121db01cd573eff37c273eca48967112a585f6c37a40b63dd6decf6d0",
+      "bytes": 43067,
       "stats": {
         "correctAnswer": 0,
         "correctField": 24,
@@ -1221,8 +1445,8 @@
       }
     },
     "kttx/gk1/ly/indexly.html": {
-      "hash": "ba3b3f2fac70c3e95fd32b77efbac8e6df04983216bdfe0bcdd24ab5511f104e",
-      "bytes": 18515,
+      "hash": "5581c8b268d6afba4cc088ecc49919ac2257fbd80963e6ce62750b832915f1fe",
+      "bytes": 19785,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -1235,8 +1459,8 @@
       }
     },
     "kttx/gk1/ly/lythuyet1.html": {
-      "hash": "b09497d887a127e4094949fdb0ffa253bcfd293b810ca9ace57b72f14717dc7d",
-      "bytes": 44097,
+      "hash": "f92bac2dec7b039fa08feb81cad56c7d36f3d1f98a735e768f093933878136c0",
+      "bytes": 45295,
       "stats": {
         "correctAnswer": 0,
         "correctField": 24,
@@ -1249,8 +1473,8 @@
       }
     },
     "kttx/gk1/ly/lythuyet2.html": {
-      "hash": "283d4fc7c45e0ab7a3a04faf41dfffd3b9aa5ea326aad4e45390d4fd2165cd9c",
-      "bytes": 46757,
+      "hash": "904f440e9335ad1d6181b0c1f2fba309b2c7ea67d3652800fdb293ed502ea728",
+      "bytes": 47940,
       "stats": {
         "correctAnswer": 0,
         "correctField": 24,
@@ -1263,8 +1487,8 @@
       }
     },
     "kttx/gk1/ly/lythuyet3.html": {
-      "hash": "a89186b20688abb5af5352b089abfa2a6374e5836ad36de0bf8875cb2fea1663",
-      "bytes": 43284,
+      "hash": "ab8d12211d2a1e20f6fe80f736c6c9dde1b64ef32e5227329c67fb6ff432da4c",
+      "bytes": 44487,
       "stats": {
         "correctAnswer": 0,
         "correctField": 24,
@@ -1277,8 +1501,8 @@
       }
     },
     "kttx/gk1/sinh/indexsinh.html": {
-      "hash": "616d86e773416b793f292809cea994651e9bd6ba7cb05042e8858ccdcb656250",
-      "bytes": 7351,
+      "hash": "38c402b035b47543beb78c6b05f1d236527cb5a4c18cd376cce2df49addcc8c7",
+      "bytes": 8781,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -1291,8 +1515,8 @@
       }
     },
     "kttx/gk1/sinh/tuduy.html": {
-      "hash": "34db02e6f4b481d8f60cc87a8307c9cf5eed152af6666b730f6c0ce9848b2e9a",
-      "bytes": 11622,
+      "hash": "dbca1b0f94580076c864c907b1b210d7efed30a5d22f58afd3cc2f340379ee86",
+      "bytes": 12935,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -1305,8 +1529,8 @@
       }
     },
     "kttx/gk1/su/indexsu.html": {
-      "hash": "9c2ab83cc0530fefa2220a162ddefc8d853653d6babdd00fe20c74d3d6c0b2e2",
-      "bytes": 11638,
+      "hash": "6b6a35079e96f882be50b665276425c768f6341b920ced40ff6d1ebb78fbd2a2",
+      "bytes": 13003,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -1319,8 +1543,8 @@
       }
     },
     "kttx/gk1/su/su.html": {
-      "hash": "3ad3c3fa2f16e1329085543be138bdb900ef2221aeee0a877de6f48552eedd1d",
-      "bytes": 23649,
+      "hash": "6337b40f4a0c57f127bd86fb887718d687421733b11b7f88f4f1fe23b9de41c4",
+      "bytes": 24841,
       "stats": {
         "correctAnswer": 0,
         "correctField": 14,
@@ -1333,8 +1557,8 @@
       }
     },
     "kttx/gk1/su/su2.html": {
-      "hash": "b7be129cf106cdc521c2a5af91fd640b94753db6d80eeddbfa92562f530a0f1b",
-      "bytes": 23610,
+      "hash": "e38bc12e62867aa84347ea0e9e5a547745951aeff244753f09766e9c2acc0495",
+      "bytes": 24999,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -1347,8 +1571,8 @@
       }
     },
     "kttx/gk1/su/su3.html": {
-      "hash": "6282d5b2b25ff74683d410d7a3fe12a4ab19bffb0aa9d5f27b41644f556c561a",
-      "bytes": 23154,
+      "hash": "fa27d09650203975455c7dc4383cae2fe356de0b1d709ed71f73140e816a573f",
+      "bytes": 24544,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -1361,8 +1585,8 @@
       }
     },
     "kttx/gk1/su/su4.html": {
-      "hash": "744e3c26e8925dd69bae0e2308686f40faee909f8e8238b5f48cf7020a3246e9",
-      "bytes": 18248,
+      "hash": "665d8fe920e67384a18b80d4bcf9213274bc80f8678951751e258fd5dd00850d",
+      "bytes": 19594,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -1375,8 +1599,8 @@
       }
     },
     "kttx/gk1/tin/indextin.html": {
-      "hash": "9fb8aab7a237071d6a91484ffbd3da908f45f0beb2c69f6e67dec7cccae15612",
-      "bytes": 9033,
+      "hash": "e994c0101dccbac291018e92a46c408b2ea2a6e9075ea63acd783d3c8ce3b08d",
+      "bytes": 10421,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -1389,8 +1613,8 @@
       }
     },
     "kttx/gk1/tin/tin.html": {
-      "hash": "a6e67baefd8278818c59e9d25ddde1831653dc8d4425228180806c780f1c5356",
-      "bytes": 30193,
+      "hash": "7737acea28a8d9963c621534d355d3b006de1dc137ba644401943b93460ca5ba",
+      "bytes": 31265,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -1403,8 +1627,8 @@
       }
     },
     "kttx/gk1/toan/csc.html": {
-      "hash": "ac0f187e8b8ea81cdb7aa7c0383eaf7e30213fdadb921dce69160cfd47cf2ecd",
-      "bytes": 35782,
+      "hash": "1ab9be9805f0a1fd7341eb679b2e2c5a0c544accb657304189bf756342554f58",
+      "bytes": 36862,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -1417,8 +1641,8 @@
       }
     },
     "kttx/gk1/toan/csn.html": {
-      "hash": "7797492d4d085381e062ae013ddee2855ca14afa46eba11d4ad568bb5c5d981e",
-      "bytes": 39012,
+      "hash": "acf34f3fdab7b0496487bd90dabdfbe57d81bf77793c30bf33311255c140ed4d",
+      "bytes": 40066,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -1431,8 +1655,8 @@
       }
     },
     "kttx/gk1/toan/dayso.html": {
-      "hash": "b6b7a81c42afb0f134dafcd7287020f8c8d063f4242626a8ca747c6f114e13e7",
-      "bytes": 34692,
+      "hash": "48380c7b76eeb46d659bb50024d90f6582086ca1dec10eda3d6eef4868271c9f",
+      "bytes": 35770,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -1445,8 +1669,8 @@
       }
     },
     "kttx/gk1/toan/indextoan.html": {
-      "hash": "c830529a1aa78a7b928370410ad776762b70670f7108f9e567e275f956dc36c0",
-      "bytes": 8091,
+      "hash": "9b723d879e9cafb31c2f2a4a8c46eea0f602ad32c0944d1daf23d7a632bf6537",
+      "bytes": 9517,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -1459,8 +1683,8 @@
       }
     },
     "kttx/gk1/van/indexvan.html": {
-      "hash": "751e7592cd6b59b0b3956861dec0fea91590cf0984f2ea1254bd830660064b00",
-      "bytes": 11914,
+      "hash": "efb51d1299aba4444ea88fe74f75529d06a1ebc4bd2193d4a1e0bb10aee9b0bb",
+      "bytes": 13261,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -1473,8 +1697,8 @@
       }
     },
     "kttx/gk1/van/pht_tranggiang.html": {
-      "hash": "9271ba7924b3abac1a9076668d244c6df1cf6bab5b3af6d2336b0953dbf2ed02",
-      "bytes": 19916,
+      "hash": "bf94cfcdc4f914eadd3615a94160e9286d61e2de80b32800176db1a76f62c38c",
+      "bytes": 21174,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -1487,8 +1711,8 @@
       }
     },
     "kttx/gk1/van/van_118.html": {
-      "hash": "8d53ad7795d04eac3fcbadc07ff540bcae6ab65f3c3cb7e01f1662242b3f2376",
-      "bytes": 17976,
+      "hash": "972b0ac0333b55b1da27f4069a14a7615ff552c02db15287e351bda6acc4cc28",
+      "bytes": 19302,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -1501,8 +1725,8 @@
       }
     },
     "kttx/gk1/van/van_119.html": {
-      "hash": "601a2cbd4226fb68c30338ab327212e38bf5a5e85b60db5385cde386b9fec93d",
-      "bytes": 25501,
+      "hash": "57f060de465bd966e06c37236611b709ba57d6ea5b4e4f9128066959934b2898",
+      "bytes": 26780,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -1515,8 +1739,8 @@
       }
     },
     "kttx/gk2/anh/indexanh.html": {
-      "hash": "53ef0e785c87db929efe6001e4f4788ef1598db0bb4e6124a4251941f56b4339",
-      "bytes": 6141,
+      "hash": "c242afecd2e21e8cc8867d064dcae60e73045f732e295f3d0c3e41b8772069ec",
+      "bytes": 7567,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -1529,8 +1753,8 @@
       }
     },
     "kttx/gk2/gddp/indexgddp.html": {
-      "hash": "f1f94fccb1afb20eff80e12c34d74798a1248b5f147a82840900d1ca0628b65e",
-      "bytes": 6129,
+      "hash": "7c51964704743160c371ab08873900271a02e2480ccb689d110462f2c309656e",
+      "bytes": 7555,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -1543,8 +1767,8 @@
       }
     },
     "kttx/gk2/gdqp/indexqp.html": {
-      "hash": "dc2625b91961d73dab929a2b100c6902a82b0fa38ff815a05ba4654dd1321a8a",
-      "bytes": 6127,
+      "hash": "a1efae9a702205572b94aafa583d8beae92984ad980228310ee64ebff7ab537b",
+      "bytes": 7553,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -1557,8 +1781,8 @@
       }
     },
     "kttx/gk2/hoa/indexhoa.html": {
-      "hash": "0711c314e51a580fd5da902b36b5bfb5e0991666f4f7d5186bca26cd53e62de2",
-      "bytes": 6139,
+      "hash": "2e78c7d19154c4d4793cb3b3cb9ff96acf7597da503888e3e237ef60da422701",
+      "bytes": 7565,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -1571,8 +1795,8 @@
       }
     },
     "kttx/gk2/ly/indexly.html": {
-      "hash": "ffa540840aac3c26df2c501adfcda0bb9a9db4d792600a9f360e435175abe433",
-      "bytes": 6137,
+      "hash": "309a2152076e74224388b2564532ce7c53d3caf9a220e388914715c5cd34d473",
+      "bytes": 7563,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -1585,8 +1809,8 @@
       }
     },
     "kttx/gk2/sinh/indexsinh.html": {
-      "hash": "12334cadf7bb0a967d6cbb33ab59436e5fc7c6de67646ba1e591bde06b9779ed",
-      "bytes": 6139,
+      "hash": "e57364580d340f60f06de55a14062016338a9f55bacf2571148b90c2915a0ab9",
+      "bytes": 7565,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -1599,8 +1823,8 @@
       }
     },
     "kttx/gk2/su/indexsu.html": {
-      "hash": "994a909c4e8420995ff331e24b5580b9f960d69c9f5d8e0b84004d27f7557d6a",
-      "bytes": 6141,
+      "hash": "9b044f03e7fa9a3678013bb104295eb98e4a4dd606540330a7460042262c47d1",
+      "bytes": 7567,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -1613,8 +1837,8 @@
       }
     },
     "kttx/gk2/tin/indextin.html": {
-      "hash": "c634278cb9d3dc7abd6e2a4b7bf04a30de2ad458cb46bb2ecf48a371f0f61e66",
-      "bytes": 6137,
+      "hash": "3e4055511bdf20622de14c9a321d946a145318ddc78c1629d383a3885e055fd4",
+      "bytes": 7563,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -1627,8 +1851,8 @@
       }
     },
     "kttx/gk2/toan/indextoan.html": {
-      "hash": "3654f09df97a2366ae2451f8f546d0ba250a61fdbc46dcd57b821f37839be74e",
-      "bytes": 6141,
+      "hash": "b978b9c197739122ae7ee4d5e019abf5a9cfb15a535ec9386e387fc34c80c658",
+      "bytes": 7567,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -1641,120 +1865,8 @@
       }
     },
     "kttx/gk2/van/indexvan.html": {
-      "hash": "a1f662264dcdf9adce11f7095c7e5c2eb6540f5f0272f288ab0893ef21173b86",
-      "bytes": 6139,
-      "stats": {
-        "correctAnswer": 0,
-        "correctField": 0,
-        "explanation": 0,
-        "questionField": 0,
-        "optionsArray": 0,
-        "essayBank": 0,
-        "mcqBank": 0,
-        "tfBank": 0
-      }
-    },
-    "profile/index.html": {
-      "hash": "db0066e1f9782e740aef7bf0e593301c29a8356cee872d2cf2a3605fe2b150fb",
-      "bytes": 4471,
-      "stats": {
-        "correctAnswer": 0,
-        "correctField": 0,
-        "explanation": 0,
-        "questionField": 0,
-        "optionsArray": 0,
-        "essayBank": 0,
-        "mcqBank": 0,
-        "tfBank": 0
-      }
-    },
-    "settings/index.html": {
-      "hash": "21d181a3ee2b38396864ec75a6d286da41b358e52f6f36bb091fcb6cf19454dc",
-      "bytes": 3329,
-      "stats": {
-        "correctAnswer": 0,
-        "correctField": 0,
-        "explanation": 0,
-        "questionField": 0,
-        "optionsArray": 0,
-        "essayBank": 0,
-        "mcqBank": 0,
-        "tfBank": 0
-      }
-    },
-    "studio/index.html": {
-      "hash": "85b459c08d74752ecf871756b6864dd9f5a08101614dd0582b4368c0d2ad5d66",
-      "bytes": 62007,
-      "stats": {
-        "correctAnswer": 0,
-        "correctField": 0,
-        "explanation": 0,
-        "questionField": 5,
-        "optionsArray": 0,
-        "essayBank": 0,
-        "mcqBank": 0,
-        "tfBank": 0
-      }
-    },
-    "studio/word-paint.html": {
-      "hash": "edd5060583d69c3c798d914765f19180cdaa017849a70231979d787329143140",
-      "bytes": 1234,
-      "stats": {
-        "correctAnswer": 0,
-        "correctField": 0,
-        "explanation": 0,
-        "questionField": 0,
-        "optionsArray": 0,
-        "essayBank": 0,
-        "mcqBank": 0,
-        "tfBank": 0
-      }
-    },
-    "founder/index.html": {
-      "hash": "3b18da2a920392b5ee437718fe246f9d4f25e2c476d0b45a6236a77e8480c743",
-      "bytes": 13199,
-      "stats": {
-        "correctAnswer": 0,
-        "correctField": 0,
-        "explanation": 0,
-        "questionField": 0,
-        "optionsArray": 0,
-        "essayBank": 0,
-        "mcqBank": 0,
-        "tfBank": 0
-      }
-    },
-    "gamification/index.html": {
-      "hash": "7e5ed283cbcce8e36eaa0b2cc73f1e679d9555e44186c1d0f88e84ed4f7b3d38",
-      "bytes": 3963,
-      "stats": {
-        "correctAnswer": 0,
-        "correctField": 0,
-        "explanation": 0,
-        "questionField": 0,
-        "optionsArray": 0,
-        "essayBank": 0,
-        "mcqBank": 0,
-        "tfBank": 0
-      }
-    },
-    "skills/index.html": {
-      "hash": "bcb422eb4ad04a1ae1e7d13c6e748cc4179b196b692225e93101c801787a1cad",
-      "bytes": 4188,
-      "stats": {
-        "correctAnswer": 0,
-        "correctField": 0,
-        "explanation": 0,
-        "questionField": 0,
-        "optionsArray": 0,
-        "essayBank": 0,
-        "mcqBank": 0,
-        "tfBank": 0
-      }
-    },
-    "404.html": {
-      "hash": "050890661c55108976c8c2759e6313a83f32ea1dd4882c7306a911ecd15afce3",
-      "bytes": 2631,
+      "hash": "746eaf515ed24cc3f573a9a593911772c8f67ce94c6a86d82bf631cda1d66ff1",
+      "bytes": 7565,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -1767,8 +1879,8 @@
       }
     },
     "legal/index.html": {
-      "hash": "896b30ab33202e3784fc1daa90b05f7ebf9a82604999188d24c50ba7910bb8f7",
-      "bytes": 3310,
+      "hash": "8378c0bf4b54ae8192fbceeeada8a35b42a7d65adac52cbdf43c231b22fa4893",
+      "bytes": 3815,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -1781,8 +1893,8 @@
       }
     },
     "legal/privacy.html": {
-      "hash": "04bc2e68fdf42917759248744959e32155eb0179169bdf904d5a0ff55ff00c27",
-      "bytes": 2725,
+      "hash": "a8f57c41d92b9cc4fa837ff53b16dbafae6ed37448137ef40e96d82b78751ac1",
+      "bytes": 3230,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -1795,8 +1907,8 @@
       }
     },
     "legal/terms.html": {
-      "hash": "073ff454e77602937e38198aa8178b797289fd847768790d30701034563ee683",
-      "bytes": 2715,
+      "hash": "710f13a448dacdf54170fc3482eeeef06538421d2735aab5b654ba6b8fcbd0d5",
+      "bytes": 3220,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -1808,9 +1920,9 @@
         "tfBank": 0
       }
     },
-    "ai-tutor/index.html": {
-      "hash": "39438e6fd524da933fed44e2c40afba935915120d50d7eaba88a3e9908db3763",
-      "bytes": 5141,
+    "profile/index.html": {
+      "hash": "5f9a3bf11be93fbb5262a2b05fb8dfecd8b6b582930bd7fc721202037aa16422",
+      "bytes": 6045,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -1822,9 +1934,9 @@
         "tfBank": 0
       }
     },
-    "aboutme/index.html": {
-      "hash": "1914c0471d626ea0bb5bd602cbbbb74d560a27b1ff6457d3d1c5350d815a90c6",
-      "bytes": 7752,
+    "settings/index.html": {
+      "hash": "620b78cccaea757a649aa0a32a7cb9dd7bee2b4dd350b50424df8591cd626528",
+      "bytes": 4963,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -1836,23 +1948,37 @@
         "tfBank": 0
       }
     },
-    "kttx/ck1/hoa/bai-5-de-1.html": {
-      "hash": "a4fc1df5240197e137aa428f2284bfc158a904eb46a5fbb112b85da0e96fe61f",
-      "bytes": 55948,
+    "skills/index.html": {
+      "hash": "6665f3a3d96a4f9e3c0ddda945d59a65ad8d48631eef9ce98c422e4b0645969c",
+      "bytes": 5489,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
-        "explanation": 44,
-        "questionField": 8,
-        "optionsArray": 44,
+        "explanation": 0,
+        "questionField": 0,
+        "optionsArray": 0,
         "essayBank": 0,
         "mcqBank": 0,
         "tfBank": 0
       }
     },
-    "ktck1/van/indexmatran.html": {
-      "hash": "1306cff4bfdb7736fd82697c9490302a28e175c510d9f410b1524f2c2722779e",
-      "bytes": 2302,
+    "studio/index.html": {
+      "hash": "8d4a5258a0eb2dde272338bf0a9ff8414f032fe34706a968c0f1d0f75a3c98f6",
+      "bytes": 61912,
+      "stats": {
+        "correctAnswer": 0,
+        "correctField": 0,
+        "explanation": 0,
+        "questionField": 5,
+        "optionsArray": 0,
+        "essayBank": 0,
+        "mcqBank": 0,
+        "tfBank": 0
+      }
+    },
+    "studio/word-paint.html": {
+      "hash": "4ea60f9c60c0d14ddf6265125b6cccf09bd65ab1f04ca1586c970b1c154929a7",
+      "bytes": 3522,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -1864,286 +1990,5 @@
         "tfBank": 0
       }
     }
-  },
-  "notes": [
-    {
-      "at": "2026-11-16T04:53:58.910Z",
-      "reason": "Trang không chứa nội dung giáo dục được viết lại có chủ đích (Studio hợp nhất, liên kết /studio/). Không có tệp môn/bài học nào thay đổi.",
-      "files": [
-        "index.html",
-        "studio/index.html",
-        "studio/word-paint.html"
-      ]
-    },
-    {
-      "at": "2026-11-16T04:58:16.048Z",
-      "reason": "Trang không chứa nội dung giáo dục được viết lại có chủ đích (Studio hợp nhất, liên kết /studio/). Không có tệp môn/bài học nào thay đổi.",
-      "files": [
-        "index.html",
-        "studio/index.html"
-      ]
-    },
-    {
-      "at": "2026-11-16T22:52:09.229Z",
-      "reason": "Trang không chứa nội dung giáo dục được viết lại có chủ đích (Studio hợp nhất, liên kết /studio/). Không có tệp môn/bài học nào thay đổi.",
-      "files": [
-        "chat/index.html"
-      ]
-    },
-    {
-      "at": "2026-11-16T23:40:10.879Z",
-      "reason": "Trang không chứa nội dung giáo dục được viết lại có chủ đích (Studio hợp nhất, liên kết /studio/). Không có tệp môn/bài học nào thay đổi.",
-      "files": [
-        "profile/index.html"
-      ]
-    },
-    {
-      "at": "2026-11-17T06:02:51.501Z",
-      "reason": "Trang không chứa nội dung giáo dục được viết lại có chủ đích (Studio hợp nhất, liên kết /studio/). Không có tệp môn/bài học nào thay đổi.",
-      "files": [
-        "index.html"
-      ]
-    },
-    {
-      "at": "2026-11-17T06:02:59.540Z",
-      "reason": "Bổ sung trang dashboard Founder vào baseline (không chứa nội dung giáo dục). Không có tệp môn/bài học nào thay đổi.",
-      "files": [
-        "founder/index.html"
-      ]
-    },
-    {
-      "at": "2026-11-20T02:38:04.216Z",
-      "reason": "Trang không chứa nội dung giáo dục được viết lại có chủ đích (Studio hợp nhất, liên kết /studio/). Không có tệp môn/bài học nào thay đổi.",
-      "files": [
-        "index.html"
-      ]
-    },
-    {
-      "at": "2026-11-22T02:49:34.859Z",
-      "reason": "Trang giao diện không chứa nội dung giáo dục: viết lại có chủ đích hoặc bổ sung vào baseline. Không có tệp môn/bài học nào thay đổi.",
-      "files": [
-        "gamification/index.html (mới)",
-        "skills/index.html (mới)"
-      ]
-    },
-    {
-      "at": "2026-11-23T06:11:08.113Z",
-      "reason": "Trang giao diện không chứa nội dung giáo dục: viết lại có chủ đích hoặc bổ sung vào baseline. Không có tệp môn/bài học nào thay đổi.",
-      "files": [
-        "index.html"
-      ]
-    },
-    {
-      "at": "2026-11-27T04:44:04.512Z",
-      "reason": "Trang giao diện không chứa nội dung giáo dục: viết lại có chủ đích hoặc bổ sung vào baseline. Không có tệp môn/bài học nào thay đổi.",
-      "files": [
-        "index.html"
-      ]
-    },
-    {
-      "at": "2026-11-28T04:20:02.332Z",
-      "reason": "Trang giao diện không chứa nội dung giáo dục: viết lại có chủ đích hoặc bổ sung vào baseline. Không có tệp môn/bài học nào thay đổi.",
-      "files": [
-        "index.html",
-        "404.html (mới)",
-        "legal/index.html (mới)",
-        "legal/privacy.html (mới)",
-        "legal/terms.html (mới)"
-      ]
-    },
-    {
-      "at": "2026-11-28T04:21:23.165Z",
-      "reason": "Trang giao diện không chứa nội dung giáo dục: viết lại có chủ đích hoặc bổ sung vào baseline. Không có tệp môn/bài học nào thay đổi.",
-      "files": [
-        "ai-tutor/index.html (mới)"
-      ]
-    },
-    {
-      "at": "2026-11-28T14:58:00.229Z",
-      "reason": "Trang giao diện không chứa nội dung giáo dục: viết lại có chủ đích hoặc bổ sung vào baseline. Không có tệp môn/bài học nào thay đổi.",
-      "files": [
-        "index.html"
-      ]
-    },
-    {
-      "at": "2026-11-28T16:30:08.104Z",
-      "reason": "Trang giao diện không chứa nội dung giáo dục: viết lại có chủ đích hoặc bổ sung vào baseline. Không có tệp môn/bài học nào thay đổi.",
-      "files": [
-        "index.html"
-      ]
-    },
-    {
-      "at": "2026-11-28T17:08:41.229Z",
-      "reason": "Trang giao diện không chứa nội dung giáo dục: viết lại có chủ đích hoặc bổ sung vào baseline. Không có tệp môn/bài học nào thay đổi.",
-      "files": [
-        "index.html",
-        "aboutme/index.html (mới)"
-      ]
-    },
-    {
-      "at": "2026-11-29T02:25:08.110Z",
-      "reason": "Trang giao diện không chứa nội dung giáo dục: viết lại có chủ đích hoặc bổ sung vào baseline. Không có tệp môn/bài học nào thay đổi.",
-      "files": [
-        "aboutme/index.html"
-      ]
-    },
-    {
-      "at": "2026-11-29T02:41:50.411Z",
-      "reason": "Trang giao diện không chứa nội dung giáo dục: viết lại có chủ đích hoặc bổ sung vào baseline. Không có tệp môn/bài học nào thay đổi.",
-      "files": [
-        "aboutme/index.html"
-      ]
-    },
-    {
-      "at": "2026-11-29T05:31:57.480Z",
-      "reason": "Trang giao diện không chứa nội dung giáo dục: viết lại có chủ đích hoặc bổ sung vào baseline. Không có tệp môn/bài học nào thay đổi.",
-      "files": [
-        "aboutme/index.html"
-      ]
-    },
-    {
-      "at": "2026-11-30T13:36:53.307Z",
-      "reason": "Trang giao diện không chứa nội dung giáo dục: viết lại có chủ đích hoặc bổ sung vào baseline. Không có tệp môn/bài học nào thay đổi.",
-      "files": [
-        "index.html",
-        "ktck1/van/indexvan.html"
-      ]
-    },
-    {
-      "at": "2026-11-30T13:57:04.395Z",
-      "reason": "Trang giao diện không chứa nội dung giáo dục: viết lại có chủ đích hoặc bổ sung vào baseline. Không có tệp môn/bài học nào thay đổi.",
-      "files": [
-        "ktck1/van/indexvan.html"
-      ]
-    },
-    {
-      "at": "2026-11-30T14:29:11.984Z",
-      "reason": "Trang giao diện không chứa nội dung giáo dục: viết lại có chủ đích hoặc bổ sung vào baseline. Không có tệp môn/bài học nào thay đổi.",
-      "files": [
-        "ktck1/van/indexvan.html"
-      ]
-    },
-    {
-      "at": "2026-11-30T15:45:50.392Z",
-      "reason": "Trang giao diện không chứa nội dung giáo dục: viết lại có chủ đích hoặc bổ sung vào baseline. Không có tệp môn/bài học nào thay đổi.",
-      "files": [
-        "ktck1/van/indexvan.html"
-      ]
-    },
-    {
-      "at": "2026-11-30T15:54:34.267Z",
-      "reason": "Trang giao diện không chứa nội dung giáo dục: viết lại có chủ đích hoặc bổ sung vào baseline. Không có tệp môn/bài học nào thay đổi.",
-      "files": [
-        "ktck1/van/indexvan.html"
-      ]
-    },
-    {
-      "at": "2026-12-01T10:54:35.072Z",
-      "reason": "Trang giao diện không chứa nội dung giáo dục: viết lại có chủ đích hoặc bổ sung vào baseline. Không có tệp môn/bài học nào thay đổi.",
-      "files": [
-        "kttx/ck1/hoa/indexhoa.html"
-      ]
-    },
-    {
-      "at": "2026-12-01T11:33:46.935Z",
-      "reason": "Trang giao diện không chứa nội dung giáo dục: viết lại có chủ đích hoặc bổ sung vào baseline. Không có tệp môn/bài học nào thay đổi.",
-      "files": [
-        "index.html"
-      ]
-    },
-    {
-      "at": "2026-12-01T15:56:06.622Z",
-      "reason": "Trang giao diện không chứa nội dung giáo dục: viết lại có chủ đích hoặc bổ sung vào baseline. Không có tệp môn/bài học nào thay đổi.",
-      "files": [
-        "ktck1/van/indexvan.html"
-      ]
-    },
-    {
-      "at": "2026-12-02T14:48:35.085Z",
-      "reason": "Trang giao diện không chứa nội dung giáo dục: viết lại có chủ đích hoặc bổ sung vào baseline. Không có tệp môn/bài học nào thay đổi.",
-      "files": [
-        "index.html"
-      ]
-    },
-    {
-      "at": "2026-12-13T14:06:34.889Z",
-      "reason": "Trang giao diện không chứa nội dung giáo dục: viết lại có chủ đích hoặc bổ sung vào baseline. Không có tệp môn/bài học nào thay đổi.",
-      "files": [
-        "kttx/ck1/tin/indextin.html"
-      ]
-    },
-    {
-      "at": "2026-12-13T14:21:16.196Z",
-      "reason": "Trang giao diện không chứa nội dung giáo dục: viết lại có chủ đích hoặc bổ sung vào baseline. Không có tệp môn/bài học nào thay đổi.",
-      "files": [
-        "kttx/ck1/tin/indextin.html"
-      ]
-    },
-    {
-      "at": "2026-12-13T14:25:58.736Z",
-      "reason": "Trang giao diện không chứa nội dung giáo dục: viết lại có chủ đích hoặc bổ sung vào baseline. Không có tệp môn/bài học nào thay đổi.",
-      "files": [
-        "index.html"
-      ]
-    },
-    {
-      "at": "2026-12-13T14:48:05.149Z",
-      "reason": "Trang giao diện không chứa nội dung giáo dục: viết lại có chủ đích hoặc bổ sung vào baseline. Không có tệp môn/bài học nào thay đổi.",
-      "files": [
-        "kttx/ck1/anh/indexanh.html"
-      ]
-    },
-    {
-      "at": "2026-12-13T14:48:05.540Z",
-      "reason": "Trang giao diện không chứa nội dung giáo dục: viết lại có chủ đích hoặc bổ sung vào baseline. Không có tệp môn/bài học nào thay đổi.",
-      "files": [
-        "kttx/ck1/hoa/bai-5-de-1.html"
-      ]
-    },
-    {
-      "at": "2026-12-13T15:31:23.275Z",
-      "reason": "Trang giao diện không chứa nội dung giáo dục: viết lại có chủ đích hoặc bổ sung vào baseline. Không có tệp môn/bài học nào thay đổi.",
-      "files": [
-        "index.html",
-        "ktck1/hoa/indexhoa.html",
-        "ktck1/tin/indextin.html",
-        "ktck1/van/indexmatran.html (mới)"
-      ]
-    },
-    {
-      "at": "2026-12-13T16:25:42.839Z",
-      "reason": "Trang giao diện không chứa nội dung giáo dục: viết lại có chủ đích hoặc bổ sung vào baseline. Không có tệp môn/bài học nào thay đổi.",
-      "files": [
-        "index.html"
-      ]
-    },
-    {
-      "at": "2026-12-15T13:01:16.148Z",
-      "reason": "Trang giao diện không chứa nội dung giáo dục: viết lại có chủ đích hoặc bổ sung vào baseline. Không có tệp môn/bài học nào thay đổi.",
-      "files": [
-        "kttx/ck1/tin/indextin.html"
-      ]
-    },
-    {
-      "at": "2026-12-26T15:19:55.645Z",
-      "reason": "Trang giao diện không chứa nội dung giáo dục: viết lại có chủ đích hoặc bổ sung vào baseline. Không có tệp môn/bài học nào thay đổi.",
-      "files": [
-        "ktck1/anh/indexanh.html"
-      ]
-    },
-    {
-      "at": "2026-12-26T15:21:33.825Z",
-      "reason": "Trang giao diện không chứa nội dung giáo dục: viết lại có chủ đích hoặc bổ sung vào baseline. Không có tệp môn/bài học nào thay đổi.",
-      "files": [
-        "index.html"
-      ]
-    },
-    {
-      "at": "2026-12-26T15:22:00.268Z",
-      "reason": "Trang giao diện không chứa nội dung giáo dục: viết lại có chủ đích hoặc bổ sung vào baseline. Không có tệp môn/bài học nào thay đổi.",
-      "files": [
-        "ktck1/anh/indexanh.html"
-      ]
-    }
-  ]
+  }
 }

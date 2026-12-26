@@ -57,38 +57,50 @@ function prefixFor(file) {
 }
 
 function stripRebirth(html) {
+  /* Bỏ cả ký tự xuống dòng của dòng vừa gỡ, nếu không mỗi lần chạy lại sinh
+     thêm một dòng trống và --check luôn báo cần cập nhật. */
     return html
-        .replace(/[ \t]*<!--[^\n]*bk-rebirth[^\n]*-->/g, '')
-        .replace(/[ \t]*<link[^>]*data-bk-rebirth="css"[^>]*>/g, '')
-        .replace(/[ \t]*<script[^>]*data-bk-rebirth="js"[^>]*><\/script>/g, '');
+        .replace(/[ \t]*<!--[^\n]*bk-rebirth[^\n]*-->[ \t]*\n?/g, '')
+        .replace(/[ \t]*<link[^>]*data-bk-rebirth="css"[^>]*>[ \t]*\n?/g, '')
+        .replace(/[ \t]*<script[^>]*data-bk-rebirth="js"[^>]*><\/script>[ \t]*\n?/g, '');
+}
+
+/** Chèn một dãy thẻ ngay trước thẻ đóng, không đụng tới dòng nội dung nào. */
+function insertBefore(html, closeTag, lines) {
+    const at = html.toLowerCase().lastIndexOf(closeTag);
+    if (at < 0) return null;
+    const before = html.slice(0, at);
+    const lineStart = before.lastIndexOf('\n') + 1;
+    const indent = /^[ \t]*/.exec(before.slice(lineStart))[0];
+    if (before.slice(lineStart).trim() !== '') {
+        /* Thẻ đóng nằm cùng dòng với nội dung: chèn ngay trước nó. */
+        return before + lines.map((l) => l.trim()).join('') + html.slice(at);
+    }
+    return before.slice(0, lineStart) + lines.map((l) => indent + l).join('\n') + '\n' + before.slice(lineStart) + html.slice(at);
 }
 
 function inject(file, html) {
     const p = prefixFor(file);
-    const block = [
-        MARK,
-        `<link rel="stylesheet" href="${p}assets/bakhi/bk-rebirth.css?v=${VERSION}" data-bk-rebirth="css">`,
-        `<script src="${p}assets/bakhi/bk-rebirth.js?v=${VERSION}" defer data-bk-rebirth="js"></script>`
-    ].join('');
-
-    const lines = html.split('\n');
-    let at = -1;
-    for (let i = lines.length - 1; i >= 0; i--) {
-        if (lines[i].includes('assets/bakhi/')) { at = i; break; }
+    /* Đặt trong tài liệu: CSS ở cuối <head>, JS ở cuối <body>. Bản cũ nối vào
+       dòng cuối có assets/bakhi/ — với hầu hết tệp đó là SAU </html>, tài liệu
+       không hợp lệ. Dòng chứa assets/bakhi/ bị content-integrity bỏ trước khi
+       băm nên việc di chuyển không làm lệch hash nội dung giáo dục. */
+    const css = `${MARK}<link rel="stylesheet" href="${p}assets/bakhi/bk-rebirth.css?v=${VERSION}" data-bk-rebirth="css">`;
+    const js = `<script src="${p}assets/bakhi/bk-rebirth.js?v=${VERSION}" defer data-bk-rebirth="js"></script>`;
+    let out = insertBefore(html, '</head>', [css]);
+    if (out == null) {
+        out = html.replace(/<body[^>]*>/i, (m) => m + '\n' + css);
     }
-    if (at < 0) {
-        const bodyEnd = html.toLowerCase().lastIndexOf('</body>');
-        return html.slice(0, bodyEnd) + block + html.slice(bodyEnd);
-    }
-    lines[at] = lines[at].replace(/\s+$/, '') + block;
-    const out = lines.join('\n');
+    const withJs = insertBefore(out, '</body>', [js]);
+    if (withJs != null) out = withJs;
     /* Mọi tệp gốc kết thúc bằng đúng một xuống dòng; giữ nguyên để hash nội dung khớp. */
     return out.replace(/\s+$/, '') + '\n';
 }
 
-/* Administrator / Founder tự dựng khung đăng nhập và console riêng: không
-   nhận app-shell (rail, skip link, typography) vì lớp đó đẩy lệch bố cục. */
-const NO_SHELL = new Set(['admin/index.html', 'founder/index.html', 'aboutme/index.html']);
+/* Trang không nhận lớp giao diện Quiet Graphite.
+   admin/ và founder/ ĐÃ nhận (cùng một bố cục cho mọi trang: token, thẻ, cỡ
+   chữ); aboutme/ là cảnh WebGL toàn màn hình, chrome của shell sẽ che canvas. */
+const NO_SHELL = new Set(['aboutme/index.html']);
 
 function processFile(file) {
     let html = fs.readFileSync(file, 'utf8');

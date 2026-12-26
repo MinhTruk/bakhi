@@ -5,9 +5,11 @@
  * Mục đích: chứng minh nội dung giáo dục (câu hỏi, đáp án, giải thích, công thức)
  * KHÔNG bị thay đổi khi nâng cấp giao diện / thêm tính năng.
  *
- * Cách làm: băm (sha256) từng file HTML sau khi loại bỏ các dòng <script>/<link>
- * do lớp nâng cấp thêm vào (đường dẫn chứa `assets/bakhi/`). Nếu phần nội dung
- * còn lại thay đổi, hash sẽ khác và script thoát với mã lỗi.
+ * Cách làm: băm (sha256) từng file HTML sau khi loại bỏ mọi thẻ <script>/<link>
+ * do lớp nâng cấp thêm vào (đường dẫn chứa `assets/bakhi/`, ở bất kỳ vị trí
+ * nào trong tệp — trong <head>, trước </body>, hay cùng dòng với thẻ khác) và
+ * bỏ dòng trống. Nếu phần nội dung còn lại thay đổi, hash sẽ khác và script
+ * thoát với mã lỗi.
  *
  * Cách dùng:
  *   node tools/content-integrity.js baseline   # ghi docs/content-baseline.json (chạy TRƯỚC khi sửa)
@@ -49,19 +51,19 @@ function walk(dir, out = []) {
 function stripInjected(source) {
   return source
     .replace(/\r\n/g, '\n')
-    /* Khối shell (tools/inject-shell.js) chèn đúng chuỗi
-       "\n<!-- ... -->\n<script…>\n…\n"; bỏ chính xác chuỗi đó TRƯỚC các
-       bước khác để khôi phục nguyên văn bản gốc trước khi chèn. */
-    .replace(/\n<!--\s*assets\/bakhi\/shell[^\n]*-->\n(?:<script src="[^"]*assets\/bakhi\/[^"]*"[^>]*><\/script>\n)*/g, '')
-    .replace(/\n<!-- Bá Khí Learning Platform[\s\S]*?-->\s*(?:<script src="[^"]*assets\/bakhi\/[^"]*"[^>]*><\/script>\s*)*/g, '')
-    /* Khi khối chèn kết thúc ngay trước một thẻ assets/bakhi trên CÙNG dòng,
-       regex phía trên nối `</script>` với thẻ đó. Đánh dấu thẻ đóng để bộ lọc
-       dòng bên dưới không xoá nhầm nó, rồi nối lại đúng vị trí trước </body>. */
-    .replace(/(<\/script>)(?=[ \t]*<(?:link|script)[^>]*assets\/bakhi\/)/gi, '$1\u0000\n')
+    /* Bình luận đánh dấu của các công cụ chèn. */
+    .replace(/<!--[^\n]*assets\/bakhi[^\n]*-->/g, '')
+    /* Mọi thẻ do lớp nâng cấp chèn, ở bất kỳ vị trí nào — kể cả khi nằm cùng
+       dòng với thẻ của trang. Thẻ nội tuyến nhiều dòng không khớp mẫu này và
+       không bao giờ do lớp nâng cấp sinh ra. */
+    .replace(/[ \t]*<link\b[^>]*assets\/bakhi\/[^>]*>/g, '')
+    .replace(/[ \t]*<script\b[^>]*assets\/bakhi\/[^>]*><\/script>/g, '')
+    /* Bỏ dòng trống và khoảng trắng cuối dòng: chèn thẻ không được làm lệch
+       hash, còn mọi thay đổi về chữ, đáp án hay cấu trúc thì vẫn bị bắt. */
     .split('\n')
-    .filter((line) => !/assets\/bakhi\//.test(line))
-    .join('\n')
-    .replace(/\u0000\n?(?=<\/body>)/g, '');
+    .map((line) => line.replace(/[ \t]+$/, ''))
+    .filter((line) => line.trim() !== '')
+    .join('\n');
 }
 
 function sha(text) {

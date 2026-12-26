@@ -405,6 +405,9 @@
         crumbs.appendChild(current);
         left.appendChild(crumbs);
         left.appendChild(el('span', 'bk-chrome-title', pageLabel()));
+        if (S.page === 'founder' || S.page === 'admin') {
+            left.appendChild(el('span', 'bk-rb-admin-label', S.page === 'founder' ? 'Founder' : 'Quản trị'));
+        }
         bar.appendChild(left);
 
         var right = el('div', 'bk-chrome-right');
@@ -977,21 +980,6 @@
         S.base = basePath();
         S.page = pathKey();
 
-        /* Administrator / Founder là bề mặt đăng nhập + console độc lập, dùng
-           trọn bộ token và khung của riêng chúng. Trước đây nơi này vẫn nhận
-           class bk-rebirth, skip link và typography của app-shell → body bị
-           đẩy theo padding của rail trang chủ và khung đăng nhập lệch bố cục.
-           Dừng hẳn trước khi chạm vào DOM. */
-        if (S.page === 'admin' || S.page === 'founder') {
-            global.BKRebirth = {
-                __ready: true,
-                version: (global.BAKHI_VERSION && global.BAKHI_VERSION.app) || '',
-                page: S.page,
-                base: S.base
-            };
-            return;
-        }
-
         D.body.classList.add('bk-rebirth');
         D.body.setAttribute('data-bk-page', S.page);
         html.classList.add('bk-rebirth-html');
@@ -1002,9 +990,14 @@
         hideLegacyChrome();
         watchWallpaper();
 
-        // Studio là bề mặt workspace có chrome riêng: chỉ áp token + typography,
-        // không chèn rail/topbar/footer để không phá bố cục.
-        var workspace = S.page === 'studio';
+        /* Studio là bề mặt workspace có chrome riêng: chỉ áp token + typography,
+           không chèn rail/topbar/footer để không phá bố cục.
+           Founder / Administrator: cùng một bố cục (token, cỡ chữ, skip link,
+           thanh trên cùng, menu tài khoản) nhưng KHÔNG có rail và tab bar —
+           đây là console toàn màn hình, rail sẽ chiếm chỗ của bảng điều khiển.
+           CSS đã có sẵn nhánh [data-bk-page="founder"|"admin"]. */
+        var isAdmin = S.page === 'founder' || S.page === 'admin';
+        var workspace = S.page === 'studio' || isAdmin;
 
         var skip = el('a', 'bk-skip', 'Bỏ qua điều hướng');
         skip.href = '#' + ((main && main.id) || 'bkMain');
@@ -1031,6 +1024,13 @@
                 mo.observe(D.body, { childList: true, subtree: true });
                 global.setTimeout(function () { mo.disconnect(); adoptChromeBits(); }, 6000);
             }
+        }
+
+        if (isAdmin) {
+            S.chrome = buildChrome();
+            S.chrome.classList.add('bk-rb-adminbar');
+            D.body.insertBefore(S.chrome, skip.nextSibling);
+            adoptChromeBits();
         }
 
         if (main && !workspace) {
