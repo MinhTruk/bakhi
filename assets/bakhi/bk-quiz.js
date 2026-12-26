@@ -132,6 +132,61 @@
 
     function cur() { return byPart[part][pos]; }
 
+    /* Nút Xáo trộn ở header (dùng chung cho mọi trang đề): xáo lại thứ tự câu
+       và thứ tự phương án, giữ nguyên câu trả lời đã làm. Thứ tự mới lưu vào
+       localStorage nên tải lại trang không nhảy câu. */
+    function reshuffle() {
+      if (!window.BKShuffle) return;
+      var keep = cur();
+      byPart = byPart.map(function (list) { return window.BKShuffle.shuffleArray(list); });
+      state.order = byPart;
+
+      var orders = state.opts || {};
+      QUESTIONS.forEach(function (q, i) {
+        if (!Array.isArray(q.options)) return;
+        var n = q.options.length;
+        var perm = orders[i];
+        if (!sameSet(perm, identity(n))) perm = identity(n);
+        var roll = window.BKShuffle.shuffleArray(identity(n));
+        var old = q.options.slice();
+        q.options = roll.map(function (k) { return old[k]; });
+        if (typeof q.answer === 'number') q.answer = roll.indexOf(q.answer);
+        if (typeof state.pick[i] === 'number') state.pick[i] = roll.indexOf(state.pick[i]);
+        orders[i] = roll.map(function (k) { return perm[k]; });
+      });
+      state.opts = orders;
+
+      for (var p = 0; p < byPart.length; p++) {
+        var at = byPart[p].indexOf(keep);
+        if (at >= 0) { part = p; pos = at; break; }
+      }
+      save();
+      buildParts();
+      render();
+      syncChrome();
+    }
+
+    function buildShuffleControl() {
+      var top = document.querySelector('.qz-top');
+      if (!top) return;
+      var box = el('div', 'qz-actions');
+      var crumb = top.querySelector('.qz-crumb');
+      if (crumb) box.appendChild(crumb);          // chuyển lên cùng hàng với nút
+      var live = el('span', 'qz-sr');
+      live.setAttribute('role', 'status');
+      live.setAttribute('aria-live', 'polite');
+      var btn = el('button', 'qz-shuffle', 'Xáo trộn');
+      btn.type = 'button';
+      btn.title = 'Xáo trộn lại thứ tự câu hỏi và phương án; câu trả lời đã làm được giữ nguyên';
+      btn.addEventListener('click', function () {
+        reshuffle();
+        live.textContent = 'Đã xáo trộn câu hỏi và phương án.';
+      });
+      box.appendChild(btn);
+      box.appendChild(live);
+      top.appendChild(box);
+    }
+
     /* Nhãn phần: "Phần I" ở đề Hóa, "Language" ở đề Tiếng Anh. */
     function partLabel(k) { return PARTS[k].meta || ('Phần ' + PARTS[k].key); }
 
@@ -202,11 +257,14 @@
         tab.dataset.part = String(k);
         partsEl.appendChild(tab);
       });
-      partsEl.addEventListener('click', function (ev) {
-        var tab = ev.target.closest('.qz-tab');
-        if (!tab) return;
-        goTo(Number(tab.dataset.part), 0);
-      });
+      if (!partsEl.dataset.bound) {
+        partsEl.dataset.bound = '1';
+        partsEl.addEventListener('click', function (ev) {
+          var tab = ev.target.closest('.qz-tab');
+          if (!tab) return;
+          goTo(Number(tab.dataset.part), 0);
+        });
+      }
     }
 
     function buildChips() {
@@ -529,6 +587,7 @@
       if (facts) facts.appendChild(li);
     }
 
+    buildShuffleControl();
     buildParts();
     render();
   }

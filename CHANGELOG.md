@@ -2,6 +2,19 @@
 
 Mọi thay đổi đáng chú ý của Bá Khí. Định dạng dựa trên Keep a Changelog.
 
+## [9.7.7] — 2026-12-26
+
+**v9.7.7 — Nút Xáo trộn ở header mọi trang đề dùng bộ máy chung.**
+
+### Thêm mới
+
+- **`bk-quiz.js` / `bk-quiz.css`:** nút **Xáo trộn** ở header (`qz-top`) cho mọi
+  trang đề dùng bộ máy này. Bấm là xáo lại thứ tự câu hỏi và thứ tự phương án,
+  giữ nguyên câu trả lời đã làm và đáp án đúng; thứ tự mới lưu trong `localStorage`.
+  Áp dụng cho `ktck1/anh/de-goc|de-a|de-b.html`, `ktck1/hoa/de-mau/de-1|de-2.html`,
+  `ktck1/tin/de-mau/de-mau.html` — cùng cơ chế với nút xáo trộn ở header các trang
+  đề `kttx/gk1`, `ktgk1` cũ.
+
 ## [9.7.6] — 2026-12-26
 
 **v9.7.6 — Chuyển ba bài ôn tập Tiếng Anh sang KTCK1 và mở thẻ ở trang chủ.**

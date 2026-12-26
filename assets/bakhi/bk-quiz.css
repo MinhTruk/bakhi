@@ -6,6 +6,10 @@
 .qz-back:hover{color:var(--qz-text);border-color:var(--qz-line-strong)}
 .qz-back:active{transform:scale(.98)}
 .qz-crumb{font-size:12px;letter-spacing:.06em;color:var(--qz-faint);text-transform:uppercase}
+.qz-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-left:auto}
+.qz-shuffle{font:inherit;font-size:12.5px;font-weight:600;min-height:38px;padding:8px 14px;border-radius:10px;border:1px solid var(--qz-accent-line);background:var(--qz-surface);color:var(--qz-accent);cursor:pointer;transition:color .16s var(--qz-ease),border-color .16s var(--qz-ease),background .16s var(--qz-ease),transform .12s var(--qz-ease)}
+.qz-shuffle:hover{background:var(--qz-accent-soft);border-color:var(--qz-accent);color:var(--qz-text)}
+.qz-shuffle:active{transform:scale(.98)}
 .qz-head{padding:18px 0 0}
 .qz-lesson{margin:0 0 6px;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--qz-accent)}
 .qz-head h1{margin:0;font-family:var(--qz-serif);font-weight:600;font-size:clamp(22px,3.6vw,30px);line-height:1.24;letter-spacing:-.01em}
@@ -116,9 +120,10 @@
   .qz-opt{font-size:14px;padding:12px}
   .qz-acts .qz-btn{flex:1 1 auto}
   .qz-count{display:none}
+  .qz-actions{width:100%;justify-content:space-between}
   .qz-navin{padding:10px clamp(14px,4vw,20px)}
   .qz-tab{flex:1 1 calc(50% - 4px);text-align:center;padding:8px 10px}
 }
 @media (prefers-reduced-motion:reduce){
-  .qz-bar span,.qz-opt,.qz-btn,.qz-tab,.qz-chip,.qz-navbtn,.qz-back{transition:none!important}
+  .qz-bar span,.qz-opt,.qz-btn,.qz-tab,.qz-chip,.qz-navbtn,.qz-back,.qz-shuffle{transition:none!important}
 }

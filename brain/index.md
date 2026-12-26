@@ -1,11 +1,12 @@
 # Brain Index
 
-_Auto-generated. Last updated 2026-12-26T15:20:59.873Z._
+_Auto-generated. Last updated 2026-12-26T15:44:13.144Z._
 
 - [agent-session-protocol](pages/agent-session-protocol.md) — category: project | tags: [agents, workflow] | This is the routine to follow on **every** session in this repo, future included.
 - [brain-toolkit-location](pages/brain-toolkit-location.md) — category: decision | tags: [brain, tooling] | The brain.md installer (v0.3.0, `@mindmux/brain-md`) unpacks `LICENSE`, `README.md`, `package.json`, `bin/` and `skills/` into the project r
 - [content-integrity-invariant](pages/content-integrity-invariant.md) — category: decision | tags: [integrity, qa, content] | Educational content is the one thing this repo must never change: questions, options, answers, explanations, formulas, numbers, subject stru
 - [content-upload-no-announcement](pages/content-upload-no-announcement.md) — category: decision | tags: [content, changelog, release, notification] | # Up môn/đề mới: không thông báo
+- [exam-shuffle-header-button](pages/exam-shuffle-header-button.md) — category: decision | tags: [exam, shuffle, header, bk-quiz] | # Xáo trộn ở header mọi trang đề chung
 - [gamification-server-authority](pages/gamification-server-authority.md) — category: concept | tags: [gamification, supabase, security] | Since 8.3.0 Supabase is the single source of truth for XP, levels, achievements, missions and items. The client only sends learning events p
 - [no-exam-timers](pages/no-exam-timers.md) — category: decision | tags: [product, learning] | Bá Khí is a self-paced study site, not an exam platform.
 - [session-2026-11-21-brain-install](pages/session-2026-11-21-brain-install.md) — category: project | tags: [brain, session] | What happened in this session, in order:

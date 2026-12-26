@@ -37,6 +37,9 @@ không thuộc nhóm này.
 - Bật/tắt xáo trộn giữ nguyên câu trả lời đã làm. Làm đề mới thì hỏi xác nhận
   trước khi xoá.
 - Thứ tự đã xáo trộn phải lưu lại để tải lại trang không nhảy câu.
+- Mọi trang đề dùng `bk-quiz.js` có nút **Xáo trộn** ở header (`qz-top`); bấm là
+  xáo lại thứ tự câu và phương án, câu trả lời đã làm giữ nguyên (giống nút xáo
+  trộn ở header các trang đề cũ).
 
 ### 2.3. Chấm bài
 
