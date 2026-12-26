@@ -2,6 +2,18 @@
 
 Mọi thay đổi đáng chú ý của Bá Khí. Định dạng dựa trên Keep a Changelog.
 
+## [9.7.6] — 2026-12-26
+
+**v9.7.6 — Chuyển ba bài ôn tập Tiếng Anh sang KTCK1 và mở thẻ ở trang chủ.**
+
+### Thay đổi
+
+- **Ba bài ôn tập Tiếng Anh 11 cuối kì I** chuyển từ `kttx/ck1/anh/` sang `ktck1/anh/`:
+  `indexanh.html` (trang điều hướng), `de-goc.html`, `de-a.html`, `de-b.html` và ba tệp
+  `de-*-questions.js`. Đường dẫn tương đối không đổi vì độ sâu thư mục giữ nguyên.
+- **`kttx/ck1/anh/indexanh.html`** trở lại là bài Gerund & To-infinitive như trước 9.7.5.
+- **Trang chủ:** thẻ Tiếng Anh ở thư mục KTCK Cuối kì 1 được mở (`'ktck1/anh': true`).
+
 ## [9.7.5] — 2026-12-26
 
 **v9.7.5 — Ba bài ôn tập Tiếng Anh 11 cuối kì I dùng bộ máy làm bài chung.**

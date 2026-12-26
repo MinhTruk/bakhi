@@ -75,13 +75,13 @@ tệp này, không viết lại Fisher-Yates trong từng trang.
 |---|---|---|---|
 | `kttx/ck1/tin/indextin.html` | Có | Có | Dùng `BKShuffle` (mới) |
 | `kttx/ck1/hoa/bai-5-de-1.html` | Có | Có | Dùng `BKShuffle`; ngân hàng nằm trong HTML |
-| `kttx/ck1/anh/indexanh.html` | Có | Có | Dùng `BKShuffle`; thứ tự phương án lưu trong `localStorage` để giữ tiến độ |
+| `ktck1/anh/de-goc.html`, `de-a.html`, `de-b.html` | Có | Có | Dùng `bk-quiz.js` với `data.shuffle`; thứ tự lưu trong `localStorage` để giữ tiến độ |
 | `kttx/gk1/ly/lythuyet1-3`, `congthuc1-3`, `bai_thi_1-2` | Có | Có | Hàm `shuffleArray` cục bộ |
 | `kttx/gk1/su/su`, `su2-4` | Có | Có | Hàm cục bộ |
 | `kttx/gk1/gdqp/qp1-3` | Có | Có | Hàm cục bộ |
 | `kttx/gk1/tin/tin.html` | Có | Có | Hàm cục bộ |
 | `ktgk1/{su,ly,tin,toan}/*1.html`, `ktgk1/sinh/indexsinh.html`, `ktgk1/gdqp/qp1.html` | Có | Có | Hàm cục bộ |
-| `ktck1/**`, `ktck2/**`, `ktgk2/**` | — | — | Không có ngân hàng trắc nghiệm |
+| `ktck1/**`, `ktck2/**`, `ktgk2/**` | — | — | Không có ngân hàng trắc nghiệm, trừ ba bài `ktck1/anh/de-*.html` |
 
 Hai trang còn thiếu xáo trộn có mã chấm bài nằm trực tiếp trong HTML, nên mọi
 thay đổi đều làm đổi hash nội dung giáo dục. Muốn bổ sung phải làm thành một

@@ -23,9 +23,7 @@ const NON_EXAM = new Set([
   'kttx/gk1/van/pht_tranggiang.html',
   'ktgk1/van/matran.html',
   'ktgk1/van/van.html',
-  'ktgk1/ly/congthuc.html',
-  /* Trang Gerund cũ giữ CSS nội tuyến; chờ chuyển sang bk-quiz như ba bài mới. */
-  'kttx/ck1/anh/gerund.html'
+  'ktgk1/ly/congthuc.html'
 ]);
 
 let failures = 0;
