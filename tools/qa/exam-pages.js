@@ -54,8 +54,10 @@ console.log('\n== 1. CSS dùng chung ==');
 const css = exists(CSS_REL) ? read(CSS_REL) : '';
 ok('có assets/bakhi/bk-exam.css', !!css);
 ok('một bề rộng duy nhất (960px)', /--bkx-max:\s*960px/.test(css));
-ok('header dính', /body > header\s*\{[\s\S]{0,200}?position: sticky/.test(css));
-ok('thẻ + nút + ô nhập dùng chung', /main section/.test(css) && /main button,\s*\nbody > header button/.test(css) && /main textarea/.test(css));
+/* Thanh trên cùng của shell (.bk-chrome) bị loại khỏi mọi luật của trang làm
+   bài; selector hiện hành là `body > header:not(.bk-chrome)`. */
+ok('header dính', /body > header:not\(\.bk-chrome\)\s*\{[\s\S]{0,200}?position: sticky/.test(css));
+ok('thẻ + nút + ô nhập dùng chung', /main section/.test(css) && /main button,\s*\nbody > header:not\(\.bk-chrome\) button/.test(css) && /main textarea/.test(css));
 ok('màu nhấn lấy từ token', /--bkx-accent:\s*var\(--bk-brand/.test(css));
 ok('tôn trọng giảm chuyển động', /@media \(prefers-reduced-motion: reduce\)/.test(css));
 

@@ -57,6 +57,9 @@ nào bị thay đổi.**
 | `node tools/qa/v855-ui.js`, `v856-ui.js` | ALL CHECKS PASSED |
 | `node tools/qa/version-audit.js` | ALL CHECKS PASSED (144 trang, 76 tệp JS) |
 | `node tools/qa/supabase-config.js` | ALL CHECKS PASSED |
+| `node tools/qa/{v862-observability,v871-runtime,v873-cache,v874-pipeline,exam-pages}.js` | ALL CHECKS PASSED |
+| `node tools/qa/exam-pages.js` (trước đây 3 FAIL có sẵn) | ALL CHECKS PASSED — selector `body > header:not(.bk-chrome)` đã cập nhật trong test, bỏ `bk-exam.css` khỏi `kttx/ck1/tin/indextin.html` |
+| `node tools/qa/v873-cache.js` (trước đây 1 FAIL có sẵn) | OK — ba trang `ktck1/{hoa,tin,van}/index*.html` nay nạp `bk-cache.js` trước `bk-cloud.js` |
 | `node tools/build-search-index.js --check`, `tools/bump-version.js --check` | khớp |
 | Trình duyệt 1280×800 (`/`, `/settings/`, `/profile/`, `/gamification/`, `/skills/`, `/ai-tutor/`, `/chat/`, `/legal/`, `/404.html`, một trang bài học, `/studio/`) | rail + thanh trên + tab bar + footer, không tràn ngang |
 | Trình duyệt 1280/768/375 (`/founder/`) | thanh trên 56–60 px ở đỉnh, thẻ đăng nhập 448 px canh giữa, 375 px thì đầy bề rộng, không tràn ngang |
