@@ -2,6 +2,41 @@
 
 Mọi thay đổi đáng chú ý của Bá Khí. Định dạng dựa trên Keep a Changelog.
 
+## [9.7.9] — 2026-12-27
+
+**v9.7.9 — Một bố cục chung cho cặp nút Câu trước / Câu sau ở mọi câu hỏi.**
+Không đổi API Supabase, schema, dữ liệu học sinh hay nội dung giáo dục.
+
+### Ghi chú
+
+- Xáo trộn đã có trên mọi trang đề (nút **Xáo trộn** ở header các trang dùng
+  `bk-quiz.js`, nút/ô chọn xáo trộn ở các bộ máy cũ) và dùng chung
+  `assets/bakhi/bk-shuffle.js`. Bản này không thêm nút xáo trộn thứ hai.
+
+### Thay đổi
+
+- **Cặp nút Câu trước / Câu sau nằm dưới lời giải:** trả lời xong mới hiện; đứng
+  ngay dưới phần đáp án đúng + giải thích. Chưa trả lời thì chuyển câu bằng thanh
+  câu hỏi ở trên (tab phần, chip câu, dãy số câu).
+- **Trang dùng `bk-quiz.js`** (sáu đề KTCK1): hàng nút do bộ máy chung dựng, thanh
+  nút cố định dưới màn hình ẩn đi. Hai nút gốc vẫn trong tài liệu nên phím ← →
+  và trạng thái `disabled` giữ nguyên.
+- **Các bộ máy còn lại:** mô-đun mới `assets/bakhi/bk-exam-flow.js` +
+  `bk-exam-flow.css` di chuyển đúng hai nút mà trang đã dựng vào dưới lời giải.
+  Không sửa dữ liệu câu hỏi, không viết lại bộ máy của trang; mọi trình xử lý sự
+  kiện của trang vẫn chạy. `tools/integrate-pages.js` tự chèn thẻ cho mọi trang
+  làm bài (trừ index của môn và trang chỉ đọc).
+- Mô-đun tự bỏ qua trang dùng `bk-quiz.js` và trang không có đủ cặp nút, nên
+  không có nút chết hay nút trùng.
+
+### Kiểm thử
+
+- `node tools/content-integrity.js verify` — OK, không có nội dung giáo dục nào đổi.
+- `node --check assets/bakhi/bk-exam-flow.js` và `bk-quiz.js`.
+- `node tools/qa/exam-pages.js` — OK, mọi trang làm bài vẫn nạp đúng CSS chung.
+- Kiểm trong trình duyệt ở 1280/375: câu chưa trả lời không có cặp nút; trả lời
+  xong cặp nút hiện dưới lời giải.
+
 ## [9.7.8] — 2026-12-26
 
 **v9.7.8 — Mọi trang dùng chung một bố cục và toàn bộ HTML hợp lệ.**

@@ -64,7 +64,9 @@ ok('tôn trọng giảm chuyển động', /@media \(prefers-reduced-motion: red
 console.log('\n== 2. Trang nào nhận CSS ==');
 const version = (read('assets/bakhi/bk-version.js').match(/app:\s*'([^']+)'/) || [])[1] || '';
 const pages = practicePages();
-const isIndex = (rel) => /(^|\/)index[^/]*\.html$/i.test(rel);
+/* kttx/ck1/tin/indextin.html là trang làm bài thật dù tên bắt đầu bằng index. */
+const EXAM_INDEX_OK = new Set(['kttx/ck1/tin/indextin.html']);
+const isIndex = (rel) => /(^|\/)index[^/]*\.html$/i.test(rel) && !EXAM_INDEX_OK.has(rel);
 const missing = [];
 const extra = [];
 const badVersion = [];

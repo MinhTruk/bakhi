@@ -29,6 +29,17 @@ không thuộc nhóm này.
 - Không có đồng hồ đếm ngược, không giới hạn thời gian, không tự nộp bài
   (AGENTS §1.2).
 
+### 2.5. Cặp nút Câu trước / Câu sau
+
+- Trả lời xong mới hiện cặp nút **Câu trước** / **Câu sau**.
+- Cặp nút nằm ngay dưới phần đáp án đúng + giải thích, không nằm ở đáy trang.
+- Chưa trả lời: chuyển câu bằng thanh câu hỏi ở trên (tab phần, chip câu, dãy số câu).
+- Trang dùng `bk-quiz.js` dựng hàng nút này trong bộ máy chung. Trang dùng bộ máy
+  cũ nhận `assets/bakhi/bk-exam-flow.js` + `bk-exam-flow.css` do
+  `tools/integrate-pages.js` chèn; mô-đun chỉ **di chuyển** hai nút trang đã dựng,
+  không đổi dữ liệu câu hỏi và không đổi trình xử lý sự kiện của trang.
+- Không thêm nút điều hướng thứ hai. Trang không có đủ cặp nút thì giữ nguyên.
+
 ### 2.2. Xáo trộn
 
 - Xáo trộn được cả thứ tự câu và thứ tự phương án.
@@ -40,6 +51,9 @@ không thuộc nhóm này.
 - Mọi trang đề dùng `bk-quiz.js` có nút **Xáo trộn** ở header (`qz-top`); bấm là
   xáo lại thứ tự câu và phương án, câu trả lời đã làm giữ nguyên (giống nút xáo
   trộn ở header các trang đề cũ).
+- Mọi trang làm bài đều đã xáo trộn (bảng ở mục 3) và đều dùng
+  `assets/bakhi/bk-shuffle.js` hoặc bộ máy riêng đã có xáo trộn. Không thêm nút
+  xáo trộn thứ hai ở thanh trên.
 
 ### 2.3. Chấm bài
 

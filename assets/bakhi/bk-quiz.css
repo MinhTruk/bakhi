@@ -103,6 +103,13 @@
 .qz-steps li + li{margin-top:6px}
 .qz-verify{margin-top:14px;border-radius:12px;border:1px dashed var(--qz-bad-line);background:var(--qz-bad-soft);padding:12px 14px;font-size:13px;line-height:1.6;color:var(--qz-muted)}
 .qz-verify b{color:var(--qz-bad)}
+/* Hàng Câu trước / Câu sau dưới lời giải (bố cục chung 2026-12-27). */
+.qz-solnav{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px solid var(--qz-line)}
+.qz-solnav .qz-navbtn{flex:0 0 auto}
+@media (max-width:560px){
+  .qz-solnav{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .qz-solnav .qz-navbtn{width:100%;justify-content:center}
+}
 .qz-nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(10,12,17,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--qz-line)}
 .qz-navin{width:100%;max-width:860px;margin:0 auto;padding:12px clamp(16px,4vw,28px);display:flex;align-items:center;justify-content:space-between;gap:10px}
 .qz-navbtn{font:inherit;font-size:13.5px;font-weight:600;display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border-radius:11px;border:1px solid var(--qz-line-strong);background:var(--qz-surface-2);color:var(--qz-text);cursor:pointer;transition:transform .14s var(--qz-ease),border-color .18s var(--qz-ease),opacity .18s var(--qz-ease)}

@@ -101,10 +101,28 @@ function insertTag(html, tag, kind) {
   const anchor = kind === 'link'
     ? /[ \t]*<!-- assets\/bakhi\/bk-rebirth[^\n]*-->/i
     : /[ \t]*<script[^>]*data-bk-rebirth="js"[^>]*><\/script>/i;
-  if (anchor.test(html)) return html.replace(anchor, (m) => tag + '\n' + m);
+  const anchorHit = anchor.exec(html);
+  if (anchorHit) {
+    /* Khối bk-rebirth nằm giữa một dòng (tệp minified): chèn cùng dòng. Thêm
+       dòng mới sẽ tách dòng và làm lệch hash của content-integrity dù nội dung
+       giáo dục không đổi. */
+    const ls = html.lastIndexOf('\n', anchorHit.index) + 1;
+    const shared = /\S/.test(html.slice(ls, anchorHit.index));
+    return html.slice(0, anchorHit.index) + tag + (shared ? '' : '\n') +
+      html.slice(anchorHit.index);
+  }
   const end = kind === 'link' ? /[ \t]*<\/head\s*>/i : /[ \t]*<\/body\s*>/i;
   const closing = kind === 'link' ? '</head>' : '</body>';
-  if (end.test(html)) return html.replace(end, tag + '\n' + closing);
+  const found = end.exec(html);
+  if (found) {
+    /* Tệp minified có thẻ đóng nằm cùng dòng với nội dung khác: chèn NGAY
+       TRÊN DÒNG ĐÓ, không thêm dòng mới. content-integrity băm theo dòng nên
+       tách dòng sẽ làm lệch hash dù nội dung giáo dục không đổi. */
+    const lineStart = html.lastIndexOf('\n', found.index) + 1;
+    const shared = /\S/.test(html.slice(lineStart, found.index));
+    return html.slice(0, found.index) + tag + (shared ? '' : '\n') + closing +
+      html.slice(found.index + found[0].length);
+  }
   return html;
 }
 
@@ -305,10 +323,17 @@ const NON_EXAM = new Set([
   'ktgk1/van/van.html',
   'ktgk1/ly/congthuc.html'
 ]);
+/* Vài tệp đề có tên bắt đầu bằng "index" (kttx/ck1/tin/indextin.html) nhưng là
+   trang làm bài thật, không phải trang mục lục của môn. */
+const EXAM_INDEX_OK = new Set(['kttx/ck1/tin/indextin.html']);
+function isExamIndex(rel) {
+  return /(^|\/)index[^/]*\.html$/i.test(rel) && !EXAM_INDEX_OK.has(rel);
+}
+
 function ensureExam(file, html) {
   const rel = path.relative(ROOT, file).split(path.sep).join('/');
   if (!EXAM_ROOTS.test(rel) || NON_EXAM.has(rel)) return html;
-  if (/(^|\/)index[^/]*\.html$/i.test(rel)) return html;
+  if (isExamIndex(rel)) return html;
   const version = appVersion();
   const bust = version ? '?v=' + version : '';
   if (html.includes('assets/bakhi/bk-exam.css')) {
@@ -319,6 +344,30 @@ function ensureExam(file, html) {
   const depth = rel.split('/').length - 1;
   const prefix = depth === 0 ? '' : '../'.repeat(depth);
   const out = insertTag(html, `    <link rel="stylesheet" href="${prefix}assets/bakhi/bk-exam.css${bust}">`, 'link');
+  fs.writeFileSync(file, out);
+  return out;
+}
+
+/* Cặp nút Câu trước / Câu sau dùng chung (9.7.9): chỉ hiện sau khi trả lời và
+   nằm dưới lời giải (assets/bakhi/bk-exam-flow.js). Chỉ thêm thẻ CSS/JS, không
+   sửa nội dung; mô-đun tự bỏ qua trang dùng bk-quiz.js. */
+function ensureExamFlow(file, html) {
+  const rel = path.relative(ROOT, file).split(path.sep).join('/');
+  if (!EXAM_ROOTS.test(rel) || NON_EXAM.has(rel)) return html;
+  if (isExamIndex(rel)) return html;
+  const version = appVersion();
+  const bust = version ? '?v=' + version : '';
+  if (html.includes('assets/bakhi/bk-exam-flow.js')) {
+    const next = html
+      .replace(/(assets\/bakhi\/bk-exam-flow\.css)(\?v=[^"']*)?/g, '$1' + bust)
+      .replace(/(assets\/bakhi\/bk-exam-flow\.js)(\?v=[^"']*)?/g, '$1' + bust);
+    if (next !== html) fs.writeFileSync(file, next);
+    return next;
+  }
+  const depth = rel.split('/').length - 1;
+  const prefix = depth === 0 ? '' : '../'.repeat(depth);
+  let out = insertTag(html, `    <link rel="stylesheet" href="${prefix}assets/bakhi/bk-exam-flow.css${bust}">`, 'link');
+  out = insertTag(out, `<script src="${prefix}assets/bakhi/bk-exam-flow.js${bust}" defer></script>`, 'script');
   fs.writeFileSync(file, out);
   return out;
 }
@@ -372,6 +421,8 @@ function inject(file) {
   html = ensureUx(file, html);
   /* Trang làm bài: nạp sau cùng để CSS chung áp sau CSS riêng của trang. */
   html = ensureExam(file, html);
+  /* Bố cục chung cho cặp Câu trước / Câu sau (9.7.9). */
+  html = ensureExamFlow(file, html);
   if (SKIP.has(rel) || STANDALONE.has(rel)) return 'skip';
   if (html.includes('assets/bakhi/bk-core.js')) return 'already';
 

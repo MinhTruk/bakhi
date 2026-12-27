@@ -53,6 +53,14 @@
     var nextBtn = document.getElementById('nextBtn');
     if (!stage) return;
 
+    /* Bố cục chung (2026-12-27): cặp Câu trước / Câu sau chỉ hiện SAU khi trả
+       lời, nằm dưới lời giải. Thanh câu hỏi ở trên (tab phần + chip) dùng để
+       chuyển câu khi chưa trả lời. Vì vậy thanh nút cố định dưới màn hình ẩn đi;
+       hai nút gốc vẫn nằm trong tài liệu để phím ← → và trạng thái disabled
+       của syncChrome() tiếp tục chạy như cũ. */
+    var bottomNav = document.querySelector('.qz-nav');
+    if (bottomNav) bottomNav.hidden = true;
+
     /* ---------- trạng thái ---------- */
     var state = { pick: {}, tf: {}, text: {}, short: {}, guide: {}, answer: {}, order: null, opts: null };
     try {
@@ -285,6 +293,24 @@
           goTo(part, Number(chip.dataset.pos));
         });
       }
+    }
+
+    /* Hàng Câu trước / Câu sau đặt dưới lời giải, chỉ có khi câu đã trả lời. */
+    function navRow() {
+      var box = el('div', 'qz-solnav');
+      box.setAttribute('role', 'group');
+      box.setAttribute('aria-label', 'Điều hướng câu hỏi');
+      var prev = el('button', 'qz-btn qz-navbtn', '<span aria-hidden="true">←</span> Câu trước');
+      prev.type = 'button';
+      prev.disabled = part === 0 && pos === 0;
+      prev.addEventListener('click', goPrev);
+      var next = el('button', 'qz-btn qz-btn--primary qz-navbtn', 'Câu sau <span aria-hidden="true">→</span>');
+      next.type = 'button';
+      next.disabled = part === PARTS.length - 1 && pos === byPart[part].length - 1;
+      next.addEventListener('click', goNext);
+      box.appendChild(prev);
+      box.appendChild(next);
+      return box;
     }
 
     /* ---------- khối lời giải ---------- */
@@ -540,6 +566,10 @@
       else if (q.type === 'tf') renderTf(q, i, card);
       else if (q.type === 'short') renderShort(q, i, card);
       else renderEssay(q, i, card);
+
+      /* Tự luận không chấm tự động nên luôn đi tiếp được; các loại còn lại chỉ
+         hiện nút khi câu đã được trả lời. */
+      if (q.type === 'essay' || isDone(i)) card.appendChild(navRow());
 
       stage.appendChild(card);
       buildChips();

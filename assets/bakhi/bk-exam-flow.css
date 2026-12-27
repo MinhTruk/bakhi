@@ -1,0 +1,44 @@
+/* =========================================================================
+   Bá Khí — bk-exam-flow.css
+   Bố cục chung cho cặp nút “Câu trước / Câu sau” nằm dưới lời giải
+   (xem assets/bakhi/bk-exam-flow.js). Chỉ bố trí, không đổi màu thương hiệu.
+   ========================================================================= */
+
+.bk-flow-nav {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--bk-line, rgb(196 181 253 / .18));
+}
+
+.bk-flow-nav button,
+.bk-flow-nav a[role="button"] {
+    margin: 0;
+}
+
+/* Cặp nút đã được đưa xuống dưới lời giải thì khung cũ không còn nút: ẩn đi
+   để không còn một hàng trống. */
+.bk-flow-nobox {
+    display: none !important;
+}
+
+/* Chưa trả lời: cặp nút ẩn, người học chuyển câu bằng thanh câu hỏi ở trên. */
+.bk-flow-off {
+    display: none !important;
+}
+
+@media (max-width: 560px) {
+    .bk-flow-nav {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+    }
+
+    .bk-flow-nav > * {
+        width: 100%;
+        justify-content: center;
+    }
+}
