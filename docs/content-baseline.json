@@ -115,8 +115,8 @@
       }
     },
     "index.html": {
-      "hash": "1c4f985413230922af85e6c6cd86f702d1a6ec957ad68dd5ff54acfb9a83a4eb",
-      "bytes": 174769,
+      "hash": "a8daa0c12aee2e78f0e775763dae1c7deeb9b9ee3d18e2d95d7690f6bad305cb",
+      "bytes": 174768,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -2057,6 +2057,13 @@
         "ktck1/sinh/de-b.html (mới)",
         "ktck1/sinh/de-c.html (mới)",
         "ktck1/sinh/de-d.html (mới)"
+      ]
+    },
+    {
+      "at": "2026-12-28T14:36:13.639Z",
+      "reason": "Trang giao diện không chứa nội dung giáo dục: viết lại có chủ đích hoặc bổ sung vào baseline. Không có tệp môn/bài học nào thay đổi.",
+      "files": [
+        "index.html"
       ]
     }
   ]
