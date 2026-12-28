@@ -283,8 +283,8 @@
       }
     },
     "ktck1/sinh/indexsinh.html": {
-      "hash": "e039f10c90c288ee7e37730b1b7307012a3e2866675eccf0257074ab5e6df021",
-      "bytes": 7475,
+      "hash": "329e456503a0e04a1dd5b2d25664ce24e8c4301d52db1df64f177ca923341d77",
+      "bytes": 9584,
       "stats": {
         "correctAnswer": 0,
         "correctField": 0,
@@ -1989,6 +1989,75 @@
         "mcqBank": 0,
         "tfBank": 0
       }
+    },
+    "ktck1/sinh/de-a.html": {
+      "hash": "0132a34cdcd04c020ee8fd0683172cad8f3efd4dda1c04f0e40b1367924589e6",
+      "bytes": 7472,
+      "stats": {
+        "correctAnswer": 0,
+        "correctField": 0,
+        "explanation": 0,
+        "questionField": 0,
+        "optionsArray": 0,
+        "essayBank": 0,
+        "mcqBank": 0,
+        "tfBank": 0
+      }
+    },
+    "ktck1/sinh/de-b.html": {
+      "hash": "a886697fb9c5e1d6117d857e59c6bb982f12d50dfec3197ebad35a9691d4de36",
+      "bytes": 7472,
+      "stats": {
+        "correctAnswer": 0,
+        "correctField": 0,
+        "explanation": 0,
+        "questionField": 0,
+        "optionsArray": 0,
+        "essayBank": 0,
+        "mcqBank": 0,
+        "tfBank": 0
+      }
+    },
+    "ktck1/sinh/de-c.html": {
+      "hash": "3536468da758c0c2711ec99e9bfcfccdcb6c3b95cd8f602da26f6c19f9efc475",
+      "bytes": 7472,
+      "stats": {
+        "correctAnswer": 0,
+        "correctField": 0,
+        "explanation": 0,
+        "questionField": 0,
+        "optionsArray": 0,
+        "essayBank": 0,
+        "mcqBank": 0,
+        "tfBank": 0
+      }
+    },
+    "ktck1/sinh/de-d.html": {
+      "hash": "e98c6bee3ebb98ffad41d204c8dd5700b6751dc52cad960b990b8474e743ae7c",
+      "bytes": 7472,
+      "stats": {
+        "correctAnswer": 0,
+        "correctField": 0,
+        "explanation": 0,
+        "questionField": 0,
+        "optionsArray": 0,
+        "essayBank": 0,
+        "mcqBank": 0,
+        "tfBank": 0
+      }
     }
-  }
+  },
+  "notes": [
+    {
+      "at": "2026-12-28T14:03:18.772Z",
+      "reason": "Trang giao diện không chứa nội dung giáo dục: viết lại có chủ đích hoặc bổ sung vào baseline. Không có tệp môn/bài học nào thay đổi.",
+      "files": [
+        "ktck1/sinh/indexsinh.html",
+        "ktck1/sinh/de-a.html (mới)",
+        "ktck1/sinh/de-b.html (mới)",
+        "ktck1/sinh/de-c.html (mới)",
+        "ktck1/sinh/de-d.html (mới)"
+      ]
+    }
+  ]
 }

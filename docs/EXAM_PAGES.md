@@ -93,6 +93,7 @@ tệp này, không viết lại Fisher-Yates trong từng trang.
 | `kttx/ck1/tin/indextin.html` | Có | Có | Dùng `BKShuffle` (mới) |
 | `kttx/ck1/hoa/bai-5-de-1.html` | Có | Có | Dùng `BKShuffle`; ngân hàng nằm trong HTML |
 | `ktck1/anh/de-goc.html`, `de-a.html`, `de-b.html` | Có | Có | Dùng `bk-quiz.js` với `data.shuffle`; thứ tự lưu trong `localStorage` để giữ tiến độ |
+| `ktck1/sinh/de-a.html`, `de-b.html`, `de-c.html`, `de-d.html` | Có (nút **Xáo trộn**) | Có | Bốn đề Sinh 11 dùng `bk-quiz.js`; dữ liệu ở `de-*-questions.js`. Bấm **Xáo trộn** để xáo lại thứ tự câu và phương án, câu đã làm giữ nguyên |
 | `kttx/gk1/ly/lythuyet1-3`, `congthuc1-3`, `bai_thi_1-2` | Có | Có | Hàm `shuffleArray` cục bộ |
 | `kttx/gk1/su/su`, `su2-4` | Có | Có | Hàm cục bộ |
 | `kttx/gk1/gdqp/qp1-3` | Có | Có | Hàm cục bộ |
