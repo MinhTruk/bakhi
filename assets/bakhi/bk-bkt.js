@@ -256,6 +256,56 @@
         }, 2000);
     }
 
+    /* ---- Nạp trước trang đích (hover/focus/chạm) — chuyển trang nhanh hơn ---- */
+    var PF = { seen: Object.create(null), count: 0, timer: 0, limit: 40 };
+
+    /* Tôn trọng tiết kiệm dữ liệu và mạng chậm: không tải trước. */
+    function prefetchOk() {
+        try {
+            var c = global.navigator && global.navigator.connection;
+            if (c && (c.saveData || /^(slow-2g|2g)$/.test(c.effectiveType || ''))) return false;
+        } catch (e) { }
+        return !(global.matchMedia && global.matchMedia('(prefers-reduced-data: reduce)').matches);
+    }
+
+    /* Cùng điều kiện với onClick: chỉ trang HTML cùng nguồn, không mở tab mới. */
+    function prefetchTarget(a) {
+        if (!a || !a.href) return null;
+        if (a.target === '_blank' || a.hasAttribute('download') || a.hasAttribute('data-bk-no-vt')) return null;
+        var raw = a.getAttribute('href') || '';
+        if (!raw || raw.charAt(0) === '#') return null;
+        if (/^(mailto:|tel:|javascript:)/i.test(raw)) return null;
+        var u;
+        try { u = new global.URL(a.href, global.location.href); } catch (e) { return null; }
+        if (u.origin !== global.location.origin) return null;
+        if (u.pathname === global.location.pathname && u.search === global.location.search) return null;
+        /* Bỏ tệp tĩnh (.mp3, .png…): chỉ nạp trước trang HTML. */
+        var last = u.pathname.lastIndexOf('/');
+        if (u.pathname.indexOf('.', last) > last && !/\.html?$/i.test(u.pathname)) return null;
+        return u.href;
+    }
+
+    function prefetchNow(url) {
+        if (!url || PF.seen[url] || PF.count >= PF.limit) return;
+        PF.seen[url] = 1;
+        PF.count++;
+        var l = el('link');
+        l.rel = 'prefetch';
+        l.as = 'document';
+        l.href = url;
+        (D.head || html).appendChild(l);
+    }
+
+    function schedulePrefetch(e) {
+        if (S.busy || !prefetchOk()) return;
+        var t = e.target;
+        var a = t && t.closest ? t.closest('a[href]') : null;
+        var url = prefetchTarget(a);
+        if (!url) return;
+        global.clearTimeout(PF.timer);
+        PF.timer = global.setTimeout(function () { prefetchNow(url); }, 60);
+    }
+
     function onClick(e) {
         if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
         var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
@@ -310,6 +360,9 @@
     } catch (e) { }
 
     D.addEventListener('click', onClick, true);
+    D.addEventListener('pointerover', schedulePrefetch, { passive: true });
+    D.addEventListener('pointerdown', schedulePrefetch, { passive: true });
+    D.addEventListener('focusin', schedulePrefetch, { passive: true });
 
     global.addEventListener('pageshow', function (e) {
         if (e.persisted) {

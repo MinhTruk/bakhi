@@ -2,6 +2,29 @@
 
 Mọi thay đổi đáng chú ý của Bá Khí. Định dạng dựa trên Keep a Changelog.
 
+## [9.7.10] — 2026-12-29
+
+**v9.7.10 — Trang mở nhanh hơn: hiện nội dung sớm và nạp trước trang sắp mở.**
+Không đổi API Supabase, schema, dữ liệu học sinh hay nội dung giáo dục.
+
+### Cải tiến
+
+- **Không giữ trang ẩn khi chờ máy chủ:** trang chủ bỏ lớp phủ khởi động sau tối đa
+  0,7 giây (`bk-cloud.js`) thay vì chờ xong lượt gọi Supabase. Màn hình nhận diện
+  vẫn mở sau đó nếu chưa gắn hồ sơ. Hạn an toàn trong `index.html` giảm từ 5 giây
+  xuống 1,5 giây.
+- **Nạp trước trang đích:** `bk-bkt.js` (có trên mọi trang) thêm thẻ
+  `<link rel="prefetch">` cho liên kết nội bộ khi người học trỏ chuột, chạm hoặc
+  chuyển tiêu điểm sang liên kết. Trang kế tiếp thường đã nằm trong bộ nhớ đệm nên
+  chuyển trang nhanh hơn. Bỏ qua khi bật Tiết kiệm dữ liệu, mạng 2G, hoặc
+  `prefers-reduced-data`; tối đa 40 trang mỗi lượt xem.
+
+### Kiểm thử
+
+- `node --check assets/bakhi/bk-bkt.js` và `bk-cloud.js`.
+- `node tools/content-integrity.js verify` — OK, không có nội dung giáo dục nào đổi.
+- `node tools/qa/version-audit.js`, `node tools/normalize-html.js --check`.
+
 ## [9.7.9] — 2026-12-27
 
 **v9.7.9 — Một bố cục chung cho cặp nút Câu trước / Câu sau ở mọi câu hỏi.**

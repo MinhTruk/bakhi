@@ -2834,6 +2834,9 @@
         buildBell();
         mountSyncIndicator();
         mountHeaderFit();
+        /* Mạng chậm không được giữ nội dung ẩn: sau 0,7 giây trang vẫn hiện.
+           Màn hình nhận diện mở sau đó nếu chưa gắn hồ sơ. */
+        global.setTimeout(unlockBoot, 700);
         ensureReady().then(function () {
             setSyncState('pending', 'Đang kết nối…');
             return api(CFG.functions.bindSession, {});
