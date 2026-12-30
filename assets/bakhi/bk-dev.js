@@ -1812,6 +1812,7 @@
         /* Cập nhật theo sự kiện thay vì polling mỗi giây; tự gỡ khi rời tab. */
         var unsub = (typeof M.on === 'function') ? M.on(function () { renderStatus(); }) : null;
         var watch = setInterval(function () {
+            if (D.hidden) return;
             if (D.body.contains(pane)) return;
             clearInterval(watch);
             if (unsub) unsub();

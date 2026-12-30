@@ -1135,7 +1135,9 @@
             }, 120000);
         }
         if (!S.greetPoll && !isJsdom && D.getElementById('bkGreeting')) {
-            S.greetPoll = setInterval(paintGreeting, 60000);
+            S.greetPoll = setInterval(function () {
+                if (!D.hidden) paintGreeting();
+            }, 60000);
         }
         global.addEventListener('focus', function () { loadMaintenance(); });
         global.addEventListener('bk:settings-changed', function () { loadMaintenance(true); });

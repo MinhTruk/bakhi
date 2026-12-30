@@ -15,7 +15,7 @@
     if (!D || global.BKDashboardLoaded) return;
     global.BKDashboardLoaded = true;
 
-    var APP_VERSION = '9.7.10';
+    var APP_VERSION = '9.7.11';
 
     var TYPES = [['general', 'Chung'], ['announcement', 'Thông báo'], ['update', 'Cập nhật'],
         ['important', 'Quan trọng'], ['maintenance', 'Bảo trì']];
@@ -1446,6 +1446,7 @@
     function startReportRefresh(statsGrid) {
         stopReportRefresh();
         reportTimer = global.setInterval(function () {
+            if (D.hidden) return;
             if (S.tab !== 'reports' || !S.root || S.root.hidden) return stopReportRefresh();
             if (S.reports.activeId) return;
             loadReportStats(statsGrid);

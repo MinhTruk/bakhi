@@ -2,6 +2,27 @@
 
 Mọi thay đổi đáng chú ý của Bá Khí. Định dạng dựa trên Keep a Changelog.
 
+## [9.7.11] — 2026-12-30
+
+**v9.7.11 — Giảm CPU khi tab ẩn và bỏ chặn tải ở trang chủ.**
+Không đổi giao diện, nội dung giáo dục hay API Supabase.
+
+### Cải tiến
+
+- **Tạm dừng việc định kỳ khi tab ẩn:** ba bộ đếm giờ trong `bk-shell.js`
+  (lời chào), `bk-devboard.js` (làm mới tab báo cáo) và `bk-dev.js` (dọn tab Music)
+  kiểm `document.hidden` trước khi chạy. Các bộ đếm khác (`bk-cloud.js`,
+  `bk-observability.js`, `bk-rebirth.js`, `bk-shell.js` bảo trì) đã có sẵn bước kiểm.
+- **Bỏ chặn tải ở trang chủ:** thẻ `bakhi-v4.js` (167 KB) thêm `defer`, không còn
+  chặn trình duyệt đọc tiếp trang. Các thẻ script dùng chung khác đã có `defer`.
+  `bk-theme-boot.js`, `bk-bkt.js` và `bk-admin-theme.js` giữ đồng bộ vì phải chạy
+  trước khi vẽ trang.
+
+### Kiểm thử
+
+- `node --check` cho `bk-shell.js`, `bk-devboard.js`, `bk-dev.js`.
+- `node tools/content-integrity.js verify` — OK.
+
 ## [9.7.10] — 2026-12-29
 
 **v9.7.10 — Trang mở nhanh hơn: hiện nội dung sớm và nạp trước trang sắp mở.**
