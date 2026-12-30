@@ -69,6 +69,17 @@
         return { value: current + v, velocity: v };
     }
 
+    /* Tab ẩn: dừng animation CSS để đỡ CPU/GPU; hiện lại thì các hiệu ứng chạy tiếp. */
+    function bindHiddenPause() {
+        var doc = global.document;
+        if (!doc || !doc.documentElement || !doc.addEventListener) return;
+        var root = doc.documentElement;
+        function apply() { root.classList.toggle('bk-tab-hidden', !!doc.hidden); }
+        doc.addEventListener('visibilitychange', apply);
+        apply();
+    }
+    bindHiddenPause();
+
     global.BKMotion = {
         __ready: true,
         DUR: DUR,

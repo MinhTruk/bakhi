@@ -2703,3 +2703,10 @@ body.bk-rebirth main.soon .home:focus-visible {
     outline: 2px solid var(--rb-accent);
     outline-offset: 3px;
 }
+
+/* Tab ẩn: bk-motion.js gắn class này để dừng animation trang trí, không đổi hiệu ứng khi đang xem. */
+html.bk-tab-hidden *,
+html.bk-tab-hidden *::before,
+html.bk-tab-hidden *::after {
+    animation-play-state: paused !important;
+}

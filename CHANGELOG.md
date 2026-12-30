@@ -2,6 +2,28 @@
 
 Mọi thay đổi đáng chú ý của Bá Khí. Định dạng dựa trên Keep a Changelog.
 
+## [9.7.12] — 2026-12-30
+
+**v9.7.12 — Giảm CPU/GPU khi tab ẩn và bớt việc chính cho luồng cuộn.**
+Không đổi giao diện, nội dung giáo dục hay API Supabase.
+
+### Cải tiến
+
+- **Dừng animation CSS khi tab ẩn:** `bk-motion.js` gắn class `bk-tab-hidden` lên
+  `<html>` khi `document.hidden`; `bk-rebirth.css` dừng mọi animation trang trí
+  (tuyết, bí ngô, đèn lồng, con trỏ…) bằng `animation-play-state: paused`. Khi mở
+  lại tab, hiệu ứng chạy tiếp như cũ.
+- **Listener cuộn thụ động:** `bk-cloud.js`, `bk-notify.js`, `bk-shell.js`,
+  `bk-ai-tutor.js`, `bk-chat.js` đánh dấu `passive` cho sự kiện `scroll`/
+  `resize`. Trình duyệt không phải chờ mã xử lý để cuộn.
+- **Bớt gợi ý GPU thừa:** bỏ `top` khỏi `will-change` của hạt tuyết ở đầu trang
+  (`bk-themes.css`).
+
+### Kiểm thử
+
+- `node --check` cho các tệp JS đã sửa.
+- `node tools/content-integrity.js verify` — OK.
+
 ## [9.7.11] — 2026-12-30
 
 **v9.7.11 — Giảm CPU khi tab ẩn và bỏ chặn tải ở trang chủ.**

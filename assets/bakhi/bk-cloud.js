@@ -1675,7 +1675,7 @@
         }
 
         global.addEventListener('resize', placePanel);
-        global.addEventListener('scroll', placePanel, true);
+        global.addEventListener('scroll', placePanel, { capture: true, passive: true });
     }
 
     function placePanel() {

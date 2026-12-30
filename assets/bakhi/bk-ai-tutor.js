@@ -1627,8 +1627,8 @@
     }
 
     if (global.visualViewport) {
-        global.visualViewport.addEventListener('resize', fitViewport);
-        global.visualViewport.addEventListener('scroll', fitViewport);
+        global.visualViewport.addEventListener('resize', fitViewport, { passive: true });
+        global.visualViewport.addEventListener('scroll', fitViewport, { passive: true });
     }
 
     /* Người dùng đã ẩn nút "Hỏi AI" trên thiết bị này (8.5.3). Nút chỉ là lối tắt;
@@ -1702,7 +1702,7 @@
        Công khai
        ------------------------------------------------------------------ */
     var API = {
-        version: '9.7.11',
+        version: '9.7.12',
         MODES: MODE_FALLBACK,
 
         /* Gắn giao diện đầy đủ vào một phần tử (trang /ai-tutor/). */

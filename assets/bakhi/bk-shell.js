@@ -689,7 +689,7 @@
         global.addEventListener('resize', placeMenu);
         /* Cuộn trang (bên ngoài menu) thì đóng hẳn menu; cuộn bên trong menu
            vẫn giữ menu mở để đọc hết danh sách. */
-        global.addEventListener('scroll', onScrollHide, true);
+        global.addEventListener('scroll', onScrollHide, { capture: true, passive: true });
     }
 
     function closeMenu() {

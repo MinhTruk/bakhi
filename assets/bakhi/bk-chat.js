@@ -390,8 +390,8 @@
         };
         S.vvSchedule = schedule;
         if (global.visualViewport) {
-            global.visualViewport.addEventListener('resize', schedule);
-            global.visualViewport.addEventListener('scroll', schedule);
+            global.visualViewport.addEventListener('resize', schedule, { passive: true });
+            global.visualViewport.addEventListener('scroll', schedule, { passive: true });
         }
         global.addEventListener('resize', schedule);
         global.addEventListener('orientationchange', schedule);

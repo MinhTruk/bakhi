@@ -332,7 +332,7 @@
             if (panelOpen) placePanel();
         };
         global.addEventListener('resize', move);
-        global.addEventListener('scroll', move, true);
+        global.addEventListener('scroll', move, { capture: true, passive: true });
     }
 
     function paint() {

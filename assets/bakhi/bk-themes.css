@@ -430,7 +430,7 @@ html[data-bk-theme] #bkThemeOverlay { opacity: 1; }
     animation-name: bkthSnowHead;
     animation-timing-function: linear;
     animation-iteration-count: infinite;
-    will-change: top, transform;
+    will-change: transform;
 }
 html.light .bkth-head-snow .bkth-flake { background: #ffffff; opacity: .9; }
 @keyframes bkthSnowHead {
