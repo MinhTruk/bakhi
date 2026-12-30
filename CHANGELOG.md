@@ -2,6 +2,29 @@
 
 Mọi thay đổi đáng chú ý của Bá Khí. Định dạng dựa trên Keep a Changelog.
 
+## [9.8.1] — 2026-12-30
+
+**v9.8.1 — Rà lại trang Founder/Quản trị cho đúng đen-trắng và gọn bố cục.**
+
+### Sửa lỗi
+
+- **Bỏ hết màu còn sót ở trang đăng nhập:** tắt nền gradient và lưới của body,
+  đổi nhãn, dấu chấm, nút đổi giao diện, nút hiện mã, ghi chú, ô thông báo và
+  thông báo nổi sang đen-trắng; thanh trên cùng dùng nhãn vuông không bo góc.
+  Chế độ sáng đảo đúng màu chữ thanh trên cùng; màn hình hẹp có lề hai bên.
+- **Ô nhập Founder/Administrator Code:** trả lại padding trái/phải để icon chìa
+  khoá không đè lên chữ và nút con mắt không đè lên nội dung.
+- **Khung xem trước badge:** nạp `bk-profile.js` cho hai trang để khung avatar
+  và tên khung hiển thị đúng trong hộp thông tin badge.
+
+### Giao diện
+
+- **Thanh điều hướng trên cùng:** chia hai hàng (thương hiệu + nút tiện ích ở
+  hàng trên, toàn bộ tab tự xuống dòng ở hàng dưới) — không cắt mất tab, không
+  còn thanh cuộn ngang. Màn hình dưới 960px vẫn là ngăn kéo dọc.
+- **Màn hình hẹp:** danh sách trong dashboard về một cột, không còn thẻ bị bóp
+  nửa chiều ngang; thêm lớp phủ tối phía sau ngăn kéo điều hướng.
+
 ## [9.8.0] — 2026-12-30
 
 **v9.8.0 — Xáo trộn kéo thả, Founder/Quản trị đơn sắc, animation nhẹ hơn.**

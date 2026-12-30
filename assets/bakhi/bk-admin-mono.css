@@ -73,6 +73,8 @@ html.light .bkc-dash[data-bk-scope="founder"] {
 
 /* --------------------- Bố cục: nav ngang trên cùng ---------------------- */
 .bkc-dash .bkc-shell { flex-direction: column; }
+/* Hai hàng gọn: hàng 1 là thương hiệu + nút tiện ích, hàng 2 là toàn bộ tab
+   (tự xuống dòng, không cắt mất tab nào và không có thanh cuộn ngang). */
 .bkc-dash .bkc-side {
     --side-text: var(--mono-fg);
     --side-muted: var(--mono-fg);
@@ -85,11 +87,11 @@ html.light .bkc-dash[data-bk-scope="founder"] {
     flex: 0 0 auto;
     width: 100%;
     flex-direction: row;
+    flex-wrap: wrap;
     align-items: center;
-    gap: .45rem;
-    padding: .42rem .75rem;
-    overflow-x: auto;
-    overflow-y: hidden;
+    gap: .3rem .5rem;
+    padding: .42rem .8rem .5rem;
+    overflow: visible;
     border-right: 0;
     border-bottom: 1px solid var(--mono-line-strong);
     background: var(--mono-bg) !important;
@@ -97,9 +99,9 @@ html.light .bkc-dash[data-bk-scope="founder"] {
     color: var(--mono-fg) !important;
     box-shadow: none !important;
     transform: none !important;
-    scrollbar-width: thin;
 }
 .bkc-dash .bkc-brand {
+    order: 1;
     flex: 0 0 auto;
     gap: .5rem;
     padding: 0 .7rem 0 0;
@@ -119,22 +121,23 @@ html.light .bkc-dash[data-bk-scope="founder"] {
 .bkc-dash .bkc-side-close { display: none !important; }
 
 .bkc-dash .bkc-nav {
-    flex: 1 1 auto;
+    order: 3;
+    flex: 1 1 100%;
     min-width: 0;
     flex-direction: row;
+    flex-wrap: wrap;
     align-items: center;
-    gap: .1rem;
-    overflow-x: auto;
-    overflow-y: hidden;
-    scrollbar-width: thin;
+    gap: .22rem .1rem;
+    overflow: visible;
 }
 .bkc-dash .bkc-nav-group {
     flex: 0 0 auto;
     flex-direction: row;
+    flex-wrap: wrap;
     align-items: center;
-    gap: .1rem;
-    padding-right: .45rem;
-    margin-right: .25rem;
+    gap: .15rem .1rem;
+    padding-right: .5rem;
+    margin-right: .3rem;
     border-right: 1px solid var(--mono-line);
 }
 .bkc-dash .bkc-nav-group:last-child { border-right: 0; padding-right: 0; margin-right: 0; }
@@ -144,14 +147,14 @@ html.light .bkc-dash[data-bk-scope="founder"] {
     width: auto;
     flex: 0 0 auto;
     white-space: nowrap;
-    gap: .4rem;
-    padding: .4rem .58rem;
+    gap: .34rem;
+    padding: .3rem .5rem;
     border: 1px solid transparent;
     border-radius: 0;
     background: transparent !important;
     color: var(--mono-fg) !important;
     opacity: .74;
-    font-size: .72rem;
+    font-size: .7rem;
     transition: background .12s var(--mono-ease), opacity .12s var(--mono-ease), color .12s var(--mono-ease);
 }
 .bkc-dash .bkc-tab:hover { background: var(--mono-hover) !important; opacity: 1; }
@@ -174,6 +177,7 @@ html.light .bkc-dash[data-bk-scope="founder"] {
 }
 
 .bkc-dash .bkc-side-foot {
+    order: 2;
     flex: 0 0 auto;
     flex-direction: row;
     align-items: center;
@@ -181,6 +185,7 @@ html.light .bkc-dash[data-bk-scope="founder"] {
     margin-top: 0;
     margin-left: auto;
     padding-top: 0;
+    border-top: 0 !important;
 }
 .bkc-dash .bkc-side-btn {
     width: auto;
@@ -489,6 +494,8 @@ html.light .bkc-dash .bkc-dash-head {
 .bkf-info-preview .bkf-art.is-big { width: 96px; height: 96px; font-size: 40px; }
 .bkf-info-preview .bkf-art svg,
 .bkf-info-preview img { max-width: 96px; max-height: 96px; filter: grayscale(1); }
+.bkf-info-frame svg,
+.bkf-info-frame img { filter: grayscale(1); }
 .bkf-info-frame {
     position: relative;
     width: 84px;
@@ -548,6 +555,7 @@ html body.bkadm .bk-modal .bkf-info-text p { color: #fff; opacity: .86; }
         z-index: 60;
         width: min(18rem, 86vw);
         flex-direction: column;
+        flex-wrap: nowrap;
         align-items: stretch;
         gap: .35rem;
         padding: 1rem .85rem;
@@ -559,6 +567,20 @@ html body.bkadm .bk-modal .bkf-info-text p { color: #fff; opacity: .86; }
         transition: transform .18s var(--mono-ease);
     }
     .bkc-dash.is-nav-open .bkc-side { transform: none !important; }
+    .bkc-dash .bkc-brand,
+    .bkc-dash .bkc-nav,
+    .bkc-dash .bkc-side-foot { order: 0; }
+    .bkc-dash .bkc-nav { flex: 0 0 auto; }
+    .bkc-dash.is-nav-open .bkc-nav-scrim {
+        display: block !important;
+        position: fixed;
+        inset: 0;
+        z-index: 55;
+        background: rgba(0, 0, 0, .78) !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+    }
+    html.light .bkc-dash.is-nav-open .bkc-nav-scrim { background: rgba(0, 0, 0, .45) !important; }
     .bkc-dash .bkc-side-close {
         display: inline-flex !important;
         align-items: center;
@@ -598,6 +620,18 @@ html body.bkadm .bk-modal .bkf-info-text p { color: #fff; opacity: .86; }
         opacity: .55;
     }
     .bkc-dash .bkc-tab { width: 100%; gap: .6rem; padding: .58rem .65rem; font-size: .78rem; }
+    .bkc-dash .bkc-dash-body { overflow-x: hidden; }
+    .bkc-dash .vc-cols,
+    .bkc-dash .vc-cols-exec,
+    .bkc-dash .bkc-split,
+    .bkc-dash .bkc-grid,
+    .bkc-dash .bkc-cards { grid-template-columns: minmax(0, 1fr) !important; }
+    .bkc-dash .vc-col-side { display: flex !important; flex-direction: column; align-items: stretch !important; }
+    .bkc-dash .vc-col-side > * { width: 100%; align-self: stretch; }
+    .bkc-dash .vc-kpis,
+    .bkc-dash .vc-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+    .bkc-dash .bkc-table-wrap,
+    .bkc-dash .bkc-table-scroll { overflow-x: auto; }
     .bkc-dash .bkc-side-foot {
         flex-direction: column;
         align-items: stretch;
@@ -611,6 +645,78 @@ html body.bkadm .bk-modal .bkf-info-text p { color: #fff; opacity: .86; }
 @media (prefers-reduced-motion: reduce) {
     .bkc-dash .bkc-side { transition: none !important; }
 }
+
+/* ---------------- Nền phẳng, thông báo và chi tiết đơn sắc ---------------- */
+/* Tắt lớp nền gradient/lưới của body; trang chỉ còn một màu nền. */
+html body.bkadm::before,
+html body.bkadm::after { content: none !important; display: none !important; background: none !important; }
+html body.bkadm #bkThemeFx,
+html body.bkadm #bkWallpaper,
+html body.bkadm .bk-theme-fx { display: none !important; }
+html.light body.bkadm,
+html.light body.bk-rebirth.bkadm { background: #fff !important; color: #000 !important; }
+
+/* Thanh trên cùng: nhãn vuông, không bóng kính, chỉ đen trắng. */
+html body.bkadm .bk-chrome,
+html body.bkadm .bk-rb-adminbar {
+    background: #000 !important;
+    background-image: none !important;
+    color: #fff !important;
+    border-bottom: 1px solid rgba(255, 255, 255, .45) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    box-shadow: none !important;
+}
+html body.bkadm .bk-rb-adminbar .bk-rb-admin-label {
+    background: transparent !important;
+    color: #fff !important;
+    border: 1px solid #fff !important;
+    border-radius: 0 !important;
+    text-transform: uppercase;
+}
+html body.bkadm .bk-rb-adminbar a,
+html body.bkadm .bk-rb-adminbar .bk-crumbs a,
+html body.bkadm .bk-rb-adminbar .bk-crumbs [aria-current="page"],
+html body.bkadm .bk-rb-adminbar .bk-chrome-title { color: #fff !important; }
+html body.bkadm .bk-rb-adminbar .bk-crumbs .sep { color: rgba(255, 255, 255, .6) !important; }
+html body.bkadm .bk-chrome-btn {
+    color: #fff !important;
+    border-radius: 0 !important;
+    border-color: rgba(255, 255, 255, .4) !important;
+    background: transparent !important;
+}
+html body.bkadm .bk-chrome-btn:hover { background: rgba(255, 255, 255, .14) !important; }
+/* Chế độ sáng: chữ thanh trên cùng chuyển sang đen để không mất trên nền trắng. */
+html.light body.bkadm .bk-chrome,
+html.light body.bkadm .bk-rb-adminbar {
+    background: #fff !important;
+    color: #000 !important;
+    border-bottom-color: rgba(0, 0, 0, .45) !important;
+}
+html.light body.bkadm .bk-rb-adminbar .bk-rb-admin-label { color: #000 !important; border-color: #000 !important; }
+html.light body.bkadm .bk-rb-adminbar a,
+html.light body.bkadm .bk-rb-adminbar .bk-crumbs a,
+html.light body.bkadm .bk-rb-adminbar .bk-crumbs [aria-current="page"],
+html.light body.bkadm .bk-rb-adminbar .bk-chrome-title { color: #000 !important; }
+html.light body.bkadm .bk-rb-adminbar .bk-crumbs .sep { color: rgba(0, 0, 0, .6) !important; }
+html.light body.bkadm .bk-chrome-btn { color: #000 !important; border-color: rgba(0, 0, 0, .4) !important; }
+html.light body.bkadm .bk-chrome-btn:hover { background: rgba(0, 0, 0, .08) !important; }
+
+/* Thông báo góc màn hình: nền đen, viền trắng, không màu. */
+html body.bkadm .bk-toast,
+html body.bkadm .bk-toast * {
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+html body.bkadm .bk-toast {
+    background: #000 !important;
+    color: #fff !important;
+    border: 1px solid #fff !important;
+    box-shadow: none !important;
+    filter: grayscale(1);
+}
+html body.bkadm .bk-toast i,
+html body.bkadm .bk-toast svg { color: #fff !important; }
 
 /* ============================ TRANG ĐĂNG NHẬP =========================== */
 /* founder/index.html và admin/index.html trước khi vào dashboard: cùng
@@ -734,6 +840,71 @@ html body.bk-rebirth .bkadm-panel {
     box-shadow: none !important;
 }
 html body.bkadm .bkadm-reveal { animation: none !important; opacity: 1 !important; }
+
+/* Chi tiết thẻ đăng nhập: bỏ màu hồng còn sót, ô nhập đủ chỗ cho icon. */
+html body.bkadm .bkadm-eyebrow {
+    background: transparent !important;
+    color: var(--rb-text) !important;
+    border: 1px solid var(--rb-line-strong) !important;
+    border-radius: 0 !important;
+    letter-spacing: .1em;
+}
+html body.bkadm .bkadm-eyebrow .dot,
+html body.bkadm .bkadm-statusline .dot {
+    background: var(--rb-text) !important;
+    box-shadow: none !important;
+}
+html body.bkadm .bkadm-brand { color: var(--rb-text) !important; opacity: .8; }
+html body.bkadm .bkadm-theme-btn {
+    background: transparent !important;
+    border: 1px solid var(--rb-line-strong) !important;
+    border-radius: 0 !important;
+    color: var(--rb-text) !important;
+    box-shadow: none !important;
+}
+html body.bkadm .bkadm-theme-btn:hover { background: var(--rb-hover) !important; transform: none !important; }
+html body.bkadm .bkadm-theme-btn:active { transform: none !important; }
+html body.bkadm .bkadm-inputwrap > i { color: var(--rb-text) !important; opacity: .7; }
+html body.bkadm .bkadm-inputwrap:focus-within > i { color: var(--rb-text) !important; opacity: 1; }
+html body.bk-rebirth .bkadm-input,
+html body.bkadm .bkadm-input {
+    padding: .82rem 3rem .82rem 2.55rem !important;
+    transition: none !important;
+}
+html body.bkadm .bkadm-input:focus {
+    border-color: var(--rb-text) !important;
+    box-shadow: none !important;
+}
+html body.bkadm .bkadm-reveal {
+    color: var(--rb-text) !important;
+    border-radius: 0 !important;
+    opacity: .8;
+}
+html body.bkadm .bkadm-reveal:hover { background: var(--rb-hover) !important; color: var(--rb-text) !important; opacity: 1; }
+html body.bkadm .bkadm-label .opt { color: var(--rb-text) !important; opacity: .55; }
+html body.bkadm .bkadm-caps { color: var(--rb-text) !important; }
+html body.bkadm .bkadm-msg,
+html body.bkadm .bkadm-msg.is-error,
+html body.bkadm .bkadm-msg.is-warn,
+html body.bkadm .bkadm-msg.is-ok { color: var(--rb-text) !important; }
+html body.bkadm .bkadm-note {
+    background: transparent !important;
+    border: 1px solid var(--rb-line) !important;
+    border-radius: 0 !important;
+    color: var(--rb-text) !important;
+    opacity: .82;
+}
+html body.bkadm .bkadm-note i { color: var(--rb-text) !important; }
+html body.bkadm .bkadm-foot { border-top-color: var(--rb-line) !important; }
+html body.bkadm .bkadm-statusline { color: var(--rb-text) !important; opacity: .78; }
+html body.bkadm .bkadm-card strong { color: var(--rb-text) !important; }
+html body.bkadm .bkadm-btn:hover { opacity: .86; }
+html body.bkadm .bkadm-btn:active { transform: none !important; }
+html body.bkadm .bkadm-btn[disabled] { opacity: .5; }
+html body.bkadm .bkadm-card a { color: var(--rb-text) !important; }
+html body.bkadm .bkadm-card a:hover { opacity: .72; }
+html body.bkadm .bkadm-card .bkadm-foot a { text-decoration: none; }
+html body.bkadm .bkadm-card .bkadm-foot a:hover { text-decoration: underline; }
 /* Chỉ còn hai màu trên trang: ảnh/icon màu cũng thành xám. */
 html body.bkadm .bkadm-card svg,
 html body.bkadm .bkadm-card img,
@@ -756,6 +927,10 @@ html body.bkadm .bkmusic-btn {
     border: 1px solid var(--rb-line-strong) !important;
     border-radius: 0 !important;
     box-shadow: none !important;
+}
+@media (max-width: 640px) {
+    html body.bkadm { padding-left: 12px !important; padding-right: 12px !important; }
+    html body.bkadm .bkadm-card { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
     html body.bkadm *,
