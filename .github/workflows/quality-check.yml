@@ -151,6 +151,20 @@ jobs:
             echo "::endgroup::"
           done
 
+      # Các cổng QA tĩnh/bổ sung còn lại: ma trận KTCK1, giới thiệu, giao diện theo mùa,
+      # Founder 8.5.6, Tin 11, toàn bộ AI Tutor, sức khoẻ gamification, tương phản rebirth.
+      - name: QA bổ sung
+        run: |
+          set -euo pipefail
+          for t in ck1-spec about-smoke themes-smoke v856-founder tin11-quiz \
+                   ai-tutor-model-routing ai-tutor-api-security ai-tutor-smoke \
+                   ai-tutor-rendering-security ai-tutor-provider-adapter ai-tutor-fallback \
+                   gamification-health rebirth-contrast; do
+            echo "::group::$t"
+            node "tools/qa/$t.js"
+            echo "::endgroup::"
+          done
+
       - name: Tổng hợp
         if: always()
         run: |

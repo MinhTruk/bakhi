@@ -116,7 +116,8 @@ for (const [page, key, dataFile, subject] of PAGES) {
   ok(data.topics.length === 7, 'có 7 bài trong phân bổ');
   ok(doc.body.textContent.includes('Đề mẫu ôn tập'), 'có mục Đề mẫu ôn tập');
   const mock = Array.from(doc.querySelectorAll('.bks-gate')).find((g) => g.textContent.includes('Đề mẫu ôn tập'));
-  ok(!!mock && !!mock.querySelector('button[disabled]'), 'đề mẫu chưa có nội dung thì bị khoá');
+  const mockLink = mock && mock.querySelector('a.bks-btn[href="de-mau/de-mau.html"]');
+  ok(!!mock && !!mockLink && !mock.querySelector('button[disabled]'), 'đề mẫu đã phát hành có lối mở');
   ok(topicRows.length >= 7, 'bảng hiển thị đủ dòng');
 }
 
