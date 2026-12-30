@@ -100,10 +100,11 @@ html.light .bkrep-inline {
     font: 700 .62rem/18px system-ui, sans-serif;
     text-align: center;
 }
-.bkrep-fab.has-unread { animation: bkrep-pulse 2.4s ease-in-out infinite; }
+/* Chỉ opacity để chạy trên GPU, không repaint box-shadow mỗi khung hình. */
+.bkrep-fab.has-unread { animation: bkrep-pulse 2s ease-in-out infinite; }
 @keyframes bkrep-pulse {
-    0%, 100% { box-shadow: 0 10px 28px rgba(12, 14, 30, .38); }
-    50% { box-shadow: 0 10px 34px rgb(196 181 253 / .55); }
+    0%, 100% { opacity: 1; }
+    50% { opacity: .72; }
 }
 @media (max-width: 640px) {
     .bkrep-fab { right: 12px; bottom: 116px; padding: .55rem .8rem; }

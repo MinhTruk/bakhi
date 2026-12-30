@@ -84,9 +84,9 @@
     var byPart = PARTS.map(function () { return []; });
     QUESTIONS.forEach(function (q, i) { (byPart[q.part] || byPart[0]).push(i); });
 
-    /* Xáo trộn chỉ khi data.shuffle bật (đề Tiếng Anh). Thứ tự lưu lại trong
-       localStorage nên không đổi khi render, khi chọn đáp án hay khi đổi tab.
-       Lượt mới (xóa localStorage) mới sinh thứ tự khác. */
+    /* Xáo trộn: mọi hoán vị là mảng perm[viTriMoi] = viTriCu. Giữ thứ tự đã lưu
+       trong localStorage để tải lại trang không nhảy câu; dữ liệu gốc không bị
+       sửa vì mỗi lần tải trang nhận bản sao câu hỏi mới. */
     function sameSet(a, b) {
       if (!Array.isArray(a) || a.length !== b.length) return false;
       var x = a.slice().sort().join(',');
@@ -99,6 +99,23 @@
       for (var k = 0; k < n; k++) r.push(k);
       return r;
     }
+
+    function validPerm(perm, n) {
+      if (!Array.isArray(perm) || perm.length !== n) return false;
+      var seen = {};
+      for (var k = 0; k < n; k++) {
+        var v = perm[k];
+        if (typeof v !== 'number' || v < 0 || v >= n || seen[v]) return false;
+        seen[v] = 1;
+      }
+      return true;
+    }
+
+    function applyPerm(list, perm) {
+      return perm.map(function (k) { return list[k]; });
+    }
+
+    var orders = state.opts || {};
 
     if (data.shuffle && window.BKShuffle) {
       var orderOk = Array.isArray(state.order) && state.order.length === PARTS.length;
@@ -113,21 +130,18 @@
         save();
       }
 
-      var orders = state.opts || {};
       var fresh = false;
       QUESTIONS.forEach(function (q, i) {
-        if (!q.options) return;
+        if (!Array.isArray(q.options) || q.options.length < 2) return;
         var n = q.options.length;
         var perm = orders[i];
-        if (!sameSet(perm, identity(n))) {
+        if (!validPerm(perm, n)) {
           perm = window.BKShuffle.shuffleArray(identity(n));
           orders[i] = perm;
           fresh = true;
         }
-        var orig = q.options.slice();
-        var answer = q.answer;
-        q.options = perm.map(function (k) { return orig[k]; });
-        q.answer = perm.indexOf(answer);   // đáp án đi theo đúng phương án
+        q.options = applyPerm(q.options, perm);
+        if (typeof q.answer === 'number') q.answer = perm.indexOf(q.answer);
       });
       state.opts = orders;
       if (fresh) save();
@@ -149,18 +163,15 @@
       byPart = byPart.map(function (list) { return window.BKShuffle.shuffleArray(list); });
       state.order = byPart;
 
-      var orders = state.opts || {};
       QUESTIONS.forEach(function (q, i) {
-        if (!Array.isArray(q.options)) return;
+        if (!Array.isArray(q.options) || q.options.length < 2) return;
         var n = q.options.length;
-        var perm = orders[i];
-        if (!sameSet(perm, identity(n))) perm = identity(n);
         var roll = window.BKShuffle.shuffleArray(identity(n));
-        var old = q.options.slice();
-        q.options = roll.map(function (k) { return old[k]; });
+        var prev = validPerm(orders[i], n) ? orders[i] : identity(n);
+        q.options = applyPerm(q.options, roll);
         if (typeof q.answer === 'number') q.answer = roll.indexOf(q.answer);
         if (typeof state.pick[i] === 'number') state.pick[i] = roll.indexOf(state.pick[i]);
-        orders[i] = roll.map(function (k) { return perm[k]; });
+        orders[i] = roll.map(function (k) { return prev[k]; });
       });
       state.opts = orders;
 
@@ -193,6 +204,119 @@
       box.appendChild(btn);
       box.appendChild(live);
       top.appendChild(box);
+      mountShuffleFab(live);
+    }
+
+    /* Nút Xáo trộn nổi ở góc phải dưới (dưới nút Báo cáo), kéo thả bằng chuột
+       và cảm ứng. Vị trí nhớ trong localStorage; phím Home trả về mặc định. */
+    function mountShuffleFab(live) {
+      if (document.getElementById('bkShuffleFab')) return;
+      var KEY = 'bakhiShuffleFabPos.v1';
+      var fab = el('button', 'qz-shuffle qz-shuffle-fab', '<span class="qz-shuffle-ic" aria-hidden="true">\u21c4</span><span>Xáo trộn</span>');
+      fab.id = 'bkShuffleFab';
+      fab.type = 'button';
+      fab.title = 'Xáo trộn câu hỏi và phương án — kéo để đổi vị trí, phím Home trả về mặc định';
+      fab.setAttribute('aria-label', 'Xáo trộn câu hỏi và phương án');
+      document.body.appendChild(fab);
+
+      var drag = null;
+      var draggedAt = 0;
+
+      function readPos() {
+        try {
+          var raw = JSON.parse(localStorage.getItem(KEY) || 'null');
+          if (raw && Number.isFinite(raw.x) && Number.isFinite(raw.y)) return raw;
+        } catch (e) { }
+        return null;
+      }
+      function writePos(p) {
+        try { localStorage.setItem(KEY, JSON.stringify(p)); } catch (e) { }
+      }
+      function place(x, y) {
+        var w = fab.offsetWidth || 110;
+        var h = fab.offsetHeight || 40;
+        var maxX = Math.max(8, (window.innerWidth || 1024) - w - 8);
+        var maxY = Math.max(8, (window.innerHeight || 768) - h - 8);
+        x = Math.max(8, Math.min(Math.round(x), maxX));
+        y = Math.max(8, Math.min(Math.round(y), maxY));
+        fab.style.left = x + 'px';
+        fab.style.top = y + 'px';
+        fab.style.right = 'auto';
+        fab.style.bottom = 'auto';
+        return { x: x, y: y };
+      }
+      function resetPos() {
+        try { localStorage.removeItem(KEY); } catch (e) { }
+        fab.style.left = '';
+        fab.style.top = '';
+        fab.style.right = '';
+        fab.style.bottom = '';
+        fab.classList.remove('is-moved');
+      }
+      var saved = readPos();
+      if (saved) { place(saved.x, saved.y); fab.classList.add('is-moved'); }
+
+      function onDown(e) {
+        if (e.button != null && e.button !== 0) return;
+        var box = fab.getBoundingClientRect();
+        drag = { id: e.pointerId, sx: e.clientX, sy: e.clientY, ox: e.clientX - box.left, oy: e.clientY - box.top, moved: false };
+        try { fab.setPointerCapture(e.pointerId); } catch (err) { }
+      }
+      function onMove(e) {
+        if (!drag || drag.id !== e.pointerId) return;
+        var dx = e.clientX - drag.sx;
+        var dy = e.clientY - drag.sy;
+        if (!drag.moved && (Math.abs(dx) + Math.abs(dy) < 6)) return;
+        drag.moved = true;
+        fab.classList.add('is-drag');
+        if (e.cancelable) e.preventDefault();
+        drag.last = place(e.clientX - drag.ox, e.clientY - drag.oy);
+      }
+      function onUp(e) {
+        if (!drag || drag.id !== e.pointerId) return;
+        var moved = drag.moved;
+        var last = drag.last;
+        drag = null;
+        fab.classList.remove('is-drag');
+        try { fab.releasePointerCapture(e.pointerId); } catch (err) { }
+        if (!moved) return;
+        draggedAt = Date.now();
+        fab.classList.add('is-moved');
+        var box = fab.getBoundingClientRect();
+        writePos(last || place(box.left, box.top));
+      }
+      fab.addEventListener('pointerdown', onDown);
+      fab.addEventListener('pointermove', onMove);
+      fab.addEventListener('pointerup', onUp);
+      fab.addEventListener('pointercancel', onUp);
+      fab.addEventListener('click', function () {
+        if (Date.now() - draggedAt < 350) return;
+        reshuffle();
+        if (live) live.textContent = 'Đã xáo trộn câu hỏi và phương án.';
+        if (window.BK && window.BK.ui && window.BK.ui.toast) {
+          try { window.BK.ui.toast('Đã xáo trộn câu hỏi và phương án.', 'info'); } catch (e) { }
+        }
+      });
+      fab.addEventListener('keydown', function (e) {
+        var step = e.shiftKey ? 40 : 12;
+        var box = fab.getBoundingClientRect();
+        var x = box.left, y = box.top, handled = true;
+        if (e.key === 'ArrowLeft') x -= step;
+        else if (e.key === 'ArrowRight') x += step;
+        else if (e.key === 'ArrowUp') y -= step;
+        else if (e.key === 'ArrowDown') y += step;
+        else if (e.key === 'Home') { e.preventDefault(); resetPos(); return; }
+        else handled = false;
+        if (!handled) return;
+        e.preventDefault();
+        writePos(place(x, y));
+        fab.classList.add('is-moved');
+      });
+      window.addEventListener('resize', function () {
+        if (!fab.classList.contains('is-moved')) return;
+        var box = fab.getBoundingClientRect();
+        if (box.width) place(box.left, box.top);
+      });
     }
 
     /* Nhãn phần: "Phần I" ở đề Hóa, "Language" ở đề Tiếng Anh. */

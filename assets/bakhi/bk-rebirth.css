@@ -91,8 +91,8 @@ html.dark {
     --rb-dur-fast: 120ms;
     --rb-dur-std: 200ms;
     --rb-dur-emph: 320ms;
-    --rb-dur-reveal: 700ms;
-    --rb-dur-page: 400ms;
+    --rb-dur-reveal: 240ms;
+    --rb-dur-page: 200ms;
     --rb-stagger: 80ms;
     --rb-reveal-distance: 20px;
 
@@ -1709,7 +1709,6 @@ body.bk-rebirth .bkadm-panel { background: var(--rb-surface-1) !important; borde
     transform: translate3d(0, calc(var(--rb-reveal-distance) * var(--rb-k)), 0);
     transition: opacity var(--rb-dur-reveal) var(--rb-ease-out), transform var(--rb-dur-reveal) var(--rb-ease-out);
     transition-delay: calc(var(--rb-i, 0) * var(--rb-stagger));
-    will-change: opacity, transform;
 }
 .bk-reveal.is-visible { opacity: 1; transform: none; will-change: auto; }
 

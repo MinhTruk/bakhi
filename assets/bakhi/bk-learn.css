@@ -309,7 +309,7 @@ html.dark .bk-chip.on { color: #ffd0d8; }
 .bk-scroll { max-height: 15rem; overflow: auto; }
 
 /* Chuyển tab mượt, tôn trọng giảm chuyển động */
-.bk-hub-main.bk-tab-in { animation: bk-hub-tab-in .2s ease-out; }
+.bk-hub-main.bk-tab-in { animation: bk-hub-tab-in .16s ease-out; }
 @keyframes bk-hub-tab-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .bk-hub-main.bk-tab-in { animation: none !important; } }
 

@@ -1652,17 +1652,109 @@
         b.type = 'button';
         b.id = 'bkaiFab';
         b.setAttribute('aria-label', 'Mở trợ lý AI');
-        b.title = 'Hỏi trợ lý AI';
+        b.title = 'Hỏi trợ lý AI — kéo để đổi vị trí, phím Home trả về mặc định';
         b.appendChild(icon('fa-wand-magic-sparkles'));
         b.appendChild(el('span', 'bkai-fab-label', 'Hỏi AI'));
-        on(b, 'click', function () { openDetail({ context: pageContext() }); });
+        on(b, 'click', function () {
+            if (Date.now() - fabDraggedAt < 350) return;
+            openDetail({ context: pageContext() });
+        });
 
         wrap.appendChild(b);
         (D.body || D.documentElement).appendChild(wrap);
         S.fab = b;
         S.launcher = wrap;
+        bindFabDrag(wrap, b);
         placeFab();
         return wrap;
+    }
+
+    /* Nút "Hỏi AI" kéo thả được bằng chuột lẫn cảm ứng (pointer events).
+       Vị trí lưu ở localStorage.bakhiAiFabPos.v1; phím Home trả về mặc định. */
+    var FAB_POS_KEY = 'bakhiAiFabPos.v1';
+    var fabDraggedAt = 0;
+    function readFabPos() {
+        var raw = storageGet(FAB_POS_KEY);
+        if (!raw) return null;
+        try {
+            var p = JSON.parse(raw);
+            if (p && Number.isFinite(p.x) && Number.isFinite(p.y)) return p;
+        } catch (e) { }
+        return null;
+    }
+    function clampFab(target, x, y) {
+        var w = target.offsetWidth || 110;
+        var h = target.offsetHeight || 42;
+        var maxX = Math.max(8, (global.innerWidth || 1024) - w - 8);
+        var maxY = Math.max(8, (global.innerHeight || 768) - h - 8);
+        return { x: Math.max(8, Math.min(Math.round(x), maxX)), y: Math.max(8, Math.min(Math.round(y), maxY)) };
+    }
+    function applyFabPos(target, x, y) {
+        var p = clampFab(target, x, y);
+        target.style.left = p.x + 'px';
+        target.style.top = p.y + 'px';
+        target.style.right = 'auto';
+        target.style.bottom = 'auto';
+        return p;
+    }
+    function bindFabDrag(wrap, b) {
+        var drag = null;
+        function onDown(e) {
+            if (e.button != null && e.button !== 0) return;
+            var box = wrap.getBoundingClientRect();
+            drag = { id: e.pointerId, sx: e.clientX, sy: e.clientY, ox: e.clientX - box.left, oy: e.clientY - box.top, moved: false };
+            try { b.setPointerCapture(e.pointerId); } catch (err) { }
+        }
+        function onMove(e) {
+            if (!drag || drag.id !== e.pointerId) return;
+            var dx = e.clientX - drag.sx, dy = e.clientY - drag.sy;
+            if (!drag.moved && (Math.abs(dx) + Math.abs(dy) < 6)) return;
+            drag.moved = true;
+            wrap.classList.add('is-drag');
+            b.classList.add('is-drag');
+            if (e.cancelable) e.preventDefault();
+            drag.last = applyFabPos(wrap, e.clientX - drag.ox, e.clientY - drag.oy);
+        }
+        function onUp(e) {
+            if (!drag || drag.id !== e.pointerId) return;
+            var moved = drag.moved, last = drag.last;
+            drag = null;
+            wrap.classList.remove('is-drag');
+            b.classList.remove('is-drag');
+            try { b.releasePointerCapture(e.pointerId); } catch (err) { }
+            if (!moved) return;
+            fabDraggedAt = Date.now();
+            wrap.classList.add('is-moved');
+            var box = wrap.getBoundingClientRect();
+            var p = last || applyFabPos(wrap, box.left, box.top);
+            storageSet(FAB_POS_KEY, JSON.stringify(p));
+        }
+        on(b, 'pointerdown', onDown);
+        on(b, 'pointermove', onMove);
+        on(b, 'pointerup', onUp);
+        on(b, 'pointercancel', onUp);
+        on(b, 'keydown', function (e) {
+            var step = e.shiftKey ? 40 : 12;
+            var box = wrap.getBoundingClientRect();
+            var x = box.left, y = box.top, handled = true;
+            if (e.key === 'ArrowLeft') x -= step;
+            else if (e.key === 'ArrowRight') x += step;
+            else if (e.key === 'ArrowUp') y -= step;
+            else if (e.key === 'ArrowDown') y += step;
+            else if (e.key === 'Home') {
+                e.preventDefault();
+                storageSet(FAB_POS_KEY, '');
+                wrap.classList.remove('is-moved');
+                wrap.style.left = ''; wrap.style.top = ''; wrap.style.right = ''; wrap.style.bottom = '';
+                placeFab();
+                return;
+            } else handled = false;
+            if (!handled) return;
+            e.preventDefault();
+            var p = applyFabPos(wrap, x, y);
+            storageSet(FAB_POS_KEY, JSON.stringify(p));
+            wrap.classList.add('is-moved');
+        });
     }
 
     /* 8.5.3 cho phép ẩn nút nổi; 8.5.4 bỏ cơ chế đó nên cờ cũ được xoá để nút
@@ -1686,6 +1778,16 @@
     function placeFab() {
         var target = S.launcher || S.fab;
         if (!target) return;
+        var saved = readFabPos();
+        if (saved) {
+            applyFabPos(target, saved.x, saved.y);
+            target.classList.add('is-moved');
+            return;
+        }
+        target.classList.remove('is-moved');
+        target.style.left = '';
+        target.style.top = '';
+        target.style.right = '';
         var other = D.getElementById('bkrepFab') || D.querySelector('.bkrep-fab');
         if (other && other.getBoundingClientRect) {
             var rect = other.getBoundingClientRect();
@@ -1702,7 +1804,7 @@
        Công khai
        ------------------------------------------------------------------ */
     var API = {
-        version: '9.7.12',
+        version: '9.8.0',
         MODES: MODE_FALLBACK,
 
         /* Gắn giao diện đầy đủ vào một phần tử (trang /ai-tutor/). */

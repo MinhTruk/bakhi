@@ -2,6 +2,58 @@
 
 Mọi thay đổi đáng chú ý của Bá Khí. Định dạng dựa trên Keep a Changelog.
 
+## [9.8.0] — 2026-12-30
+
+**v9.8.0 — Xáo trộn kéo thả, Founder/Quản trị đơn sắc, animation nhẹ hơn.**
+Không đổi nội dung giáo dục hay API Supabase.
+
+### Thêm mới
+
+- **Nút Xáo trộn nổi kéo thả được** (`bk-quiz.js`, `bk-quiz.css`): hoạt động
+  ngay trong trang làm bài, mặc định ở góc phải dưới (trên điện thoại nằm trên
+  thanh tab, không đè nội dung). Kéo bằng chuột lẫn cảm ứng (pointer events +
+  `touch-action: none`), nhớ vị trí trong `localStorage.bakhiShuffleFabPos.v1`,
+  phím mũi tên di chuyển, phím Home trả về mặc định. Nút Xáo trộn ở đầu trang
+  vẫn giữ nguyên.
+- **Nút Hỏi AI kéo thả được** (`bk-ai-tutor.js`, `bk-ai-tutor.css`): cùng cách
+  kéo thả, nhớ vị trí `localStorage.bakhiAiFabPos.v1`, phím Home trả về mặc định;
+  kéo xong không vô tình mở cửa sổ trợ lý.
+- **Thông tin badge** (`bk-founder.js`): mỗi ô badge/khung có hình, nhãn độ hiếm
+  kèm chấm màu đơn sắc và nút tròn "i". Bấm "i" mở hộp thoại: badge là gì,
+  cách nhận, màu sắc (độ hiếm + nhóm) và khung xem trước badge kèm khung avatar.
+- **Giao diện đơn sắc cho Founder/Quản trị** (`bk-admin-mono.css`, nạp sau
+  `bk-control.css`/`bk-rebirth.css` ở `founder/index.html`, `admin/index.html`
+  và tự chèn trong `bk-devboard.js`): chỉ đen và trắng (xám cho viền), phẳng,
+  góc vuông, không gradient/đổ bóng màu; sidebar thành thanh điều hướng ngang
+  trên cùng (màn hẹp dưới 960px trở lại ngăn kéo dọc); modal, trang đăng nhập
+  và badge đều theo bảng màu này.
+
+### Sửa lỗi
+
+- **Xáo trộn ổn định hơn** (`bk-shuffle.js`, `bk-quiz.js`): kiểm tra hoán vị hợp
+  lệ trước khi áp dụng, chỉ dịch chỉ số đáp án khi `answer` là số, gom logic
+  hoán vị vào một chỗ; hủy chọn/xoay vòng phương án giữ đúng phương án đã chọn.
+- **Sửa lỗi vị trí tiềm ẩn** khi dữ liệu `opts` cũ trong localStorage hỏng.
+
+### Hiệu năng animation
+
+- Thay các keyframe đổi `box-shadow`, `filter`, `background-position` (repaint
+  mỗi khung hình) bằng `opacity`/`transform` trên GPU: nhịp báo cáo, chấm trực
+  tuyến bảng điều khiển, nút nhạc đang phát, huy hiệu kỹ năng mới, trang trí
+  Halloween, hiệu ứng tiêu đề.
+- Rút thời lượng: thẻ đăng nhập 0.5s → 0.18s, rung 0.42s → 0.28s, popup cấp
+  độ 0.45s → 0.2s, panel cosmic 420ms → 200ms, fade-up 700ms → 240ms, vào
+  trang 400ms → 200ms, reveal 700ms → 240ms, tab học 0.2s → 0.16s.
+- `bk-motion.js` gỡ các class kích hoạt keyframe (`bk-tab-in`, `bkdev-pane-in`,
+  `bkm-anim`) và `will-change` inline sau `animationend`; bỏ `will-change` thường
+  trực trên `.bk-reveal`.
+
+### Kiểm thử
+
+- `node --check` các tệp JS đã sửa.
+- `content-integrity verify`, `normalize-html --check`, `inject-rebirth --check`,
+  `build-search-index --check`, `bump-version --check`, `version-audit`.
+
 ## [9.7.12] — 2026-12-30
 
 **v9.7.12 — Giảm CPU/GPU khi tab ẩn và bớt việc chính cho luồng cuộn.**

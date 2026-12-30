@@ -219,7 +219,7 @@
             if (!pane || !kit || !kit.h) return;
             build(pane, kit);
         },
-        version: '9.7.12'
+        version: '9.8.0'
     };
 
     /* ---------------------------------------------------------------------
@@ -533,6 +533,86 @@
             wrap.appendChild(h('i', 'fa-solid fa-circle-notch'));
         }
         return wrap;
+    }
+
+    /* ---------------------------------------------------------------------
+       Thông tin badge / khung: màu sắc, mô tả, cách nhận và khung xem trước
+       ------------------------------------------------------------------ */
+    function rarityInfo(item) {
+        var list = (global.BK && global.BK.badges && global.BK.badges.RARITIES) || [];
+        var id = item.rarity || '';
+        if (!id && item.type === 'badge') id = badgeMeta(item.id).rarity || '';
+        if (!id && item.badgeId) id = badgeMeta(item.badgeId).rarity || '';
+        for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+        return { id: id || 'common', name: 'Phổ biến' };
+    }
+    function categoryInfo(item) {
+        var list = (global.BK && global.BK.badges && global.BK.badges.CATEGORIES) || [];
+        var id = item.category || '';
+        if (!id && item.type === 'badge') id = badgeMeta(item.id).category || '';
+        if (!id && item.badgeId) id = badgeMeta(item.badgeId).category || '';
+        for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+        return null;
+    }
+    function framePreviewNode(h, frameId) {
+        var box = h('div', 'bkf-info-frame');
+        box.appendChild(h('span', 'bkf-info-avatar', 'BK'));
+        var P = global.BKProfile;
+        if (frameId && P && typeof P.frameOverlay === 'function') {
+            try { var art = P.frameOverlay(frameId); if (art) box.appendChild(art); } catch (e) { }
+        }
+        return box;
+    }
+    function openItemInfo(h, kit, item) {
+        var isFrame = item.type === 'frame';
+        var meta = isFrame ? frameMeta(item.id) : badgeMeta(item.id);
+        var rar = rarityInfo(item);
+        var cat = categoryInfo(item);
+        var B = global.BK && global.BK.badges;
+        var what = isFrame
+            ? (meta.desc || 'Khung trang trí quanh ảnh đại diện.')
+            : (meta.desc || 'Thành tích của Bá Khí.');
+        var how = isFrame
+            ? (item.badgeId
+                ? 'Mở khoá khi sở hữu badge “' + badgeMeta(item.badgeId).name + '”. Trao khung không đổi khung đang trang bị.'
+                : 'Khung trang trí ảnh đại diện.')
+            : (B && typeof B.howTo === 'function'
+                ? B.howTo(meta)
+                : (meta.adminOnly ? 'Quản trị viên trao tay.' : 'Máy chủ tự xác minh từ tiến trình học tập đã đồng bộ.'));
+
+        var body = h('div', 'bkf-info');
+        var preview = h('div', 'bkf-info-preview');
+        preview.appendChild(artNode(h, item, true));
+        preview.appendChild(framePreviewNode(h, isFrame ? item.id : (meta.frame || '')));
+        body.appendChild(preview);
+
+        var desc = h('div', 'bkf-info-text');
+        desc.appendChild(h('h4', 'bkc-sec-title', isFrame ? 'Khung avatar là gì' : 'Badge là gì'));
+        desc.appendChild(h('p', 'bkc-muted', what));
+        desc.appendChild(h('h4', 'bkc-sec-title', 'Cách nhận'));
+        desc.appendChild(h('p', 'bkc-muted', how));
+        desc.appendChild(h('h4', 'bkc-sec-title', 'Màu sắc'));
+        var line = h('p', 'bkc-muted bkf-info-color');
+        var sw = h('span', 'bkf-info-swatch');
+        sw.setAttribute('data-rarity', rar.id);
+        sw.setAttribute('aria-hidden', 'true');
+        line.appendChild(sw);
+        line.appendChild(D.createTextNode(isFrame ? 'Khung trang trí' : (rar.name || 'Phổ biến') + (cat ? ' · ' + cat.name : '')));
+        desc.appendChild(line);
+        body.appendChild(desc);
+
+        if (global.BK && global.BK.ui && typeof global.BK.ui.modal === 'function') {
+            global.BK.ui.modal({
+                title: itemName(item),
+                body: body,
+                className: 'bkf-info-modal',
+                actions: [
+                    { label: 'Đóng', variant: 'primary', onClick: function (close) { close(); } }
+                ]
+            });
+            return;
+        }
+        try { global.alert(itemName(item) + '\n\n' + what + '\n\n' + how); } catch (e) { }
     }
 
     /* ---------------------------------------------------------------------
@@ -992,14 +1072,22 @@
                 /* Thiên Khải Sáng Thế chỉ dành cho hồ sơ Người sáng lập. */
                 var lockTop = it.type === 'badge' && it.id === 'founder' &&
                     state.student && !state.student.is_founder;
-                var tile = h('button', 'bkf-item' + (on ? ' is-selected' : '') +
-                    (it.owned ? ' is-owned' : ''));
-                tile.type = 'button';
+                var tile = h('div', 'bkf-item' + (on ? ' is-selected' : '') +
+                    (it.owned ? ' is-owned' : '') + (it.grantable === false || lockTop ? ' is-disabled' : ''));
+                tile.setAttribute('role', 'button');
+                tile.setAttribute('tabindex', '0');
                 tile.setAttribute('aria-pressed', on ? 'true' : 'false');
                 tile.setAttribute('aria-label', (on ? 'Bỏ chọn ' : 'Chọn ') + itemName(it));
-                if (it.grantable === false || lockTop) tile.classList.add('is-disabled');
+                var rar = rarityInfo(it);
+                tile.setAttribute('data-rarity', rar.id);
                 tile.appendChild(artNode(h, it, false));
                 tile.appendChild(h('b', 'bkf-item-name', itemName(it)));
+                var sub = h('span', 'bkf-item-sub');
+                var swatch = h('span', 'bkf-item-swatch');
+                swatch.setAttribute('aria-hidden', 'true');
+                sub.appendChild(swatch);
+                sub.appendChild(h('span', 'bkf-item-rarity', rar.name || 'Phổ biến'));
+                tile.appendChild(sub);
                 tile.appendChild(h('span', 'bkf-item-id', it.id));
                 var line = h('span', 'bkf-item-meta');
                 if (it.exclusive) line.appendChild(h('span', 'bkf-tag is-exclusive', 'Độc quyền'));
@@ -1008,6 +1096,16 @@
                 if (on) line.appendChild(h('span', 'bkf-tag is-picked', 'Đã chọn'));
                 if (lockTop) line.appendChild(h('span', 'bkf-tag is-exclusive', 'Chỉ hồ sơ Founder'));
                 tile.appendChild(line);
+                var infoBtn = h('button', 'bkf-item-info', 'i');
+                infoBtn.type = 'button';
+                infoBtn.setAttribute('aria-label', 'Thông tin về ' + itemName(it));
+                infoBtn.title = 'Thông tin badge';
+                infoBtn.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    openItemInfo(h, kit, it);
+                });
+                tile.appendChild(infoBtn);
                 tile.addEventListener('click', function () {
                     state.item = it;
                     if (it.grantable === false) {
@@ -1025,6 +1123,10 @@
                     paintGrid();
                     paintPreview(it);
                     if (onChange) onChange();
+                });
+                tile.addEventListener('keydown', function (e) {
+                    if (e.target !== tile) return;
+                    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tile.click(); }
                 });
                 frag.appendChild(tile);
             });

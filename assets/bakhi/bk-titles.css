@@ -91,27 +91,15 @@
     }
 }
 
-.bk-title-fx-flow { animation: bkt-flow 6s linear infinite; }
-.bk-title-fx-shimmer { animation: bkt-shimmer 4.2s ease-in-out infinite; }
-.bk-title-fx-pulse { animation: bkt-pulse 3.4s ease-in-out infinite; }
-.bk-title-fx-aurora { animation: bkt-aurora 7s ease-in-out infinite; }
-
-@keyframes bkt-flow {
-    from { background-position: 0% 50%; }
-    to { background-position: 220% 50%; }
-}
-@keyframes bkt-shimmer {
-    0%, 100% { background-position: 0% 50%; filter: brightness(1); }
-    50% { background-position: 120% 50%; filter: brightness(1.25); }
-}
+/* Bỏ các hiệu ứng đổi background-position/filter (repaint, ngốn CPU).
+   Giữ một nhịp opacity nhẹ trên GPU cho mọi biến thể trang trí. */
+.bk-title-fx-flow,
+.bk-title-fx-shimmer,
+.bk-title-fx-pulse,
+.bk-title-fx-aurora { animation: bkt-pulse 4.2s ease-in-out infinite; }
 @keyframes bkt-pulse {
-    0%, 100% { opacity: 1; transform: translateZ(0); }
-    50% { opacity: .72; }
-}
-@keyframes bkt-aurora {
-    0% { background-position: 0% 50%; filter: hue-rotate(0deg); }
-    50% { background-position: 160% 50%; filter: hue-rotate(28deg); }
-    100% { background-position: 0% 50%; filter: hue-rotate(0deg); }
+    0%, 100% { opacity: 1; }
+    50% { opacity: .78; }
 }
 
 /* Tôn trọng lựa chọn của người dùng ---------------------------------------- */

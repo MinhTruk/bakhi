@@ -574,10 +574,15 @@ html.bkai-side-lock body { overflow: hidden; }
     font: inherit;
     font-size: 14px;
     font-weight: 600;
-    cursor: pointer;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
     box-shadow: 0 12px 28px rgba(2, 6, 23, .45);
 }
 .bkai-fab:hover { transform: translateY(-1px); }
+.bkai-fab.is-drag { cursor: grabbing; transition: none; transform: none; }
+.bkai-launcher.is-moved .bkai-fab { border-style: dashed; }
 .bkai-fab[hidden] { display: none; }
 .bkai-fab:focus-visible { outline: 2px solid var(--bkai-accent); outline-offset: 2px; }
 /* Nút × ĐÓNG CỬA SỔ trợ lý AI (chỉ tồn tại bên trong bảng nổi, 8.5.4).

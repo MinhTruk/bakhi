@@ -115,7 +115,7 @@ body.bkadm::after {
     box-shadow: var(--adm-shadow);
     backdrop-filter: blur(20px) saturate(120%);
     -webkit-backdrop-filter: blur(20px) saturate(120%);
-    animation: bkadmCardIn .5s cubic-bezier(.16, 1, .3, 1) both;
+    animation: bkadmCardIn .18s cubic-bezier(.16, 1, .3, 1) both;
 }
 
 .bkadm-card::before {
@@ -131,7 +131,7 @@ body.bkadm::after {
     from { opacity: 0; transform: translateY(18px) scale(.98); }
 }
 
-.bkadm-card.is-shake { animation: bkadmShake .42s cubic-bezier(.36, .07, .19, .97); }
+.bkadm-card.is-shake { animation: bkadmShake .28s cubic-bezier(.36, .07, .19, .97); }
 @keyframes bkadmShake {
     10%, 90% { transform: translateX(-2px); }
     20%, 80% { transform: translateX(4px); }

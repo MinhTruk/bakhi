@@ -457,7 +457,7 @@ html.bkc-locked .bkc-canvas:active { cursor: grabbing; }
 }
 
 .bkc-panel.is-in .bkc-panel-glass {
-    animation: bkcPanelIn 420ms var(--bkc-ease) both;
+    animation: bkcPanelIn 200ms var(--bkc-ease) both;
 }
 
 @keyframes bkcPanelIn {
@@ -674,7 +674,7 @@ html.bkc-locked .bkc-canvas:active { cursor: grabbing; }
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
     box-shadow: 0 24px 70px rgba(0, 0, 0, .5), inset 0 1px 0 rgba(255, 255, 255, .06);
-    animation: bkcFadeUp 700ms var(--bkc-ease) both;
+    animation: bkcFadeUp 240ms var(--bkc-ease) both;
 }
 
 @keyframes bkcFadeUp {

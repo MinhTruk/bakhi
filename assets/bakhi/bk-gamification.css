@@ -695,7 +695,7 @@ html.dark .bkg-pill.is-ok { color: #34d399; }
     place-items: center;
     border: 3px solid var(--bkg-primary);
     background: rgb(255 182 193 / .12);
-    animation: bkg-pop .45s ease;
+    animation: bkg-pop .2s ease-out;
 }
 .bkg-levelup-num { font-size: 1.8rem; font-weight: 800; line-height: 1; }
 .bkg-levelup-cap { font-size: .62rem; letter-spacing: .14em; color: var(--bkg-muted); }

@@ -15,7 +15,7 @@
     if (!D || global.BKDashboardLoaded) return;
     global.BKDashboardLoaded = true;
 
-    var APP_VERSION = '9.7.12';
+    var APP_VERSION = '9.8.0';
 
     var TYPES = [['general', 'Chung'], ['announcement', 'Thông báo'], ['update', 'Cập nhật'],
         ['important', 'Quan trọng'], ['maintenance', 'Bảo trì']];
@@ -434,6 +434,14 @@
         link.setAttribute('data-bk-admin-dash', '1');
         link.href = basePath() + 'assets/bakhi/bk-admin-dashboard.css?v=' + APP_VERSION;
         (D.head || D.documentElement).appendChild(link);
+        /* 9.8.0 — lớp đơn sắc cho Founder/Quản trị, nạp sau control/rebirth. */
+        if (!D.querySelector('link[data-bk-admin-mono]')) {
+            var mono = D.createElement('link');
+            mono.rel = 'stylesheet';
+            mono.setAttribute('data-bk-admin-mono', '1');
+            mono.href = basePath() + 'assets/bakhi/bk-admin-mono.css?v=' + APP_VERSION;
+            (D.head || D.documentElement).appendChild(mono);
+        }
     }
     function adminSession() {
         try {

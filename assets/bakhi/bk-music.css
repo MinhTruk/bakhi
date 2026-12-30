@@ -47,8 +47,8 @@
 .bkmusic-item .drag{cursor:grab;font-size:.7rem;letter-spacing:-1px}
 .bkmusic-resume{margin:.1rem .85rem .7rem;padding:.45rem .6rem;border-radius:.55rem;border:1px solid rgba(165,180,252,.45);background:rgb(255 182 193 /.22);color:var(--bk-text,#e8edf5);font-size:.74rem;cursor:pointer;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .bkmusic-resume:hover{background:rgb(255 182 193 /.35)}
-.bkmusic-btn.bkmusic-fab-playing{animation:bkmusic-ring 1.6s ease-out infinite}
-@keyframes bkmusic-ring{0%{box-shadow:0 0 0 0 rgb(196 181 253 /.55),0 10px 24px -10px rgb(255 182 193 /.9)}70%{box-shadow:0 0 0 12px rgb(196 181 253 /0),0 10px 24px -10px rgb(255 182 193 /.9)}100%{box-shadow:0 0 0 0 rgb(196 181 253 /0),0 10px 24px -10px rgb(255 182 193 /.9)}}
+.bkmusic-btn.bkmusic-fab-playing{animation:bkmusic-ring 2s ease-in-out infinite}
+@keyframes bkmusic-ring{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.06);opacity:.82}}
 .bkmusic-controls button.on{color:var(--bk-brand-soft,#ffd0d8);background:rgb(255 182 193 /.28)}
 
 /* Ẩn player nhạc cũ của index để tránh 2 hệ nhạc trùng nhau */

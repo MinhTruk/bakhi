@@ -216,9 +216,9 @@ html:not(.light) .bkc-dash-head { background: rgba(13, 21, 38, .9); }
     border-radius: 999px;
     background: #22c55e;
     box-shadow: 0 0 0 3px rgba(34, 197, 94, .18);
-    animation: bkcPulse 2.2s ease-in-out infinite;
+    animation: bkcPulse 2.4s ease-in-out infinite;
 }
-@keyframes bkcPulse { 50% { box-shadow: 0 0 0 6px rgba(34, 197, 94, .05); } }
+@keyframes bkcPulse { 50% { opacity: .45; } }
 
 .bkc-dash-tools { display: flex; align-items: center; gap: .35rem; flex-wrap: wrap; }
 .bkc-status-pill { font-size: .62rem; }

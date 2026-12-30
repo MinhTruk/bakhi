@@ -188,12 +188,9 @@ html[data-bk-theme="theme-halloween"] {
     background-repeat: no-repeat;
     background-size: contain;
     background-position: center;
-    filter: drop-shadow(0 0 18px rgba(249, 115, 22, .55));
     opacity: .9;
     will-change: transform;
-    animation:
-        bkthPumpkinGlow 5.2s ease-in-out infinite,
-        bkthPumpkinFall 16s linear infinite;
+    animation: bkthPumpkinFall 22s linear infinite;
 }
 #bkThemeFx .bkth-pumpkin.is-a { left: 4%; animation-delay: 0s, -2s; }
 #bkThemeFx .bkth-pumpkin.is-b {
@@ -218,10 +215,6 @@ html[data-bk-theme="theme-halloween"] {
     clip-path: polygon(0 60%, 26% 34%, 50% 62%, 74% 34%, 100% 60%, 78% 100%, 50% 76%, 22% 100%);
     opacity: .35;
     animation: bkthBat 16s linear infinite;
-}
-@keyframes bkthPumpkinGlow {
-    0%, 100% { filter: drop-shadow(0 0 12px rgba(249, 115, 22, .42)); }
-    50% { filter: drop-shadow(0 0 26px rgba(255, 170, 66, .82)); }
 }
 @keyframes bkthPumpkinFall {
     0% { transform: translate3d(0, 0, 0) rotate(-12deg); }

@@ -80,6 +80,21 @@
     }
     bindHiddenPause();
 
+    /* Dọn animation sau khi chạy xong: bỏ các class chỉ dùng để kích hoạt
+       keyframe (thêm lại khi cần chạy lại) và xoá will-change inline. */
+    function bindAnimationCleanup() {
+        var doc = global.document;
+        if (!doc || !doc.addEventListener) return;
+        var TRIGGERS = { 'bk-tab-in': 1, 'bkdev-pane-in': 1, 'bkm-anim': 1 };
+        doc.addEventListener('animationend', function (e) {
+            var t = e.target;
+            if (!t || !t.classList) return;
+            for (var c in TRIGGERS) if (t.classList.contains(c)) t.classList.remove(c);
+            if (t.style && t.style.willChange) t.style.willChange = '';
+        }, true);
+    }
+    bindAnimationCleanup();
+
     global.BKMotion = {
         __ready: true,
         DUR: DUR,

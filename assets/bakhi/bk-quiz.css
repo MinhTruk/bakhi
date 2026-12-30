@@ -134,3 +134,14 @@
 @media (prefers-reduced-motion:reduce){
   .qz-bar span,.qz-opt,.qz-btn,.qz-tab,.qz-chip,.qz-navbtn,.qz-back,.qz-shuffle{transition:none!important}
 }
+/* Nút Xáo trộn nổi, kéo thả được (chuột + cảm ứng). Mặc định ở góc phải dưới,
+   dưới cụm nút Báo cáo / Hỏi AI; trên điện thoại nằm trên thanh tab. */
+.qz-shuffle-fab{position:fixed;right:16px;bottom:16px;z-index:870;display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:10px 15px;border-radius:999px;border:1px solid var(--qz-accent-line);background:var(--qz-surface-2);color:var(--qz-text);box-shadow:0 10px 26px rgba(0,0,0,.35);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;font-size:12.5px;font-weight:700;letter-spacing:.01em}
+.qz-shuffle-fab:hover{background:var(--qz-surface-3);border-color:var(--qz-accent);color:var(--qz-text)}
+.qz-shuffle-fab:active{transform:none}
+.qz-shuffle-fab.is-drag{cursor:grabbing;transition:none;opacity:.92}
+.qz-shuffle-fab.is-moved{border-style:dashed}
+.qz-shuffle-ic{font-size:15px;line-height:1;color:var(--qz-accent)}
+@media (max-width:960px){.qz-shuffle-fab{bottom:calc(var(--rb-tabbar-h,64px) + env(safe-area-inset-bottom,0px) + 14px);right:14px;padding:10px 13px}}
+@media (prefers-reduced-motion:reduce){.qz-shuffle-fab{transition:none!important}}
+
