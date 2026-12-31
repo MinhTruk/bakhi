@@ -28,7 +28,8 @@
         readGen: 0, readActiveRoom: null, readVisible: false, readAtBottom: false,
         readObserver: null, readPendingGen: null, readPendingThrough: null,
         readRetryCount: 0, destroyed: false,
-        presenceTimer: null, searchTimer: null
+        presenceTimer: null, searchTimer: null,
+        seenIds: {}, wasSubscribed: false, subscribeTimer: null, resyncAt: 0
     };
 
     /* Đúng 12 cảm xúc máy chủ chấp nhận (chat-api). Giữ khớp tuyệt đối để
@@ -542,6 +543,37 @@
         return null;
     }
 
+    /* So sánh mốc thời gian theo chuỗi gốc khi trùng mili giây: PostgreSQL lưu
+       microseconds nên Date.parse cắt mất phần lẻ, làm tin cuối bị tính nhầm. */
+    function isAfterRaw(createdRaw, markRaw) {
+        var a = Date.parse(createdRaw || '');
+        if (!Number.isFinite(a)) return false;
+        var b = Date.parse(markRaw || '');
+        if (!Number.isFinite(b)) return true;
+        if (a !== b) return a > b;
+        return String(createdRaw || '') > String(markRaw || '');
+    }
+
+    /* Đếm tin chưa đọc từ danh sách tin đã tải: bỏ tin của chính mình và mọi
+       tin có mốc không muộn hơn last_read_at của máy chủ. */
+    function countUnread(messages, readerId, markRaw) {
+        var count = 0;
+        (messages || []).forEach(function (m) {
+            if (!m || String(m.student_id) === String(readerId)) return;
+            if (isAfterRaw(m.created_at, markRaw)) count++;
+        });
+        return count;
+    }
+
+    function rememberSeen(id) {
+        if (!id) return false;
+        if (S.seenIds[id]) return true;
+        S.seenIds[id] = 1;
+        var keys = Object.keys(S.seenIds);
+        if (keys.length > 2000) S.seenIds = {};
+        return false;
+    }
+
     function roomTitle(room) {
         if (!room) return 'Chat';
         if (room.kind === 'global') return room.title || 'Phòng chung';
@@ -880,6 +912,7 @@
         S.readPendingGen = null;
         S.readPendingThrough = null;
         S.readRetryCount = 0;
+        delete S.lastReadSent[id];
 
         S.active = room;
         if (S.root) {
@@ -913,33 +946,30 @@
                 (S.reactions[key] = S.reactions[key] || []).push(r);
             });
             rememberCards(S.messages.map(function (m) { return m.sender; }));
-            /* Tính toán tin chưa đọc của phòng hiện tại từ dữ liệu local để UI
-               phản ánh ngay lập tức khi mở phòng (bao gồm cả khi reload/F5),
-               không cần đợi API read.mark hoàn tất. */
+            /* Tính lại tin chưa đọc của phòng hiện tại từ mốc last_read_at do
+               máy chủ trả về, không cần đợi API read.mark hoàn tất. */
             var me = S.me && S.me.student_id;
-            var myReadAt = 0;
+            var myReadRaw = '';
             S.members.forEach(function (m) {
-                if (m && String(m.student_id) === String(me)) {
-                    var at = Date.parse(m.last_read_at || '');
-                    if (Number.isFinite(at) && at > myReadAt) myReadAt = at;
-                }
-            });
-            var unread = 0;
-            (S.messages || []).forEach(function (m) {
-                if (m && String(m.student_id) !== String(me)) {
-                    var at = Date.parse(m && m.created_at);
-                    if (Number.isFinite(at) && at > myReadAt) unread++;
+                if (m && String(m.student_id) === String(me) && m.last_read_at &&
+                    (!myReadRaw || isAfterRaw(m.last_read_at, myReadRaw))) {
+                    myReadRaw = m.last_read_at;
                 }
             });
             var curRoom = findRoom(id);
-            if (curRoom) curRoom.unread = unread;
+            if (curRoom) {
+                if (myReadRaw) curRoom.last_read_at = myReadRaw;
+                curRoom.unread = countUnread(S.messages, me, curRoom.last_read_at || myReadRaw);
+            }
             renderHead();
             renderThread();
             renderRooms();
             paintUnread();
-            /* Thiết lập theo dõi hiển thị tin nhắn sau khi DOM đã vẽ. */
+            /* Thiết lập theo dõi hiển thị tin nhắn sau khi DOM đã vẽ.
+               Chỉ đánh dấu đã đọc khi tab đang hiện, cửa sổ có tiêu điểm và
+               tin nhắn ở đáy khung — không đánh dấu mù quáng khi vừa mở phòng. */
             setupReadTracking(id);
-            markRead();
+            markRead(false);
             pingPresence();
         }).catch(function (err) {
             if (S.active && S.active.id === id) renderNotice(errorText(err));
@@ -1071,10 +1101,16 @@ function markReadThrough(through, immediate, notify) {
             if (S.readGen !== gen) return;
             var room = findRoom(roomId);
             if (!room) return;
-            room.unread = 0;
             room.last_read_at = (data && data.last_read_at) || through;
             S.lastReadSent[roomId] = through;
             S.readRetryCount = 0;
+            /* Tin mới đến trong lúc gọi API vẫn phải là chưa đọc: tính lại từ
+               mốc máy chủ trả về thay vì đặt thẳng unread = 0. */
+            if (S.active && S.active.id === roomId) {
+                room.unread = countUnread(S.messages, S.me && S.me.student_id, room.last_read_at);
+            } else {
+                room.unread = 0;
+            }
             updateMemberRead(roomId, S.me && S.me.student_id, room.last_read_at);
             renderRooms();
             paintUnread();
@@ -1107,7 +1143,9 @@ function markRead(immediate, notify) {
     if (!S.active || !S.readActiveRoom) return;
     var through = newestMessageAt();
     if (!through) return;
-    markReadThrough(through, immediate !== false, notify);
+    /* Mặc định là đánh dấu tự động (có kiểm tra hiển thị). Chỉ nút bấm thủ
+       công mới truyền immediate = true. */
+    markReadThrough(through, immediate === true, notify);
 }
 
     /* Nút đánh dấu đã đọc ở đầu hội thoại chỉ là biểu tượng ✓✓; khi phòng
@@ -1174,6 +1212,7 @@ function markRead(immediate, notify) {
         D.addEventListener('visibilitychange', function () {
             if (D.visibilityState === 'visible') {
                 chatVisible();
+                resyncRooms();
                 if (S.active && S.readActiveRoom) {
                     pingPresence();
                     var through = newestMessageAt();
@@ -1183,6 +1222,7 @@ function markRead(immediate, notify) {
                 S.readVisible = false;
             }
         });
+        global.addEventListener('online', function () { resyncRooms(); });
         /* Quay lại cửa sổ sau khi xem tab khác: đánh dấu đã đọc nếu đủ điều kiện. */
         global.addEventListener('focus', function () {
             chatVisible();
@@ -1511,10 +1551,11 @@ function markRead(immediate, notify) {
         });
     }
 
-    function appendMessage(message) {
+    function appendMessage(message, options) {
         if (!message || !S.active) return;
         if (message.room_id !== S.active.id) return;
         if (S.messages.some(function (m) { return m.id === message.id; })) return;
+        rememberSeen(message.id);
         var prev = S.messages[S.messages.length - 1] || null;
         S.messages.push(message);
         rememberCards([message.sender]);
@@ -1529,7 +1570,25 @@ function markRead(immediate, notify) {
         }
         box.appendChild(messageNode(message, prev, S.me && S.me.student_id));
         if (S.readObserver) S.readObserver.observe(box.lastElementChild);
-        scrollBottom();
+        if (!options || options.scroll !== false) scrollBottom();
+    }
+
+    /* Người dùng đang ở đúng phòng nhưng tab ẩn hoặc đã cuộn lên đọc tin cũ:
+       tin mới không được tự động coi là đã đọc, phải hiện lại chấm báo. */
+    function recountActiveUnread() {
+        if (!S.active) return;
+        var me = S.me && S.me.student_id;
+        var raw = S.active.last_read_at || '';
+        if (!raw) {
+            (S.members || []).forEach(function (m) {
+                if (m && String(m.student_id) === String(me) && m.last_read_at &&
+                    (!raw || isAfterRaw(m.last_read_at, raw))) raw = m.last_read_at;
+            });
+        }
+        S.active.unread = countUnread(S.messages, me, raw);
+        renderRooms();
+        paintUnread();
+        updateMarkReadButton();
     }
 
     function touchRoom(roomId, message) {
@@ -1933,17 +1992,39 @@ function markRead(immediate, notify) {
                 .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'chat_messages' }, function (payload) {
                     var row = payload && payload.new;
                     if (!row || !row.id) return;
-                    if (S.me && row.student_id === S.me.student_id) {
+                    /* Realtime có thể gửi lại cùng một tin sau khi kết nối lại:
+                       bỏ qua tin đã xử lý để không cộng trùng chưa đọc. */
+                    if (rememberSeen(row.id)) return;
+                    var own = S.me && String(row.student_id) === String(S.me.student_id);
+                    if (own) {
                         /* Bản của chính mình: đã thêm khi gửi thành công. */
                         if (S.messages.some(function (m) { return m.id === row.id; })) return;
+                        if (S.active && row.room_id === S.active.id) {
+                            ensureSender(row).then(function (message) {
+                                if (message) appendMessage(message);
+                            });
+                        } else {
+                            touchRoom(row.room_id, {
+                                id: row.id, student_id: row.student_id, body: row.body,
+                                image_path: row.image_path, created_at: row.created_at, sender: cardOf(row.student_id)
+                            });
+                        }
+                        return;
                     }
                     if (S.active && row.room_id === S.active.id) {
                         ensureSender(row).then(function (message) {
                             if (!message) return;
-                            appendMessage(message);
-                            /* Chỉ đánh dấu đã đọc nếu người dùng đang xem và ở đáy. */
-                            var through = newestMessageAt();
-                            if (through) scheduleReadThrough(through);
+                            var visible = chatVisible();
+                            var atBottom = nearBottom();
+                            appendMessage(message, { scroll: visible && atBottom });
+                            /* Chỉ đánh dấu đã đọc khi tab đang hiện và người dùng
+                               đang ở đáy khung; nếu không, tin mới là chưa đọc. */
+                            if (visible && atBottom) {
+                                var through = newestMessageAt();
+                                if (through) scheduleReadThrough(through);
+                            } else {
+                                recountActiveUnread();
+                            }
                         });
                     } else {
                         touchRoom(row.room_id, {
@@ -2007,7 +2088,57 @@ function markRead(immediate, notify) {
                     renderRooms();
                     if (S.active && S.active.id === room.id) renderHead();
                 })
-                .subscribe();
+                .subscribe(function (status) {
+                    if (S.destroyed) return;
+                    if (status === 'SUBSCRIBED') {
+                        /* Lần đầu thì bootstrap vừa tải xong; các lần sau (kết
+                           nối lại) đồng bộ lại số chưa đọc từ máy chủ. */
+                        if (S.wasSubscribed) resyncRooms();
+                        S.wasSubscribed = true;
+                    } else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') {
+                        scheduleResubscribe();
+                    }
+                });
+        }).catch(function () { });
+    }
+
+    function scheduleResubscribe() {
+        if (S.subscribeTimer || S.destroyed) return;
+        S.subscribeTimer = setTimeout(function () {
+            S.subscribeTimer = null;
+            if (S.destroyed) return;
+            if (S.channel && S.channel.unsubscribe) {
+                try { S.channel.unsubscribe(); } catch (e) { }
+            }
+            S.channel = null;
+            subscribe();
+            resyncRooms();
+        }, 3000);
+    }
+
+    /* Đồng bộ lại danh sách phòng từ máy chủ (chưa đọc, tin cuối, ghim/lưu trữ)
+       mà không đụng vào khung tin đang mở. Dùng khi realtime nối lại, tab quay
+       lại hoạt động hoặc thiết bị có mạng trở lại. */
+    function resyncRooms() {
+        if (!S.booted || S.loading || S.destroyed || !cloudReady()) return;
+        var now = Date.now();
+        if (now - S.resyncAt < 1000) return;
+        S.resyncAt = now;
+        api({ action: 'bootstrap' }).then(function (data) {
+            if (S.destroyed || !data) return;
+            S.me = data.me || S.me;
+            S.maxGroup = Number(data.maxGroup) || S.maxGroup;
+            S.rooms = Array.isArray(data.rooms) ? data.rooms : S.rooms;
+            S.totalUnread = Number(data.totalUnread) || 0;
+            if (S.active) {
+                var current = findRoom(S.active.id);
+                if (current) S.active = current;
+            }
+            rememberCards([S.me].concat(collectCards(S.rooms)));
+            renderMe();
+            renderRooms();
+            renderHead();
+            paintUnread();
         }).catch(function () { });
     }
 
@@ -2369,6 +2500,8 @@ function markRead(immediate, notify) {
             S.destroyed = true;
             teardownReadTracking();
             clearTimeout(S.searchTimer);
+            clearTimeout(S.subscribeTimer);
+            S.subscribeTimer = null;
             if (S.channel && S.channel.unsubscribe) {
                 try { S.channel.unsubscribe(); } catch (e) { }
             }

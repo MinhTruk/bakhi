@@ -2,6 +2,39 @@
 
 Mọi thay đổi đáng chú ý của Bá Khí. Định dạng dựa trên Keep a Changelog.
 
+## [9.8.2] — 2026-12-31
+
+**v9.8.2 — Chat đọc/chưa đọc đúng theo thời điểm hiển thị; cây kỹ năng có danh sách cho điện thoại.**
+Không đổi nội dung giáo dục, schema hay API Supabase.
+
+### Sửa lỗi
+
+- **Không đánh dấu đã đọc mù quáng khi mở phòng:** chỉ gửi `read.mark` khi tab
+  đang hiện, cửa sổ có tiêu điểm và tin ở đáy khung. Tab ẩn hoặc đang cuộn đọc
+  tin cũ giữ nguyên trạng thái chưa đọc; quay lại tab mới tự đánh dấu (nút ✓✓
+  vẫn đánh dấu ngay khi bấm tay).
+- **Không xoá tin chưa đọc khi `read.mark` đang chạy:** sau khi máy chủ trả
+  `last_read_at`, giao diện tính lại số chưa đọc từ mốc đó; tin mới đến trong
+  lúc gọi API vẫn là chưa đọc.
+- **Chống trùng khi realtime gửi lại:** mỗi id tin nhắn chỉ xử lý một lần;
+  reconnect (`SUBSCRIBED` lần sau), quay lại tab hoặc có mạng lại sẽ tải lại
+  `bootstrap` để đồng bộ số chưa đọc theo máy chủ. Lỗi kênh tự đăng ký lại sau
+  3 giây.
+- **Tin mới ở phòng đang mở nhưng tab ẩn:** hiện lại chấm đỏ và cộng vào tổng
+  chưa đọc thay vì im lặng; không tự cuộn xuống đáy khi người dùng đang đọc tin
+  cũ.
+- **Đếm chưa đọc phía máy chủ:** so nguyên chuỗi `created_at`/`last_read_at` khi
+  trùng mili giây (giữ microseconds) và bỏ tin đã xoá.
+
+### Cải tiến
+
+- **Cây kỹ năng trên điện thoại:** màn hình ≤720px hiện danh sách phân cấp
+  theo nhánh (cùng trạng thái, tiến độ, bấm mở bảng chi tiết) thay cho sơ đồ bị
+  thu quá nhỏ; ẩn nút zoom và giữ nguyên dữ liệu máy chủ.
+- **Kiểm thử:** `tools/qa/chat-smoke.js` thêm 17 kiểm tra cho tab ẩn, chống
+  trùng, reconnect và race `read.mark`; `tools/qa/v838-gamification.js` thêm 4
+  kiểm tra danh sách cây kỹ năng.
+
 ## [9.8.1] — 2026-12-30
 
 **v9.8.1 — Rà lại trang Founder/Quản trị cho đúng đen-trắng và gọn bố cục.**

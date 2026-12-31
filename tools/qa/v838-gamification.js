@@ -382,6 +382,22 @@ function makeKit(window, api) {
     assert(host.querySelector('#bksCanvas').style.transform !== before,
         'nút phóng to thay đổi tỉ lệ sơ đồ');
 
+    /* Danh sách theo nhánh cho màn hình nhỏ — cùng dữ liệu với sơ đồ. */
+    assert(host.querySelectorAll('#bksMobileList .bks-mnode').length === 3,
+        'danh sách di động dựng đủ node từ dữ liệu máy chủ');
+    const mGroup = host.querySelector('#bksMobileList .bks-mgroup-title');
+    assert(!!mGroup && /Kiến thức/.test(mGroup.textContent),
+        'danh sách di động nhóm theo tên nhánh');
+    const mAvailable = host.querySelector('#bksMobileList .bks-mnode.is-available');
+    if (mAvailable) mAvailable.click();
+    await sleep(20);
+    assert(host.querySelectorAll('#bksMobileList .bks-mnode.is-selected').length === 1 &&
+        /Điều kiện chỉ số/.test(host.querySelector('#bksPanel').textContent),
+        'bấm node trong danh sách di động mở bảng chi tiết và đánh dấu đang chọn');
+    const skillsCss = read('assets/bakhi/bk-skills.css');
+    assert(/@media \(max-width: 720px\)[\s\S]*\.bks-stage \{ display: none; \}[\s\S]*\.bks-mlist \{ display: flex; \}/.test(skillsCss),
+        'màn hình nhỏ ẩn sơ đồ thu nhỏ và hiện danh sách theo nhánh');
+
     /* Không nhận diện: không gọi máy chủ */
     const dom3 = new JSDOM('<!doctype html><html><body><div id="root"></div></body></html>', {
         url: 'https://minhtruk.github.io/bakhi/skills/',

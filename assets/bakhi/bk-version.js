@@ -12,9 +12,9 @@
 
     var V = {
         /* Phiên bản phát hành (khớp mục mới nhất trong CHANGELOG.md). */
-        app: '9.8.1',
+        app: '9.8.2',
         channel: 'stable',
-        releasedAt: '2026-12-30',
+        releasedAt: '2026-12-31',
         /* Thông tin thương hiệu dùng chung cho header/footer/profile. */
         brand: 'Bá Khí',
         school: 'THPT Huỳnh Ngọc Huệ',

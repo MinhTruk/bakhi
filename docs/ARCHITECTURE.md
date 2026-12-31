@@ -426,6 +426,14 @@ bk-cloud.js (chuông) ◄── RLS select ── report_notifications
   Nút “Đánh dấu đã đọc” ở đầu hội thoại gọi ngay. Kênh realtime `bakhi-chat` lắng nghe
   cả `chat_members` để dấu đổi ngay khi thành viên khác đọc. Trang Chat đẩy tổng chưa
   đọc sang `BKCloud.setChatUnread`; avatar không còn chấm đỏ, chỉ còn số trong menu.
+- **Đọc/chưa đọc 9.8.2**: mở phòng chỉ gửi `read.mark` khi tab hiện, cửa sổ có tiêu
+  điểm và tin ở đáy khung (nút ✓✓ bấm tay vẫn đánh dấu ngay). Khi máy chủ trả
+  `last_read_at`, client tính lại số chưa đọc từ mốc đó nên tin đến trong lúc gọi API
+  không bị xoá oan. Mỗi id tin nhắn realtime chỉ xử lý một lần; reconnect (`SUBSCRIBED`
+  lần sau), quay lại tab hoặc có mạng lại tải lại `bootstrap` để đồng bộ theo máy chủ;
+  lỗi kênh tự đăng ký lại sau 3 giây. Tin mới ở phòng đang mở nhưng tab ẩn vẫn hiện
+  chấm đỏ và cộng tổng chưa đọc. Phía máy chủ, `unreadByRoom` so nguyên chuỗi mốc thời
+  gian khi trùng mili giây và bỏ tin đã xoá mềm.
 - **Hồ sơ trong Chat 7.1.0**: `profilesByIds` của `chat-api` đọc thêm
   `student_profiles.banner_url`/`links` và `student_roles.role_key/role_label` bằng
   service role (không cần migration mới). Thẻ hồ sơ hiện ảnh bìa, khung, giới thiệu,

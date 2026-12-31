@@ -329,13 +329,19 @@ async function unreadByRoom(ctx: Ctx, rooms: Array<Record<string, unknown>>): Pr
         .eq('student_id', ctx.studentId)
         .in('room_id', ids);
     const marks = new Map<string, number>();
-    for (const row of mine ?? []) marks.set(String(row.room_id), Date.parse(row.last_read_at) || 0);
+    const marksRaw = new Map<string, string>();
+    for (const row of mine ?? []) {
+        const roomId = String(row.room_id);
+        marks.set(roomId, Date.parse(row.last_read_at) || 0);
+        marksRaw.set(roomId, String(row.last_read_at || ''));
+    }
     if (!marks.size) return out;
     const earliest = Math.min(...[...marks.values()]);
     const { data: messages } = await ctx.client
         .from('chat_messages')
         .select('room_id, student_id, created_at')
         .in('room_id', ids)
+        .is('deleted_at', null)
         .gt('created_at', new Date(earliest - 1000).toISOString())
         .neq('student_id', ctx.studentId)
         .order('created_at', { ascending: false })
@@ -344,7 +350,12 @@ async function unreadByRoom(ctx: Ctx, rooms: Array<Record<string, unknown>>): Pr
         const roomId = String(row.room_id);
         const at = Date.parse(row.created_at) || 0;
         const mark = marks.get(roomId) || 0;
-        if (at > mark) out.set(roomId, (out.get(roomId) || 0) + 1);
+        const rawMark = marksRaw.get(roomId) || '';
+        /* So chuỗi gốc khi trùng mili giây: tin cuối cùng lúc chưa đọc mà
+           Date.parse cắt mất microseconds vẫn phải được tính. */
+        if (at > mark || (at === mark && String(row.created_at || '') > rawMark)) {
+            out.set(roomId, (out.get(roomId) || 0) + 1);
+        }
     }
     return out;
 }

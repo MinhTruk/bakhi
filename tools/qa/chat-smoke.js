@@ -135,9 +135,31 @@ function makeHarness() {
     pinned: false, pinned_at: null, archived: false, archived_at: null
   };
 
+  const rtHandlers = {};
+  let statusCb = null;
+  let deferRead = false;
+  const pendingRead = [];
+  const liveMessages = {};
+  const readThrough = {};
+  function liveUnread(roomId) {
+    const mark = readThrough[roomId] || '';
+    if (!mark) return (liveMessages[roomId] || []).length;
+    return (liveMessages[roomId] || []).filter((m) => {
+      const a = Date.parse(m.created_at);
+      const b = Date.parse(mark);
+      if (a !== b) return a > b;
+      return String(m.created_at) > String(mark);
+    }).length;
+  }
   const channel = {
-    on() { return this; },
-    subscribe() { return this; },
+    on(evt, filter, cb) {
+      if (filter && filter.table) {
+        const k = filter.table + ':' + filter.event;
+        (rtHandlers[k] = rtHandlers[k] || []).push(cb);
+      }
+      return this;
+    },
+    subscribe(cb) { statusCb = cb; return this; },
     unsubscribe() { }
   };
   const fakeClient = {
@@ -161,11 +183,16 @@ function makeHarness() {
       calls.push({ action: body.action, body });
       const now = Date.now();
       switch (body.action) {
-        case 'bootstrap':
+        case 'bootstrap': {
+          const rooms = [GLOBAL, DM, GROUP].map((r) => r.id === GLOBAL.id
+            ? Object.assign({}, r, { unread: liveUnread(r.id) })
+            : r);
+          const total = rooms.filter((r) => !r.archived).reduce((s, r) => s + (Number(r.unread) || 0), 0);
           return Promise.resolve({
-            ok: true, me: ME, rooms: [GLOBAL, DM, GROUP],
-            totalUnread: 2, maxGroup: 10
+            ok: true, me: ME, rooms,
+            totalUnread: total, maxGroup: 10
           });
+        }
         case 'messages.list': {
           const payload = messagesPayload();
           if (body.room_id === DM.id) {
@@ -190,8 +217,12 @@ function makeHarness() {
               created_at: new Date(now).toISOString(), deleted: false, sender: ME
             }
           });
-        case 'read.mark':
-          return Promise.resolve({ ok: true, last_read_at: body.through });
+        case 'read.mark': {
+          if (body.room_id) readThrough[body.room_id] = body.through;
+          const result = { ok: true, last_read_at: body.through };
+          if (deferRead) return new Promise((resolve) => pendingRead.push(() => resolve(result)));
+          return Promise.resolve(result);
+        }
         case 'conversation.pin': {
           const pref = Object.assign({}, prefFor(body.room_id), {
             pinned: body.value === true,
@@ -262,7 +293,15 @@ function makeHarness() {
   w.eval(fs.readFileSync(path.join(ROOT, 'assets/bakhi/bk-chat.js'), 'utf8'));
   return {
     w, calls, errors, uploadCount: () => uploadCount, unreadPushes, profileSaves,
-    resizeViewport: (height) => { w.visualViewport.height = height; if (vvResize) vvResize(); }
+    resizeViewport: (height) => { w.visualViewport.height = height; if (vvResize) vvResize(); },
+    emitMessage(row) {
+      (liveMessages[row.room_id] = liveMessages[row.room_id] || []).push(row);
+      (rtHandlers['chat_messages:INSERT'] || []).forEach((fn) => fn({ new: row }));
+    },
+    fireStatus(status) { if (statusCb) statusCb(status); },
+    setDeferRead(value) { deferRead = !!value; },
+    pendingRead,
+    resolveNextRead() { const fn = pendingRead.shift(); if (fn) fn(); }
   };
 }
 
@@ -662,6 +701,98 @@ async function main() {
   ok('trang chat nạp bk-chat.js và css', /bk-chat\.js/.test(page) && /bk-chat\.css/.test(page));
   ok('trang chat không ở chế độ chỉ thông báo', !/data-bk-notify-only/.test(page));
   ok('trang chat nạp bk-cloud đầy đủ', /bk-cloud\.js/.test(page));
+
+  console.log('\n[11] Trạng thái đọc/chưa đọc — tab ẩn, chống trùng, reconnect');
+  const H2 = makeHarness();
+  const w2 = H2.w;
+  const doc2 = w2.document;
+  let vis = 'hidden';
+  let focused = false;
+  Object.defineProperty(doc2, 'visibilityState', { configurable: true, get: () => vis });
+  doc2.hasFocus = () => focused;
+  const root2 = doc2.getElementById('bkChat');
+  w2.BKChat.mount(root2);
+  const messagesReady = await until(() => doc2.querySelectorAll('#bkChatMessages .bkchat-msg').length === 3);
+  ok('mở phòng khi tab ẩn vẫn tải tin nhưng không đánh dấu đã đọc',
+    !!messagesReady && !H2.calls.some((c) => c.action === 'read.mark'));
+  await wait(500);
+  ok('sau khi chờ, tab ẩn vẫn không gửi read.mark', !H2.calls.some((c) => c.action === 'read.mark'));
+
+  const liveRow = (id, body, offsetMs) => ({
+    id, room_id: GLOBAL.id, student_id: OTHER.student_id, body, image_path: null,
+    reply_to: null, created_at: new Date(Date.now() - (offsetMs || 0)).toISOString(), deleted_at: null
+  });
+  const live1 = liveRow('live-1', 'Tin đến khi tab ẩn', 0);
+  H2.emitMessage(live1);
+  await wait(80);
+  ok('tin mới khi tab ẩn không tự đánh dấu đã đọc', !H2.calls.some((c) => c.action === 'read.mark'));
+  ok('tin mới khi tab ẩn hiện chấm báo ở phòng đang mở',
+    !!doc2.querySelector('#bkChatRooms [data-room="' + GLOBAL.id + '"] .bkchat-unread-dot'));
+  ok('tổng chưa đọc tăng và đẩy sang lớp Cloud', H2.unreadPushes[H2.unreadPushes.length - 1] > 0,
+    JSON.stringify(H2.unreadPushes));
+  ok('tin mới khi tab ẩn vẫn xuất hiện trong khung chat',
+    /Tin đến khi tab ẩn/.test(doc2.getElementById('bkChatMessages').textContent));
+
+  H2.emitMessage(live1);
+  H2.emitMessage(live1);
+  await wait(80);
+  const dupCount = (doc2.getElementById('bkChatMessages').textContent.match(/Tin đến khi tab ẩn/g) || []).length;
+  ok('realtime gửi lại cùng id không nhân đôi tin', dupCount === 1, String(dupCount));
+  ok('realtime gửi lại cùng id không cộng trùng chưa đọc',
+    w2.BKChat.state().totalUnread === 1, String(w2.BKChat.state().totalUnread));
+
+  ok('có kênh realtime để đồng bộ', w2.BKChat.state().channel === true);
+  const bootstrapBefore = H2.calls.filter((c) => c.action === 'bootstrap').length;
+  H2.fireStatus('SUBSCRIBED');
+  await wait(60);
+  ok('lần SUBSCRIBED đầu không tải lại bootstrap',
+    H2.calls.filter((c) => c.action === 'bootstrap').length === bootstrapBefore);
+  H2.fireStatus('SUBSCRIBED');
+  await until(() => H2.calls.filter((c) => c.action === 'bootstrap').length > bootstrapBefore);
+  ok('realtime nối lại sẽ đồng bộ lại danh sách phòng',
+    H2.calls.filter((c) => c.action === 'bootstrap').length > bootstrapBefore);
+
+  vis = 'visible';
+  focused = true;
+  doc2.dispatchEvent(new w2.Event('visibilitychange'));
+  const readCall2 = await until(() => H2.calls.filter((c) => c.action === 'read.mark').pop(), 2000);
+  ok('quay lại tab sẽ đánh dấu đã đọc mốc tin mới nhất', !!readCall2 && readCall2.body.through === live1.created_at,
+    readCall2 && readCall2.body.through);
+  await wait(120);
+  ok('đã đọc xong thì chấm báo biến mất',
+    !doc2.querySelector('#bkChatRooms [data-room="' + GLOBAL.id + '"] .bkchat-unread-dot'));
+  ok('tổng chưa đọc trở về 0 sau khi đọc', w2.BKChat.state().totalUnread === 0,
+    String(w2.BKChat.state().totalUnread));
+
+  /* Race: tin mới đến trong lúc read.mark đang chờ máy chủ trả lời thì không
+     được xoá chấm báo. */
+  vis = 'hidden';
+  focused = false;
+  const live2 = liveRow('live-2', 'Tin trong lúc gọi read.mark', 0);
+  H2.emitMessage(live2);
+  await wait(60);
+  H2.setDeferRead(true);
+  vis = 'visible';
+  focused = true;
+  doc2.dispatchEvent(new w2.Event('visibilitychange'));
+  const pending = await until(() => H2.pendingRead.length === 1, 2000);
+  ok('read.mark được gửi khi tab quay lại', !!pending);
+  const live3 = liveRow('live-3', 'Tin đến sau khi read.mark bắt đầu', 0);
+  // created_at phải muộn hơn live-2 để mốc so sánh rõ ràng.
+  live3.created_at = new Date(Date.parse(live2.created_at) + 5).toISOString();
+  H2.emitMessage(live3);
+  H2.resolveNextRead();
+  await wait(40);
+  ok('read.mark cũ không xoá tin mới hơn đang chưa đọc',
+    !!doc2.querySelector('#bkChatRooms [data-room="' + GLOBAL.id + '"] .bkchat-unread-dot'),
+    'total=' + w2.BKChat.state().totalUnread);
+  H2.setDeferRead(false);
+  await until(() => H2.pendingRead.length === 0 && w2.BKChat.state().totalUnread === 0, 3000);
+  while (H2.pendingRead.length) H2.resolveNextRead();
+  await wait(120);
+  ok('đọc tiếp tin mới xong thì chấm báo biến mất',
+    !doc2.querySelector('#bkChatRooms [data-room="' + GLOBAL.id + '"] .bkchat-unread-dot'));
+  w2.close();
 
   w.close();
   console.log(failures ? `\n=== ${failures} FAILURE(S) ===` : '\n=== ALL CHECKS PASSED ===');

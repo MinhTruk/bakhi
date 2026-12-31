@@ -220,21 +220,21 @@
         });
         bar.appendChild(branchSel);
 
-        var zoomOut = el('button', 'bks-icon-btn', null);
+        var zoomOut = el('button', 'bks-icon-btn bks-zoom', null);
         zoomOut.type = 'button';
         zoomOut.setAttribute('aria-label', 'Thu nhỏ');
         zoomOut.appendChild(icon('fa-magnifying-glass-minus'));
         zoomOut.addEventListener('click', function () { zoomBy(0.85); });
         bar.appendChild(zoomOut);
 
-        var zoomIn = el('button', 'bks-icon-btn', null);
+        var zoomIn = el('button', 'bks-icon-btn bks-zoom', null);
         zoomIn.type = 'button';
         zoomIn.setAttribute('aria-label', 'Phóng to');
         zoomIn.appendChild(icon('fa-magnifying-glass-plus'));
         zoomIn.addEventListener('click', function () { zoomBy(1.18); });
         bar.appendChild(zoomIn);
 
-        var reset = el('button', 'bks-btn', null);
+        var reset = el('button', 'bks-btn bks-zoom', null);
         reset.type = 'button';
         reset.appendChild(icon('fa-crosshairs'));
         reset.appendChild(el('span', null, 'Về giữa'));
@@ -251,6 +251,13 @@
         canvas.id = 'bksCanvas';
         stage.appendChild(canvas);
         wrap.appendChild(stage);
+
+        /* Điện thoại: danh sách theo nhánh thay cho sơ đồ bị thu quá nhỏ. */
+        var mlist = el('div', 'bks-mlist');
+        mlist.id = 'bksMobileList';
+        mlist.setAttribute('aria-label', 'Danh sách kỹ năng theo nhánh');
+        wrap.appendChild(mlist);
+        S.mlist = mlist;
 
         var legend = el('div', 'bks-legend');
         [['completed', 'Hoàn thành'], ['available', 'Có thể mở'],
@@ -433,7 +440,57 @@
             empty.appendChild(el('p', null, 'Không có kỹ năng phù hợp bộ lọc.'));
             canvas.appendChild(empty);
         }
+        paintMobileList(shown);
         applyTransform();
+    }
+
+    /* Danh sách phân cấp theo nhánh cho màn hình nhỏ — cùng dữ liệu với sơ đồ,
+       không tự tính trạng thái hay điều kiện mở khoá. */
+    function paintMobileList(nodes) {
+        var host = S.mlist;
+        if (!host) return;
+        host.textContent = '';
+        if (!nodes.length) return;
+        var st = S.state;
+        var defs = branches(st);
+        var byBranch = {};
+        nodes.forEach(function (n) { (byBranch[n.branch] = byBranch[n.branch] || []).push(n); });
+        var used = {};
+        defs.forEach(function (b) {
+            var list = byBranch[b.id];
+            if (!list || !list.length) return;
+            used[b.id] = 1;
+            var group = el('section', 'bks-mgroup');
+            group.appendChild(el('h2', 'bks-mgroup-title', b.name || b.id));
+            list.slice().sort(function (a, c) {
+                return num(a.sort_order, 0) - num(c.sort_order, 0);
+            }).forEach(function (n) {
+                group.appendChild(mobileNode(n));
+            });
+            host.appendChild(group);
+        });
+        Object.keys(byBranch).forEach(function (bid) {
+            if (used[bid]) return;
+            var group = el('section', 'bks-mgroup');
+            group.appendChild(el('h2', 'bks-mgroup-title', bid));
+            byBranch[bid].forEach(function (n) { group.appendChild(mobileNode(n)); });
+            host.appendChild(group);
+        });
+    }
+
+    function mobileNode(n) {
+        var b = el('button', 'bks-mnode is-' + n.status + (S.selected === n.id ? ' is-selected' : ''));
+        b.type = 'button';
+        b.setAttribute('data-mnode-id', n.id);
+        b.setAttribute('aria-pressed', S.selected === n.id ? 'true' : 'false');
+        var top = el('span', 'bks-mnode-top');
+        top.appendChild(icon(n.status === 'completed' ? 'fa-check'
+            : (n.status === 'locked' ? 'fa-lock' : (n.icon || 'fa-circle-nodes'))));
+        top.appendChild(el('span', 'bks-mnode-name', n.name));
+        b.appendChild(top);
+        b.appendChild(el('span', 'bks-status is-' + n.status, STATUS_LABELS[n.status] || n.status));
+        b.addEventListener('click', function () { selectNode(n.id); });
+        return b;
     }
 
     function applyTransform() {
@@ -542,6 +599,13 @@
                 target.setAttribute('aria-pressed', 'true');
             }
         }
+        if (S.mlist) {
+            Array.prototype.forEach.call(S.mlist.querySelectorAll('.bks-mnode'), function (n) {
+                var on = n.getAttribute('data-mnode-id') === id;
+                n.classList.toggle('is-selected', on);
+                n.setAttribute('aria-pressed', on ? 'true' : 'false');
+            });
+        }
         paintPanel();
         if (S.panel) {
             S.panel.classList.add('is-open');
@@ -586,6 +650,12 @@
             if (S.canvas) {
                 Array.prototype.forEach.call(S.canvas.querySelectorAll('.bks-node'), function (x) {
                     x.classList.remove('is-selected');
+                });
+            }
+            if (S.mlist) {
+                Array.prototype.forEach.call(S.mlist.querySelectorAll('.bks-mnode'), function (x) {
+                    x.classList.remove('is-selected');
+                    x.setAttribute('aria-pressed', 'false');
                 });
             }
         });

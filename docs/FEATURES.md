@@ -444,6 +444,7 @@ Function `chat-api`; trình duyệt chỉ đọc dữ liệu phòng mình tham g
 | 23 | Menu 3 chấm đúng 2 nút **Ghim** và **Lưu trữ** dạng popup nhỏ | ✅ | `.bkchat-menu-pop`, biểu tượng + nhãn (7.1.0) |
 | 24 | Bấm tên/avatar đầu cuộc DM mở hồ sơ đối phương | ✅ | Ảnh bìa, khung, giới thiệu, liên kết, danh vị lớp |
 | 25 | Hàng “Hồ sơ của bạn” + sửa biệt danh trong Chat | ✅ | `#bkChatMe`; lưu qua `BKProfile.save`, đồng bộ như trang Hồ sơ (7.1.0) |
+| 26 | Đọc/chưa đọc đúng theo hiển thị, chống trùng, đồng bộ lại khi reconnect | ✅ | 9.8.2 — chỉ đánh dấu khi tab hiện + focus + ở đáy; tính lại sau `last_read_at`; mỗi id tin xử lý một lần; `bootstrap` lại khi `SUBSCRIBED` lần sau / quay lại tab / có mạng |
 
 > Từ 7.0.0, migration `20261126000000` bổ sung `chat_conversation_prefs` (RLS + realtime)
 > và `chat-api` xử lý ghim/lưu trữ. Các migration `20261120000000`/`20261125000000`,
@@ -507,7 +508,7 @@ Chi tiết kỹ thuật và cách thêm giao diện mới: `docs/THEMES_V840.md`
 | XP & cấp độ | `/gamification/` | Từ hoạt động học thật, giới hạn/ngày |
 | Lối vào Tiến trình | Menu tài khoản → Tiến trình học tập | 8.3.1, desktop + mobile |
 | Nhiệm vụ ngày/tuần | `/gamification/` | Nhận thưởng một lần, chu kỳ UTC |
-| Cây kỹ năng | `/skills/` + `/gamification/` | 8.3.8 — sơ đồ kéo/zoom, điều kiện cấp độ/nhiệm vụ/thành tựu/node trước |
+| Cây kỹ năng | `/skills/` + `/gamification/` | 8.3.8 — sơ đồ kéo/zoom, điều kiện cấp độ/nhiệm vụ/thành tựu/node trước; 9.8.2 điện thoại ≤720px dùng danh sách theo nhánh |
 | Bộ sưu tập thành tựu | `/gamification/` | 8.3.8 — lọc nhóm/độ hiếm, chi tiết tiến độ từng điều kiện |
 | Thử thách Boss | `/gamification/` | Câu hỏi do quản trị biên soạn, chấm tại máy chủ |
 | Kho vật phẩm | `/gamification/` | 8.3.8 — lưới, tìm kiếm, số lượng, cách nhận, công dụng |
