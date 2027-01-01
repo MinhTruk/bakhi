@@ -2,6 +2,20 @@
 
 Mọi thay đổi đáng chú ý của Bá Khí. Định dạng dựa trên Keep a Changelog.
 
+## [9.8.3] — 2027-01-01
+
+**v9.8.3 — Trang chủ bớt tải trước mã chỉ dùng cho quản trị và nhà phát triển.**
+Không đổi nội dung giáo dục, giao diện hay API Supabase.
+
+### Hiệu năng
+
+- **Trang chủ không nạp tĩnh `bk-devboard.js` (≈288 KB) và `bk-dev.js` (≈103 KB).**
+  Dashboard quản trị chỉ dùng ở `admin/` và `founder/`; hai tệp này vẫn nạp ở đó.
+  Developer Playground vẫn tự nạp qua `bk-shell.js` khi có phiên Dev hợp lệ.
+  Tổng bớt khoảng 391 KB JavaScript chưa nén mỗi lần mở trang chủ.
+- `tools/integrate-pages.js` không chèn `bk-dev.js` vào trang chủ nữa; tài liệu
+  kiến trúc cập nhật theo.
+
 ## [9.8.2] — 2026-12-31
 
 **v9.8.2 — Chat đọc/chưa đọc đúng theo thời điểm hiển thị; cây kỹ năng có danh sách cho điện thoại.**

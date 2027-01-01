@@ -436,8 +436,7 @@ function inject(file) {
     ? [
         `${prefix}assets/bakhi/bk-core.js`,
         `${prefix}assets/bakhi/bk-learning.js`,
-        `${prefix}assets/bakhi/bk-learn.js`,
-        `${prefix}assets/bakhi/bk-dev.js`
+        `${prefix}assets/bakhi/bk-learn.js`
       ]
     : isComingSoon
       ? [`${prefix}assets/bakhi/bk-core.js`]

@@ -35,7 +35,8 @@ quyết định kỹ thuật. Cập nhật: 20/11/2026 (phiên bản 8.0.0).
 ## 2. Lớp nâng cấp 2.0
 
 ```
-index.html ──► bk-core.js ──► bk-learning.js ──► bk-learn.js ──► bk-dev.js
+index.html ──► bk-core.js ──► bk-learning.js ──► bk-learn.js
+(bk-dev.js được bk-shell.js nạp khi có phiên Dev)
                    ▲
 trang bài học ─────┴──► bk-page.js
 ```
@@ -238,8 +239,8 @@ DOMContentLoaded
 - **Một nguồn trạng thái**: `bk-cloud.js` công bố `devLogin`, `devSession`, `devToken`,
   `devLogout` và phát sự kiện `bk:dev`. `bk-shell.js` và `bk-dev.js` chỉ phản ứng theo
   sự kiện này; không còn `localStorage.devToken` hay kiểm tra container ẩn.
-- **Tải theo nhu cầu**: `bk-shell.js` chèn `bk-dev.js` khi có phiên Dev; trang chủ vẫn nạp
-  tĩnh `bk-dev.js` nhưng chỉ dựng FAB sau khi `authorized()` thấy token thật.
+- **Tải theo nhu cầu**: `bk-shell.js` chèn `bk-dev.js` khi có phiên Dev; trang chủ không
+  còn nạp tĩnh `bk-dev.js` và `bk-devboard.js` (chỉ `admin/` và `founder/` dùng dashboard).
 - **14 tab**: Inspector, CSS Studio, Animation, Performance, Storage, Console, Network,
   Theme, Components, Backup, Music, Studio, Dữ liệu, Gỡ lỗi. Tab Studio chỉ đọc trạng thái
   và mở nhanh, không nhân bản Studio; tab Dữ liệu chỉ đọc/xuất JSON; tab Gỡ lỗi không chứa
